@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import Image from "next/image";
-import { Brand, BrandMark, BrandName, BrandTagline, BrandText } from "./brand";
+import { Brand, BrandName, BrandTagline, BrandText } from "./brand";
 
 const meta = {
   title: "Custom/Brand",
@@ -19,13 +18,12 @@ type Story = StoryObj<typeof meta>;
 export const HeaderBrand: Story = {
   render: () => (
     <Brand href="#inicio" size="default">
-      <BrandMark>
-        <Image src="/logo.svg" alt="Logo Marcos Paulo" width={28} height={28} />
-      </BrandMark>
-      <BrandText>
-        <BrandName>Marcos Paulo</BrandName>
-        <BrandTagline>Full Stack Dev</BrandTagline>
-      </BrandText>
+      <BrandName>
+        Marcos Paulo
+        <span aria-hidden="true" className="text-accent-warm">
+          .
+        </span>
+      </BrandName>
     </Brand>
   ),
 };
@@ -33,13 +31,15 @@ export const HeaderBrand: Story = {
 export const FooterBrand: Story = {
   render: () => (
     <Brand href="#inicio" size="sm">
-      <BrandMark>
-        <Image src="/logo.svg" alt="Logo Marcos Paulo" width={18} height={18} />
-      </BrandMark>
       <BrandText>
-        <BrandName>Marcos Paulo</BrandName>
-        <span className="text-zinc-600">|</span>
-        <BrandTagline>Full Stack Developer</BrandTagline>
+        <BrandName>
+          Marcos Paulo
+          <span aria-hidden="true" className="text-accent-warm">
+            .
+          </span>
+        </BrandName>
+        <span className="text-border-strong">/</span>
+        <BrandTagline>Desenvolvedor Full Stack</BrandTagline>
       </BrandText>
     </Brand>
   ),

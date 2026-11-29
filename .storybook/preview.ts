@@ -7,9 +7,9 @@ const preview: Preview = {
     layout: "centered",
     backgrounds: {
       options: {
-        ember: { name: "Kinetic Ember", value: "#09090b" },
-        card: { name: "Card Surface", value: "#121215" },
-        muted: { name: "Muted Surface", value: "#18181b" },
+        obsidian: { name: "Obsidian Studio", value: "#0a0a0c" },
+        surface: { name: "Surface", value: "#111114" },
+        container: { name: "Surface Container", value: "#16161a" },
       },
     },
     controls: {
@@ -20,7 +20,7 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
-    backgrounds: { value: "ember" },
+    backgrounds: { value: "obsidian" },
   },
 };
 

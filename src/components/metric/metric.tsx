@@ -19,7 +19,7 @@ function MetricItem({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="metric-item"
       className={cn(
-        "flex flex-col-reverse gap-0.5 not-first:border-l not-first:border-border not-first:pl-4",
+        "flex flex-col-reverse gap-1 not-first:border-l not-first:border-border not-first:pl-4",
         className,
       )}
       {...props}
@@ -32,7 +32,7 @@ function MetricValue({ className, ...props }: React.ComponentProps<"dd">) {
     <dd
       data-slot="metric-value"
       className={cn(
-        "text-2xl font-bold tracking-tight text-foreground sm:text-3xl",
+        "type-heading font-heading font-bold text-foreground tabular-nums",
         className,
       )}
       {...props}
@@ -44,7 +44,7 @@ function MetricLabel({ className, ...props }: React.ComponentProps<"dt">) {
   return (
     <dt
       data-slot="metric-label"
-      className={cn("font-mono text-xs text-muted-foreground", className)}
+      className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
   );

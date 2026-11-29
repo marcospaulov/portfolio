@@ -5,11 +5,11 @@ import { cn } from "cn";
 import type * as React from "react";
 
 const brandVariants = cva(
-  "group/brand inline-flex items-center transition-opacity hover:opacity-90",
+  "group/brand inline-flex items-center transition-opacity duration-[180ms] hover:opacity-90",
   {
     variants: {
       size: {
-        default: "gap-3",
+        default: "gap-2.5",
         sm: "gap-2",
       },
     },
@@ -44,9 +44,8 @@ function BrandMark({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="brand-mark"
       className={cn(
-        "flex shrink-0 items-center justify-center overflow-hidden border border-border bg-muted shadow-sm",
-        "size-9 rounded-md p-1 group-data-[size=sm]/brand:size-6 group-data-[size=sm]/brand:rounded group-data-[size=sm]/brand:p-0.5",
-        "[&_img]:size-full [&_img]:object-contain group-data-[size=default]/brand:[&_img]:drop-shadow-[0_0_8px_rgba(249,115,22,0.8)]",
+        "flex shrink-0 items-center justify-center rounded-md border border-border bg-surface-container font-mono text-sm font-semibold tracking-tight text-foreground",
+        "size-8 group-data-[size=sm]/brand:size-6 group-data-[size=sm]/brand:rounded",
         className,
       )}
       {...props}
@@ -59,7 +58,7 @@ function BrandText({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="brand-text"
       className={cn(
-        "flex flex-col group-data-[size=sm]/brand:flex-row group-data-[size=sm]/brand:items-center group-data-[size=sm]/brand:gap-2",
+        "flex items-baseline gap-1.5 group-data-[size=sm]/brand:flex-row group-data-[size=sm]/brand:items-center group-data-[size=sm]/brand:gap-2",
         className,
       )}
       {...props}
@@ -72,7 +71,7 @@ function BrandName({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="brand-name"
       className={cn(
-        "text-sm leading-none font-semibold tracking-tight text-foreground group-data-[size=sm]/brand:text-xs group-data-[size=sm]/brand:text-zinc-200",
+        "font-heading text-[1.0625rem] leading-none font-semibold tracking-[-0.025em] text-foreground group-data-[size=sm]/brand:text-sm",
         className,
       )}
       {...props}
@@ -84,10 +83,7 @@ function BrandTagline({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="brand-tagline"
-      className={cn(
-        "mt-1 font-mono text-[11px] text-muted-foreground group-data-[size=sm]/brand:mt-0 group-data-[size=sm]/brand:font-sans group-data-[size=sm]/brand:text-xs",
-        className,
-      )}
+      className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
   );

@@ -48,8 +48,8 @@ function TimelineDot({ className, ...props }: React.ComponentProps<"span">) {
       aria-hidden="true"
       data-slot="timeline-dot"
       className={cn(
-        "absolute top-5 left-4 z-10 size-3.5 -translate-x-1/2 rounded-full border-4 border-background bg-zinc-700 md:top-1/2 md:left-1/2 md:-translate-y-1/2",
-        "group-data-[highlighted=true]/timeline-item:size-4 group-data-[highlighted=true]/timeline-item:bg-primary group-data-[highlighted=true]/timeline-item:shadow-[0_0_10px_#f97316]",
+        "absolute top-5 left-4 z-10 size-3 -translate-x-1/2 rounded-full border-4 border-background bg-border-strong md:top-1/2 md:left-1/2 md:-translate-y-1/2",
+        "group-data-[highlighted=true]/timeline-item:size-3.5 group-data-[highlighted=true]/timeline-item:bg-accent-warm",
         className,
       )}
       {...props}
@@ -79,8 +79,8 @@ function TimelineCard({ className, ...props }: TimelineCardProps) {
     <Card
       data-slot="timeline-card"
       className={cn(
-        "gap-2 rounded-xl border-border bg-card p-5 transition-colors hover:border-zinc-700",
-        "group-data-[highlighted=true]/timeline-item:border-primary/40 group-data-[highlighted=true]/timeline-item:bg-surface-highlight group-data-[highlighted=true]/timeline-item:shadow-[0_0_20px_rgba(249,115,22,0.08)]",
+        "gap-2 rounded-xl border-border bg-card p-5 transition-colors duration-[200ms] hover:border-border-strong",
+        "group-data-[highlighted=true]/timeline-item:border-accent-warm/35 group-data-[highlighted=true]/timeline-item:bg-surface-highlight",
         className,
       )}
       {...props}
@@ -93,7 +93,7 @@ function TimelinePeriod({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="timeline-period"
       className={cn(
-        "flex items-center font-mono text-xs text-muted-foreground",
+        "flex items-center font-mono text-sm text-muted-foreground tabular-nums",
         "group-data-[side=left]/timeline-item:md:justify-end",
         className,
       )}
@@ -107,7 +107,7 @@ function TimelineTitle({ className, ...props }: React.ComponentProps<"h3">) {
     <h3
       data-slot="timeline-title"
       className={cn(
-        "font-heading text-base font-semibold tracking-tight text-foreground",
+        "font-heading type-body font-semibold tracking-tight text-foreground",
         className,
       )}
       {...props}
@@ -122,7 +122,7 @@ function TimelineDescription({
   return (
     <p
       data-slot="timeline-description"
-      className={cn("text-xs leading-relaxed text-muted-foreground", className)}
+      className={cn("type-body text-muted-foreground", className)}
       {...props}
     />
   );

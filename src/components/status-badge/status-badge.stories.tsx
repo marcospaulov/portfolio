@@ -13,16 +13,16 @@ export const Available: Story = {
   render: () => (
     <StatusBadge>
       <PulseDot tone="emerald" />
-      Disponível para novos desafios e projetos
+      Aberto a oportunidades remotas
     </StatusBadge>
   ),
 };
 
 export const CurrentPeriod: Story = {
   render: () => (
-    <StatusBadge className="rounded px-2 py-0.5 font-mono text-[11px]">
-      <PulseDot tone="orange" size="sm" />
-      2025 - Atual
+    <StatusBadge className="rounded px-2.5 py-0.5 font-mono text-sm">
+      <PulseDot tone="copper" size="sm" />
+      Abr 2025 a Abr 2026
     </StatusBadge>
   ),
 };

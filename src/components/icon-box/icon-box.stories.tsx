@@ -8,7 +8,7 @@ const meta = {
   argTypes: {
     tone: {
       control: "select",
-      options: ["orange", "amber", "blue", "emerald", "muted"],
+      options: ["neutral", "copper", "blue", "emerald", "muted"],
     },
     size: {
       control: "select",
@@ -23,10 +23,10 @@ type Story = StoryObj<typeof meta>;
 export const SpecialtyTones: Story = {
   render: () => (
     <div className="flex items-center gap-4">
-      <IconBox tone="orange" size="md">
+      <IconBox tone="neutral" size="md">
         <Globe />
       </IconBox>
-      <IconBox tone="amber" size="md">
+      <IconBox tone="copper" size="md">
         <Server />
       </IconBox>
       <IconBox tone="blue" size="md">

@@ -52,15 +52,14 @@ const floatingPillIconVariants = cva(
   {
     variants: {
       tone: {
-        orange: "text-orange-400",
-        emerald: "text-emerald-400",
-        blue: "text-blue-400",
-        amber: "text-amber-400",
+        copper: "text-accent-warm-soft",
+        emerald: "text-success",
+        blue: "text-sky-300",
         muted: "text-muted-foreground",
       },
     },
     defaultVariants: {
-      tone: "orange",
+      tone: "copper",
     },
   },
 );
@@ -70,7 +69,7 @@ type FloatingPillIconProps = React.ComponentProps<"span"> &
 
 function FloatingPillIcon({
   className,
-  tone = "orange",
+  tone = "copper",
   ...props
 }: FloatingPillIconProps) {
   return (
@@ -90,7 +89,7 @@ function FloatingPillLabel({
   return (
     <span
       data-slot="floating-pill-label"
-      className={cn("font-mono text-xs font-medium text-zinc-200", className)}
+      className={cn("font-mono text-sm font-medium text-foreground", className)}
       {...props}
     />
   );
