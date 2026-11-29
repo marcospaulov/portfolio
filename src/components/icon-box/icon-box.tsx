@@ -7,11 +7,11 @@ const iconBoxVariants = cva(
   {
     variants: {
       tone: {
-        orange: "border-orange-500/20 bg-orange-500/10 text-orange-400",
-        amber: "border-amber-500/20 bg-amber-500/10 text-amber-400",
-        blue: "border-blue-500/20 bg-blue-500/10 text-blue-400",
-        emerald: "border-emerald-500/20 bg-emerald-500/10 text-emerald-400",
-        muted: "border-border bg-muted text-orange-400",
+        neutral: "border-border bg-surface-container text-foreground",
+        copper: "border-accent-warm/25 bg-accent-warm/10 text-accent-warm-soft",
+        blue: "border-sky-400/20 bg-sky-400/10 text-sky-300",
+        emerald: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
+        muted: "border-border bg-surface-container text-muted-foreground",
       },
       size: {
         sm: "size-8 [&_svg]:size-4",
@@ -20,7 +20,7 @@ const iconBoxVariants = cva(
       },
     },
     defaultVariants: {
-      tone: "orange",
+      tone: "neutral",
       size: "md",
     },
   },
@@ -31,7 +31,7 @@ type IconBoxProps = React.ComponentProps<"div"> &
 
 function IconBox({
   className,
-  tone = "orange",
+  tone = "neutral",
   size = "md",
   ...props
 }: IconBoxProps) {

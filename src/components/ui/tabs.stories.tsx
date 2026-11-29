@@ -21,37 +21,33 @@ export const Default: Story = {
       <TabsList>
         <TabsTrigger value="frontend">Frontend</TabsTrigger>
         <TabsTrigger value="backend">Backend</TabsTrigger>
-        <TabsTrigger value="devops">DevOps</TabsTrigger>
+        <TabsTrigger value="devops">Cloud</TabsTrigger>
       </TabsList>
       <TabsContent value="frontend" className="p-2 text-muted-foreground">
-        React, Next.js, TypeScript e TailwindCSS para interfaces responsivas.
+        React, Next.js, TypeScript e Material UI para interfaces responsivas.
       </TabsContent>
       <TabsContent value="backend" className="p-2 text-muted-foreground">
-        APIs escaláveis com Node.js, PostgreSQL e arquitetura limpa.
+        APIs com Node.js, NestJS, Java e Spring para sistemas multi-tenant.
       </TabsContent>
       <TabsContent value="devops" className="p-2 text-muted-foreground">
-        CI/CD, Docker e observabilidade para entregas contínuas.
+        Docker, AWS, Supabase e CI/CD com GitHub Actions.
       </TabsContent>
     </Tabs>
   ),
 };
 
-export const Ember: Story = {
+export const Segmented: Story = {
   render: () => (
-    <Tabs defaultValue="projetos" className="w-96">
-      <TabsList variant="ember">
-        <TabsTrigger value="projetos">Projetos</TabsTrigger>
-        <TabsTrigger value="experiencia">Experiência</TabsTrigger>
-        <TabsTrigger value="formacao">Formação</TabsTrigger>
+    <Tabs defaultValue="whatsapp" className="w-96">
+      <TabsList variant="segmented">
+        <TabsTrigger value="whatsapp">WhatsApp</TabsTrigger>
+        <TabsTrigger value="email">E-mail</TabsTrigger>
       </TabsList>
-      <TabsContent value="projetos" className="p-2 text-muted-foreground">
-        Seleção de projetos em destaque com foco em performance e UX.
+      <TabsContent value="whatsapp" className="p-2 text-muted-foreground">
+        Contato direto pelo WhatsApp com retorno rápido.
       </TabsContent>
-      <TabsContent value="experiencia" className="p-2 text-muted-foreground">
-        Histórico profissional em produtos digitais de alta escala.
-      </TabsContent>
-      <TabsContent value="formacao" className="p-2 text-muted-foreground">
-        Graduação, certificações e estudos contínuos em engenharia de software.
+      <TabsContent value="email" className="p-2 text-muted-foreground">
+        Envio estruturado por e-mail profissional.
       </TabsContent>
     </Tabs>
   ),
@@ -59,20 +55,20 @@ export const Ember: Story = {
 
 export const Line: Story = {
   render: () => (
-    <Tabs defaultValue="visao-geral" className="w-96">
+    <Tabs defaultValue="projetos" className="w-96">
       <TabsList variant="line">
-        <TabsTrigger value="visao-geral">Visão Geral</TabsTrigger>
-        <TabsTrigger value="arquitetura">Arquitetura</TabsTrigger>
-        <TabsTrigger value="metricas">Métricas</TabsTrigger>
+        <TabsTrigger value="projetos">Projetos</TabsTrigger>
+        <TabsTrigger value="experiencia">Experiência</TabsTrigger>
+        <TabsTrigger value="formacao">Formação</TabsTrigger>
       </TabsList>
-      <TabsContent value="visao-geral" className="p-2 text-muted-foreground">
-        Resumo executivo dos objetivos e resultados alcançados.
+      <TabsContent value="projetos" className="p-2 text-muted-foreground">
+        FisioLink e React AI Documentation Agent.
       </TabsContent>
-      <TabsContent value="arquitetura" className="p-2 text-muted-foreground">
-        Decisões técnicas, padrões aplicados e integrações principais.
+      <TabsContent value="experiencia" className="p-2 text-muted-foreground">
+        Certa Soluções e Addebitare Capital S.A.
       </TabsContent>
-      <TabsContent value="metricas" className="p-2 text-muted-foreground">
-        Indicadores de desempenho, acessibilidade e Core Web Vitals.
+      <TabsContent value="formacao" className="p-2 text-muted-foreground">
+        UNIFAGOC, PUC Minas e English Live.
       </TabsContent>
     </Tabs>
   ),
@@ -87,13 +83,13 @@ export const Vertical: Story = {
         <TabsTrigger value="contato">Contato</TabsTrigger>
       </TabsList>
       <TabsContent value="perfil" className="p-2 text-muted-foreground">
-        Desenvolvedor focado em experiências web modernas e acessíveis.
+        Desenvolvedor full stack com foco em Node.js, Java e React.
       </TabsContent>
       <TabsContent value="stack" className="p-2 text-muted-foreground">
-        TypeScript, React, Next.js, Node.js e ferramentas de design system.
+        TypeScript, NestJS, Next.js, Python, Docker e AWS.
       </TabsContent>
       <TabsContent value="contato" className="p-2 text-muted-foreground">
-        Disponível para projetos freelance e oportunidades full-time.
+        Guiricema, MG, disponível para oportunidades remotas.
       </TabsContent>
     </Tabs>
   ),

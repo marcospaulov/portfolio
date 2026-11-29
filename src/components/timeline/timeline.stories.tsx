@@ -30,17 +30,17 @@ export const CareerJourney: Story = {
         <TimelineContent>
           <TimelineCard>
             <TimelinePeriod>
-              <StatusBadge className="rounded px-2 py-0.5 font-mono text-[11px]">
-                <PulseDot tone="orange" size="sm" />
-                2025 - Atual
+              <StatusBadge className="rounded px-2.5 py-0.5 font-mono text-sm">
+                <PulseDot tone="copper" size="sm" />
+                Abr 2025 a Abr 2026
               </StatusBadge>
             </TimelinePeriod>
             <TimelineTitle>
               Pós-graduação em Engenharia de Software
             </TimelineTitle>
             <TimelineDescription>
-              Especialização em arquitetura de software, qualidade, padrões de
-              projeto e desenvolvimento de sistemas escaláveis e resilientes.
+              Especialização Lato Sensu pela PUC Minas focada em arquitetura,
+              qualidade de código e sistemas escaláveis.
             </TimelineDescription>
           </TimelineCard>
         </TimelineContent>
@@ -50,12 +50,11 @@ export const CareerJourney: Story = {
         <TimelineDot />
         <TimelineContent>
           <TimelineCard>
-            <TimelinePeriod>2024 - 2025</TimelinePeriod>
-            <TimelineTitle>Analista de Suporte Remoto</TimelineTitle>
+            <TimelinePeriod>Mai 2024 a Fev 2025</TimelinePeriod>
+            <TimelineTitle>Certa Soluções</TimelineTitle>
             <TimelineDescription>
-              Automatização de rotinas de backup utilizando PowerShell e Bash,
-              reduzindo o tempo de restauração e aumentando a eficiência
-              operacional.
+              Automação de backups com PowerShell e Bash, reduzindo o tempo de
+              restauração e aumentando a eficiência operacional.
             </TimelineDescription>
           </TimelineCard>
         </TimelineContent>
@@ -65,11 +64,11 @@ export const CareerJourney: Story = {
         <TimelineDot />
         <TimelineContent>
           <TimelineCard>
-            <TimelinePeriod>2023 - 2024</TimelinePeriod>
-            <TimelineTitle>Desenvolvedor Front-end Freelancer</TimelineTitle>
+            <TimelinePeriod>Dez 2023 a Jan 2024</TimelinePeriod>
+            <TimelineTitle>Addebitare Capital S.A.</TimelineTitle>
             <TimelineDescription>
-              Desenvolvimento de aplicações corporativas com React, TypeScript e
-              integração com APIs REST.
+              Desenvolvimento de aplicações web corporativas com React,
+              TypeScript, Vite e Material UI integradas a APIs REST.
             </TimelineDescription>
           </TimelineCard>
         </TimelineContent>

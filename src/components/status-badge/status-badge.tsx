@@ -11,10 +11,10 @@ const pulseDotVariants = cva("relative inline-flex shrink-0", {
     },
     tone: {
       emerald:
-        "[&>[data-slot=pulse-ring]]:bg-emerald-400 [&>[data-slot=pulse-core]]:bg-emerald-500",
-      orange:
-        "[&>[data-slot=pulse-ring]]:bg-orange-400 [&>[data-slot=pulse-core]]:bg-orange-400",
-      zinc: "[&>[data-slot=pulse-ring]]:bg-zinc-400 [&>[data-slot=pulse-core]]:bg-zinc-500",
+        "[&>[data-slot=pulse-ring]]:bg-success [&>[data-slot=pulse-core]]:bg-success",
+      copper:
+        "[&>[data-slot=pulse-ring]]:bg-accent-warm [&>[data-slot=pulse-core]]:bg-accent-warm",
+      zinc: "[&>[data-slot=pulse-ring]]:bg-muted-foreground [&>[data-slot=pulse-core]]:bg-muted-foreground",
     },
   },
   defaultVariants: {
@@ -32,7 +32,7 @@ function PulseDot({
   className,
   size = "md",
   tone = "emerald",
-  pulse = true,
+  pulse = false,
   ...props
 }: PulseDotProps) {
   return (
@@ -46,7 +46,7 @@ function PulseDot({
       {pulse && (
         <span
           data-slot="pulse-ring"
-          className="absolute inline-flex size-full animate-ping rounded-full opacity-75"
+          className="absolute inline-flex size-full animate-ping rounded-full opacity-60 motion-reduce:hidden"
         />
       )}
       <span
@@ -61,14 +61,14 @@ type StatusBadgeProps = React.ComponentProps<typeof Badge>;
 
 function StatusBadge({
   className,
-  variant = "ember",
+  variant = "copper",
   ...props
 }: StatusBadgeProps) {
   return (
     <Badge
       data-slot="status-badge"
       variant={variant}
-      className={cn("h-auto gap-2 px-3.5 py-1 text-xs font-medium", className)}
+      className={cn("h-auto gap-2 px-3.5 py-1 text-sm font-medium", className)}
       {...props}
     />
   );

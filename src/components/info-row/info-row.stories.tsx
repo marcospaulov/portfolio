@@ -23,7 +23,7 @@ export const ContactChannels: Story = {
         render={(props) => (
           <a
             {...props}
-            href="https://wa.me/5500000000000"
+            href="https://wa.me/5532999615269"
             target="_blank"
             rel="noreferrer"
           >
@@ -35,34 +35,34 @@ export const ContactChannels: Story = {
           <Phone />
         </InfoRowIcon>
         <InfoRowBody>
-          <InfoRowLabel>WhatsApp Direto</InfoRowLabel>
-          <InfoRowValue>+55 (31) 9 0000-0000</InfoRowValue>
+          <InfoRowLabel>WhatsApp direto</InfoRowLabel>
+          <InfoRowValue>+55 (32) 99961-5269</InfoRowValue>
         </InfoRowBody>
       </InfoRow>
 
       <InfoRow>
-        <InfoRowIcon tone="orange">
+        <InfoRowIcon tone="copper">
           <Clock />
         </InfoRowIcon>
         <InfoRowBody>
-          <InfoRowLabel>Tempo médio</InfoRowLabel>
-          <InfoRowValue>Resposta em até 1 hora</InfoRowValue>
+          <InfoRowLabel>Retorno</InfoRowLabel>
+          <InfoRowValue>Costumo responder no mesmo dia</InfoRowValue>
         </InfoRowBody>
       </InfoRow>
 
       <InfoRow
         render={(props) => (
-          <a {...props} href="mailto:contato@marcospaulo.dev">
+          <a {...props} href="mailto:marcospvs96@gmail.com">
             {props.children}
           </a>
         )}
       >
-        <InfoRowIcon tone="orange">
+        <InfoRowIcon tone="copper">
           <Mail />
         </InfoRowIcon>
         <InfoRowBody>
-          <InfoRowLabel>E-mail Profissional</InfoRowLabel>
-          <InfoRowValue>contato@marcospaulo.dev</InfoRowValue>
+          <InfoRowLabel>E-mail</InfoRowLabel>
+          <InfoRowValue>marcospvs96@gmail.com</InfoRowValue>
         </InfoRowBody>
       </InfoRow>
 
@@ -72,7 +72,7 @@ export const ContactChannels: Story = {
         </InfoRowIcon>
         <InfoRowBody>
           <InfoRowLabel>Localização</InfoRowLabel>
-          <InfoRowValue>Minas Gerais, Brasil</InfoRowValue>
+          <InfoRowValue>Guiricema, MG, Brasil</InfoRowValue>
         </InfoRowBody>
       </InfoRow>
     </div>

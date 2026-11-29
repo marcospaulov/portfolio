@@ -18,7 +18,7 @@ export const TechPills: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
       <FloatingPill>
-        <FloatingPillIcon tone="orange">
+        <FloatingPillIcon tone="copper">
           <Terminal />
         </FloatingPillIcon>
         <FloatingPillLabel>React &amp; Next.js</FloatingPillLabel>

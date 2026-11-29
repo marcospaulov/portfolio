@@ -12,7 +12,7 @@ function InfoRow({ className, render, ...props }: InfoRowProps) {
     props: mergeProps<"div">(
       {
         className: cn(
-          "group/info-row flex items-center gap-3 rounded-lg border border-border bg-muted p-3 transition-colors [a&]:hover:border-primary/40",
+          "group/info-row flex items-center gap-3.5 rounded-lg border border-border bg-surface-container/70 p-3.5 transition-[border-color,background-color] duration-[180ms] [a&]:hover:border-border-strong [a&]:hover:bg-surface-container",
           className,
         ),
       },
@@ -30,13 +30,13 @@ const infoRowIconVariants = cva(
   {
     variants: {
       tone: {
-        emerald: "text-emerald-400",
-        orange: "text-orange-400",
+        emerald: "text-success",
+        copper: "text-accent-warm-soft",
         muted: "text-muted-foreground",
       },
     },
     defaultVariants: {
-      tone: "orange",
+      tone: "muted",
     },
   },
 );
@@ -46,7 +46,7 @@ type InfoRowIconProps = React.ComponentProps<"span"> &
 
 function InfoRowIcon({
   className,
-  tone = "orange",
+  tone = "muted",
   ...props
 }: InfoRowIconProps) {
   return (
@@ -63,7 +63,7 @@ function InfoRowBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="info-row-body"
-      className={cn("flex min-w-0 flex-col", className)}
+      className={cn("flex min-w-0 flex-col gap-0.5", className)}
       {...props}
     />
   );
@@ -73,7 +73,7 @@ function InfoRowLabel({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="info-row-label"
-      className={cn("font-mono text-xs text-muted-foreground", className)}
+      className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
   );
@@ -84,7 +84,7 @@ function InfoRowValue({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="info-row-value"
       className={cn(
-        "truncate text-sm font-medium text-foreground transition-colors [a:hover>&]:text-orange-400",
+        "type-body leading-snug font-medium break-words text-foreground transition-colors duration-[180ms] [a:hover>&]:text-accent-warm-soft",
         className,
       )}
       {...props}

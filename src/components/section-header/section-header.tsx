@@ -6,9 +6,9 @@ const sectionHeaderVariants = cva("group/section-header", {
   variants: {
     align: {
       split:
-        "flex flex-col justify-between gap-4 border-b border-border pb-4 sm:flex-row sm:items-end",
-      center: "mx-auto max-w-xl space-y-2 text-center",
-      left: "space-y-2 text-left",
+        "flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end",
+      center: "mx-auto max-w-2xl space-y-3 text-center",
+      left: "space-y-3 text-left",
     },
   },
   defaultVariants: {
@@ -41,7 +41,7 @@ function SectionHeaderGroup({
   return (
     <div
       data-slot="section-header-group"
-      className={cn("space-y-1", className)}
+      className={cn("space-y-1.5", className)}
       {...props}
     />
   );
@@ -54,10 +54,7 @@ function SectionHeaderEyebrow({
   return (
     <p
       data-slot="section-header-eyebrow"
-      className={cn(
-        "font-mono text-xs font-semibold tracking-wider text-orange-400 uppercase",
-        className,
-      )}
+      className={cn("text-sm font-medium text-accent-warm-soft", className)}
       {...props}
     />
   );
@@ -71,7 +68,7 @@ function SectionHeaderTitle({
     <h2
       data-slot="section-header-title"
       className={cn(
-        "font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl",
+        "type-heading font-heading font-bold text-foreground",
         className,
       )}
       {...props}
@@ -87,7 +84,7 @@ function SectionHeaderDescription({
     <p
       data-slot="section-header-description"
       className={cn(
-        "text-sm text-muted-foreground group-data-[align=split]/section-header:max-w-md",
+        "type-body text-muted-foreground group-data-[align=split]/section-header:max-w-md",
         className,
       )}
       {...props}

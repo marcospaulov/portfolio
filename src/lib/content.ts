@@ -1,19 +1,14 @@
 import type { Locale } from "@components/language-toggle";
 
-export type SpecialtyIconKey =
-  | "frontend"
-  | "backend"
-  | "cloud"
-  | "architecture";
-export type SpecialtyTone = "orange" | "amber" | "blue" | "emerald";
-export type CertificationIconKey = "english" | "business" | "kotlin" | "docker";
+export type StackIconKey = "backend" | "frontend" | "ai" | "cloud";
+export type ProjectVisualKey = "fisiolink" | "react-ai-agent";
 
 export interface PortfolioContent {
   nav: {
+    projects: string;
+    experience: string;
     about: string;
-    specialties: string;
-    timeline: string;
-    certifications: string;
+    stack: string;
     contact: string;
     downloadResume: string;
     resumeHref: string;
@@ -23,68 +18,66 @@ export interface PortfolioContent {
   };
   brand: {
     name: string;
-    tagline: string;
-    footerTagline: string;
-    logoAlt: string;
+    role: string;
   };
   hero: {
-    status: string;
-    headlinePrefix: string;
-    headlineHighlight: string;
-    headlineSuffix: string;
+    headline: string;
     description: string;
     primaryCta: string;
-    secondaryCta: string;
-    githubCta: string;
-    githubHref: string;
-    metrics: Array<{ value: string; label: string }>;
     portraitAlt: string;
-    handle: string;
-    roleBadge: string;
-    pills: {
-      topRight: string;
-      bottomLeft: string;
-    };
+    locationNote: string;
+    focusNote: string;
   };
-  specialties: {
-    eyebrow: string;
+  projects: {
     title: string;
     description: string;
+    repoLabel: string;
     items: Array<{
       id: string;
-      icon: SpecialtyIconKey;
-      tone: SpecialtyTone;
+      visual: ProjectVisualKey;
+      category: string;
       title: string;
       description: string;
-      tags: string[];
+      stack: string[];
+      href: string;
+    }>;
+  };
+  experience: {
+    title: string;
+    description: string;
+    roles: Array<{
+      id: string;
+      company: string;
+      location: string;
+      role: string;
+      period: string;
+      current?: boolean;
+      summary: string;
+      highlights: string[];
+    }>;
+    educationTitle: string;
+    education: Array<{
+      id: string;
+      institution: string;
+      program: string;
+      period: string;
     }>;
   };
   about: {
-    eyebrow: string;
     title: string;
+    noteLabel: string;
+    noteValue: string;
     paragraphs: string[];
   };
-  timeline: {
-    eyebrow: string;
+  stack: {
     title: string;
     description: string;
     items: Array<{
       id: string;
-      period: string;
+      icon: StackIconKey;
       title: string;
       description: string;
-      highlighted?: boolean;
-    }>;
-  };
-  certifications: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    items: Array<{
-      id: string;
-      icon: CertificationIconKey;
-      issuer: string;
-      title: string;
+      tools: string[];
     }>;
   };
   contact: {
@@ -126,173 +119,182 @@ export interface PortfolioContent {
   };
   footer: {
     copyright: string;
+    resumeLabel: string;
   };
 }
 
 export const portfolioContent: Record<Locale, PortfolioContent> = {
   pt: {
     nav: {
-      about: "Sobre Mim",
-      specialties: "Especialidades",
-      timeline: "Linha do Tempo",
-      certifications: "Certificados",
+      projects: "Projetos",
+      experience: "Experiência",
+      about: "Sobre",
+      stack: "Stack",
       contact: "Contato",
-      downloadResume: "Download Currículo",
+      downloadResume: "Currículo",
       resumeHref:
         "https://drive.google.com/file/d/15p12pUQnC8RRMpiqZqmaiKY612wmKg6J/view?usp=sharing",
       openMenu: "Abrir menu de navegação",
       menuTitle: "Navegação",
-      menuDescription: "Acesse rapidamente qualquer seção do portfólio.",
+      menuDescription: "Ir direto para uma seção do portfólio.",
     },
     brand: {
       name: "Marcos Paulo",
-      tagline: "Full Stack Dev",
-      footerTagline: "Full Stack Developer",
-      logoAlt: "Logo Marcos Paulo",
+      role: "Desenvolvedor Full Stack",
     },
     hero: {
-      status: "Disponível para novos desafios e projetos",
-      headlinePrefix: "Construindo aplicações",
-      headlineHighlight: "modernas, escaláveis",
-      headlineSuffix: "e de alta performance.",
+      headline: "Marcos Paulo Vimieiro",
       description:
-        "Desenvolvedor Full Stack apaixonado por arquitetura limpa e produtos digitais consistentes. Especialista no ecossistema Node.js, Java, React e Next.js.",
-      primaryCta: "Ver Trajetória",
-      secondaryCta: "Entrar em Contato",
-      githubCta: "GitHub",
-      githubHref: "https://github.com/marcospaulov",
-      metrics: [
-        { value: "+2", label: "Anos de Estudo" },
-        { value: "4", label: "Certificações" },
-        { value: "1", label: "Pós-Graduação" },
-      ],
-      portraitAlt: "Marcos Paulo Vimieiro",
-      handle: "@marcospaulov",
-      roleBadge: "Full Stack",
-      pills: {
-        topRight: "React & Next.js",
-        bottomLeft: "Node & Java",
-      },
+        "Desenvolvedor Full Stack em Minas Gerais. Desde 2023 construo aplicações web com Node.js, Java e React, de SaaS a agentes de IA.",
+      primaryCta: "Ver projetos",
+      portraitAlt: "Retrato de estúdio de Marcos Paulo Vimieiro",
+      locationNote: "Guiricema, MG",
+      focusNote: "Node.js · Java · React · IA",
     },
-    specialties: {
-      eyebrow: "Competências",
-      title: "Especialidades Técnicas",
+    projects: {
+      title: "Projetos em destaque",
       description:
-        "Áreas de atuação estruturadas com foco em qualidade de software, arquitetura robusta e boa experiência do usuário.",
+        "Aplicações que desenvolvi para resolver rotinas reais, da gestão de atendimentos à geração automática de documentação.",
+      repoLabel: "Ver no GitHub",
       items: [
         {
-          id: "frontend",
-          icon: "frontend",
-          tone: "orange",
-          title: "Frontend Development",
+          id: "fisiolink",
+          visual: "fisiolink",
+          category: "SaaS Full Stack",
+          title: "FisioLink",
           description:
-            "Construção de interfaces reativas, acessíveis e focadas em usabilidade. Aplicação de componentização limpa e gerenciamento de estado previsível.",
-          tags: ["React", "Next.js", "TypeScript", "TailwindCSS"],
+            "Plataforma completa para agendamento e controle de atendimentos clínicos. Construí o back-end em NestJS integrado ao Supabase, a interface web em Next.js e o pipeline de CI/CD com GitHub Actions publicando na Vercel.",
+          stack: ["NestJS", "Next.js", "Supabase", "GitHub Actions", "Vercel"],
+          href: "https://github.com/marcospaulov",
         },
         {
-          id: "backend",
-          icon: "backend",
-          tone: "amber",
-          title: "Backend Development",
+          id: "react-ai-doc-agent",
+          visual: "react-ai-agent",
+          category: "Agente de IA",
+          title: "React AI Documentation Agent",
           description:
-            "Desenvolvimento de APIs RESTful resilientes e seguras, modelagem de dados relacionais e otimização de fluxos de processamento.",
-          tags: ["Node.js", "Java", "Express", "PostgreSQL"],
+            "Agente desenvolvido em Python com Gemini usando o paradigma ReAct e ferramentas para inspecionar arquivos, código-fonte e repositórios Git, automatizando a escrita de documentação técnica.",
+          stack: ["Python", "Gemini", "ReAct", "RAG", "Git"],
+          href: "https://github.com/marcospaulov",
+        },
+      ],
+    },
+    experience: {
+      title: "Experiência e formação",
+      description:
+        "Onde atuei na prática com desenvolvimento, automação e operação, junto da base acadêmica em engenharia de software.",
+      roles: [
+        {
+          id: "certa-solucoes",
+          company: "Certa Soluções",
+          location: "Ubá, MG",
+          role: "Desenvolvedor Full Stack",
+          period: "Mai 2024 a Fev 2025",
+          current: true,
+          summary:
+            "Atuação direta em rotinas críticas de backup, automação operacional e suporte técnico remoto para clientes corporativos.",
+          highlights: [
+            "Gerenciei e otimizei backups locais e remotos mantendo 100% de integridade dos dados e reduzindo em 30% o tempo de restauração em falhas.",
+            "Criei scripts em PowerShell e Bash para automatizar execução e validação de backups, ganhando 40% de eficiência e reduzindo em 25% incidentes de perda de dados.",
+            "Atendi chamados remotos para servidores, estações de trabalho e impressoras com mais de 90% de resolução no primeiro contato, coordenando visitas com a equipe interna.",
+          ],
         },
         {
-          id: "cloud",
-          icon: "cloud",
-          tone: "blue",
-          title: "Cloud & Infraestrutura",
-          description:
-            "Containerização com Docker, configuração de pipelines CI/CD automatizadas e deploys rápidos em ambientes cloud e edge.",
-          tags: ["Docker", "AWS", "CI/CD", "Vercel"],
+          id: "addebitare-capital",
+          company: "Addebitare Capital S.A.",
+          location: "São Paulo, SP",
+          role: "Desenvolvedor Front-end",
+          period: "Dez 2023 a Jan 2024",
+          summary:
+            "Desenvolvimento de duas aplicações web integradas ao back-end corporativo para cadastro, consulta e acompanhamento de documentos de clientes.",
+          highlights: [
+            "Implementei telas com React, TypeScript, Vite e Material UI conectadas a APIs REST para edição dinâmica e carregamento mais rápido no uso diário da operação.",
+            "Estruturei formulários e validações com React Hook Form e Zod, padronizando o projeto com ESLint para cortar erros de entrada e retrabalho.",
+          ],
+        },
+      ],
+      educationTitle: "Formação acadêmica e idiomas",
+      education: [
+        {
+          id: "puc-minas",
+          institution: "PUC Minas",
+          program: "Pós-graduação Lato Sensu em Engenharia de Software",
+          period: "Abr 2025 a Abr 2026",
         },
         {
-          id: "architecture",
-          icon: "architecture",
-          tone: "emerald",
-          title: "Arquitetura de Software",
-          description:
-            "Aplicação de Clean Code, princípios SOLID e padrões de projeto para construir sistemas fáceis de manter e escaláveis a longo prazo.",
-          tags: ["Clean Arch", "SOLID", "Design Patterns", "Microservices"],
+          id: "unifagoc",
+          institution: "UNIFAGOC",
+          program: "Bacharelado em Ciência da Computação",
+          period: "Jan 2021 a Dez 2024",
+        },
+        {
+          id: "english-live",
+          institution: "English Live",
+          program: "Formação contínua em Inglês",
+          period: "Mar 2025 a Mar 2027",
         },
       ],
     },
     about: {
-      eyebrow: "Trajetória Pessoal",
-      title: "Sobre Mim",
+      title: "Um pouco sobre mim",
+      noteLabel: "Base",
+      noteValue: "Guiricema, Minas Gerais · Atuação remota",
       paragraphs: [
-        "Sou um desenvolvedor apaixonado por resolver problemas complexos através de código limpo e arquiteturas bem definidas. Minha jornada na tecnologia começou com a curiosidade de entender como as coisas funcionavam por trás das telas.",
-        "Atualmente focado em ecossistemas JavaScript/TypeScript e Java, busco constantemente aprimorar minhas habilidades em construir aplicações de ponta a ponta. Acredito firmemente que a tecnologia deve servir como uma ferramenta para facilitar a vida das pessoas e impulsionar negócios.",
-        "Quando não estou codando, estou estudando novas tendências, participando de comunidades tech ou trabalhando em projetos pessoais para explorar novas ferramentas.",
+        "Sou o Marcos Paulo, desenvolvedor full stack de Guiricema, Minas Gerais. Desde 2023 venho concentrando meu trabalho em Node.js, Java e React, começando ainda durante a graduação em Ciência da Computação na UNIFAGOC.",
+        "Trabalhar tanto com interfaces usadas todo dia pela operação, na Addebitare Capital, quanto com infraestrutura, scripts de backup e suporte na Certa Soluções me ensinou a valorizar software previsível. Prefiro código direto, bem validado e fácil de dar manutenção a soluções complicadas sem necessidade.",
+        "Na pós-graduação em Engenharia de Software pela PUC Minas venho aprofundando arquitetura para sistemas single-tenant e multi-tenant, além de explorar projetos práticos unindo back-end, cloud e agentes de IA com Python e Gemini.",
       ],
     },
-    timeline: {
-      eyebrow: "Carreira & Formação",
-      title: "Crescimento Profissional",
+    stack: {
+      title: "Ferramentas e foco técnico",
       description:
-        "Uma visão cronológica da minha evolução técnica e acadêmica.",
+        "As tecnologias que uso no dia a dia para tirar sistemas do papel e manter tudo estável em produção.",
       items: [
         {
-          id: "postgrad",
-          period: "2025 - Atual",
-          title: "Pós-graduação em Engenharia de Software",
+          id: "backend",
+          icon: "backend",
+          title: "Back-end e arquitetura",
           description:
-            "Especialização em arquitetura de software, qualidade, padrões de projeto e desenvolvimento de sistemas escaláveis e resilientes.",
-          highlighted: true,
+            "Construção de APIs e serviços em Node.js, NestJS e ecossistema JVM com Java, Kotlin e Spring para aplicações single-tenant e multi-tenant.",
+          tools: ["Node.js", "NestJS", "Java", "Kotlin", "Spring", "REST"],
         },
         {
-          id: "support",
-          period: "2024 - 2025",
-          title: "Analista de Suporte Remoto",
+          id: "frontend",
+          icon: "frontend",
+          title: "Front-end e interfaces",
           description:
-            "Automatização de rotinas de backup utilizando PowerShell e Bash, reduzindo o tempo de restauração e aumentando a eficiência operacional.",
+            "Interfaces organizadas e responsivas com React, Next.js e TypeScript, dando atenção especial a formulários, tipagem e performance de tela.",
+          tools: [
+            "React",
+            "Next.js",
+            "TypeScript",
+            "Vite",
+            "Material UI",
+            "Zod",
+          ],
         },
         {
-          id: "freelancer",
-          period: "2023 - 2024",
-          title: "Desenvolvedor Front-end Freelancer",
+          id: "ai",
+          icon: "ai",
+          title: "IA aplicada e automação",
           description:
-            "Desenvolvimento de aplicações corporativas com React, TypeScript e integração com APIs REST, priorizando performance e acessibilidade.",
+            "Criação de agentes em Python com Gemini, RAG e padrão ReAct, além de scripts em PowerShell e Bash para automatizar tarefas repetitivas.",
+          tools: ["Python", "Gemini", "RAG", "ReAct", "PowerShell", "Bash"],
         },
         {
-          id: "graduation",
-          period: "2021 - 2024",
-          title: "Graduação Ciência da Computação",
+          id: "cloud",
+          icon: "cloud",
+          title: "Cloud e entrega contínua",
           description:
-            "Construção de uma base sólida em desenvolvimento de software, algoritmos, bancos de dados e arquitetura de sistemas através de práticas de engenharia de software.",
-        },
-      ],
-    },
-    certifications: {
-      eyebrow: "Reconhecimentos",
-      title: "Certificações",
-      description:
-        "Validações contínuas de competências técnicas e metodologias.",
-      items: [
-        {
-          id: "english-live",
-          icon: "english",
-          issuer: "English Live",
-          title: "Proficiência em Inglês",
-        },
-        {
-          id: "sebrae",
-          icon: "business",
-          issuer: "SEBRAE",
-          title: "Empreendedorismo Digital",
-        },
-        {
-          id: "udemy-kotlin",
-          icon: "kotlin",
-          issuer: "Udemy",
-          title: "Dev com Kotlin",
-        },
-        {
-          id: "udemy-docker",
-          icon: "docker",
-          issuer: "Udemy",
-          title: "Docker para Desenvolvedores",
+            "Empacotamento com Docker, uso de AWS e Supabase e pipelines automatizados para publicar mudanças com segurança.",
+          tools: [
+            "Docker",
+            "AWS",
+            "Supabase",
+            "GitHub Actions",
+            "Vercel",
+            "Git",
+          ],
         },
       ],
     },
@@ -301,206 +303,215 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         whatsapp: "WhatsApp",
         email: "E-mail",
       },
-      title: "Vamos Conversar?",
+      title: "Bora conversar?",
       description:
-        "Estou sempre aberto a discutir novos projetos, ideias criativas ou oportunidades para agregar ao seu time técnico.",
+        "Se você tiver uma oportunidade, um projeto em mente ou quiser trocar ideia sobre desenvolvimento, pode me chamar por aqui.",
       whatsappInfo: {
-        directLabel: "WhatsApp Direto",
+        directLabel: "WhatsApp direto",
         directValue: "+55 (32) 99961-5269",
         directHref: "https://wa.me/5532999615269",
-        responseLabel: "Tempo médio",
-        responseValue: "Resposta em até 1 hora",
+        responseLabel: "Retorno",
+        responseValue: "Costumo responder no mesmo dia",
       },
       emailInfo: {
-        emailLabel: "E-mail Profissional",
+        emailLabel: "E-mail",
         emailValue: "marcospvs96@gmail.com",
         emailHref: "mailto:marcospvs96@gmail.com",
         locationLabel: "Localização",
-        locationValue: "Minas Gerais, Brasil",
+        locationValue: "Guiricema, MG, Brasil",
       },
       form: {
-        nameLabel: "Nome completo",
-        namePlaceholder: "Ex: Carlos Silva",
-        contactLabel: "Seu contato (E-mail ou WhatsApp)",
-        contactPlaceholder: "carlos@exemplo.com ou (31) 99999-9999",
+        nameLabel: "Seu nome",
+        namePlaceholder: "Ex: Ana Paula",
+        contactLabel: "Seu e-mail ou WhatsApp",
+        contactPlaceholder: "ana@empresa.com ou (32) 99999-9999",
         messageLabel: "Mensagem",
-        messagePlaceholder: "Como posso ajudar no seu projeto?",
-        submit: "Enviar Mensagem",
-        submitted: "Mensagem preparada! Obrigado pelo contato.",
+        messagePlaceholder: "Me conte um pouco sobre a vaga ou o projeto.",
+        submit: "Enviar mensagem",
+        submitted: "Tudo certo, abri seu aplicativo para finalizar o envio.",
         errors: {
-          name: "Informe seu nome completo.",
-          contact: "Informe um e-mail ou WhatsApp para retorno.",
-          message: "Escreva uma breve mensagem sobre o projeto.",
+          name: "Informe seu nome para eu saber quem está escrevendo.",
+          contact: "Deixe um e-mail ou WhatsApp para eu conseguir responder.",
+          message: "Escreva uma breve mensagem antes de enviar.",
         },
       },
     },
     footer: {
-      copyright: "© 2025 Marcos Paulo Vimieiro. Todos os direitos reservados.",
+      copyright: "© 2026 Marcos Paulo Vimieiro",
+      resumeLabel: "Currículo",
     },
   },
   en: {
     nav: {
-      about: "About Me",
-      specialties: "Specialties",
-      timeline: "Timeline",
-      certifications: "Certifications",
+      projects: "Projects",
+      experience: "Experience",
+      about: "About",
+      stack: "Stack",
       contact: "Contact",
-      downloadResume: "Download Resume",
+      downloadResume: "Resume",
       resumeHref:
         "https://drive.google.com/file/d/15p12pUQnC8RRMpiqZqmaiKY612wmKg6J/view?usp=sharing",
       openMenu: "Open navigation menu",
       menuTitle: "Navigation",
-      menuDescription: "Jump quickly to any section of the portfolio.",
+      menuDescription: "Jump directly to any section of the portfolio.",
     },
     brand: {
       name: "Marcos Paulo",
-      tagline: "Full Stack Dev",
-      footerTagline: "Full Stack Developer",
-      logoAlt: "Marcos Paulo Logo",
+      role: "Full Stack Developer",
     },
     hero: {
-      status: "Available for new challenges and projects",
-      headlinePrefix: "Building",
-      headlineHighlight: "modern, scalable",
-      headlineSuffix: "and high-performance applications.",
+      headline: "Marcos Paulo Vimieiro",
       description:
-        "Full Stack Developer passionate about clean architecture and consistent digital products. Specialized in Node.js, Java, React, and Next.js.",
-      primaryCta: "View Journey",
-      secondaryCta: "Get in Touch",
-      githubCta: "GitHub",
-      githubHref: "https://github.com/marcospaulov",
-      metrics: [
-        { value: "+2", label: "Years of Study" },
-        { value: "4", label: "Certifications" },
-        { value: "1", label: "Postgraduate" },
-      ],
-      portraitAlt: "Marcos Paulo Vimieiro",
-      handle: "@marcospaulov",
-      roleBadge: "Full Stack",
-      pills: {
-        topRight: "React & Next.js",
-        bottomLeft: "Node & Java",
-      },
+        "Full Stack Developer based in Minas Gerais, Brazil. Since 2023 I have been building web software with Node.js, Java, and React.",
+      primaryCta: "See my work",
+      portraitAlt: "Studio portrait of Marcos Paulo Vimieiro",
+      locationNote: "Guiricema, MG, Brazil",
+      focusNote: "Node.js · Java · React · AI",
     },
-    specialties: {
-      eyebrow: "Capabilities",
-      title: "Technical Specialties",
+    projects: {
+      title: "Selected projects",
       description:
-        "Structured areas of expertise focused on software quality, robust architecture, and great user experience.",
+        "Real tools I built from scratch, from clinic scheduling software to automated technical documentation.",
+      repoLabel: "View on GitHub",
       items: [
         {
-          id: "frontend",
-          icon: "frontend",
-          tone: "orange",
-          title: "Frontend Development",
+          id: "fisiolink",
+          visual: "fisiolink",
+          category: "Full Stack SaaS",
+          title: "FisioLink",
           description:
-            "Building reactive, accessible, and usability-focused interfaces with clean componentization and predictable state management.",
-          tags: ["React", "Next.js", "TypeScript", "TailwindCSS"],
+            "End-to-end SaaS application for scheduling and managing physiotherapy appointments. Built the NestJS backend integrated with Supabase, the Next.js web interface, and automated GitHub Actions CI/CD deploying to Vercel.",
+          stack: ["NestJS", "Next.js", "Supabase", "GitHub Actions", "Vercel"],
+          href: "https://github.com/marcospaulov",
         },
         {
-          id: "backend",
-          icon: "backend",
-          tone: "amber",
-          title: "Backend Development",
+          id: "react-ai-doc-agent",
+          visual: "react-ai-agent",
+          category: "AI Agent",
+          title: "React AI Documentation Agent",
           description:
-            "Developing resilient and secure RESTful APIs, relational data modeling, and optimized processing workflows.",
-          tags: ["Node.js", "Java", "Express", "PostgreSQL"],
+            "Intelligent agent written in Python with Gemini using the ReAct paradigm and tools to inspect codebases, files, and Git repositories, automating technical documentation generation.",
+          stack: ["Python", "Gemini", "ReAct", "RAG", "Git"],
+          href: "https://github.com/marcospaulov",
+        },
+      ],
+    },
+    experience: {
+      title: "Experience and education",
+      description:
+        "Hands-on work across front-end systems, automation, and client operations alongside my software engineering studies.",
+      roles: [
+        {
+          id: "certa-solucoes",
+          company: "Certa Soluções",
+          location: "Ubá, Brazil",
+          role: "Full Stack Developer",
+          period: "May 2024 to Feb 2025",
+          current: true,
+          summary:
+            "Owned client backup reliability, operational scripting, and remote technical support across corporate environments.",
+          highlights: [
+            "Managed and optimized local and remote backup routines, keeping 100% data integrity and cutting recovery time by 30% during failures.",
+            "Built PowerShell and Bash scripts to automate backup execution and validation, lifting efficiency by 40% and lowering data-loss incidents by 25%.",
+            "Resolved over 90% of remote support requests across workstations, servers, and printers on first contact while coordinating technical visits with internal teams.",
+          ],
         },
         {
-          id: "cloud",
-          icon: "cloud",
-          tone: "blue",
-          title: "Cloud & Infrastructure",
-          description:
-            "Containerization with Docker, automated CI/CD pipelines, and fast deployments across cloud and edge environments.",
-          tags: ["Docker", "AWS", "CI/CD", "Vercel"],
+          id: "addebitare-capital",
+          company: "Addebitare Capital S.A.",
+          location: "São Paulo, Brazil",
+          role: "Front-end Developer",
+          period: "Dec 2023 to Jan 2024",
+          summary:
+            "Built two web applications integrated with the corporate backend for daily client document registration, search, and review.",
+          highlights: [
+            "Implemented React, TypeScript, Vite, and Material UI interfaces connected to REST APIs for faster screen loads and dynamic data updates.",
+            "Structured and validated forms with React Hook Form and Zod, enforcing ESLint rules to reduce validation bugs and rework.",
+          ],
+        },
+      ],
+      educationTitle: "Education and languages",
+      education: [
+        {
+          id: "puc-minas",
+          institution: "PUC Minas",
+          program: "Postgraduate Specialization in Software Engineering",
+          period: "Apr 2025 to Apr 2026",
         },
         {
-          id: "architecture",
-          icon: "architecture",
-          tone: "emerald",
-          title: "Software Architecture",
-          description:
-            "Applying Clean Code, SOLID principles, and design patterns to build maintainable, long-term scalable systems.",
-          tags: ["Clean Arch", "SOLID", "Design Patterns", "Microservices"],
+          id: "unifagoc",
+          institution: "UNIFAGOC",
+          program: "B.S. in Computer Science",
+          period: "Jan 2021 to Dec 2024",
+        },
+        {
+          id: "english-live",
+          institution: "English Live",
+          program: "Ongoing English Proficiency Program",
+          period: "Mar 2025 to Mar 2027",
         },
       ],
     },
     about: {
-      eyebrow: "Personal Journey",
-      title: "About Me",
+      title: "A bit about me",
+      noteLabel: "Based in",
+      noteValue: "Guiricema, Minas Gerais · Remote",
       paragraphs: [
-        "I am a developer passionate about solving complex problems through clean code and well-defined architectures. My journey in technology started with curiosity about how things worked behind the scenes.",
-        "Currently focused on JavaScript/TypeScript and Java ecosystems, I constantly refine my skills in building end-to-end applications. I firmly believe technology should serve as a tool to make people's lives easier and drive businesses forward.",
-        "When I am not coding, I am studying emerging trends, engaging with tech communities, or building personal projects to explore new tools.",
+        "I'm Marcos Paulo, a full stack developer from Guiricema, Minas Gerais. I started focusing on Node.js, Java, and React in 2023 while finishing my Computer Science degree at UNIFAGOC.",
+        "Working on daily operational interfaces at Addebitare Capital and backup automation and technical support at Certa Soluções shaped how I approach code. I care about building software that is clear, predictable, and easy to maintain once real people depend on it.",
+        "Through my postgraduate studies in Software Engineering at PUC Minas, I focus on single-tenant and multi-tenant architectures while building practical projects combining web applications, cloud pipelines, and AI agents with Python and Gemini.",
       ],
     },
-    timeline: {
-      eyebrow: "Career & Education",
-      title: "Professional Growth",
+    stack: {
+      title: "Stack and technical focus",
       description:
-        "A chronological view of my technical and academic evolution.",
+        "The languages, frameworks, and tools I rely on to ship and maintain production systems.",
       items: [
         {
-          id: "postgrad",
-          period: "2025 - Present",
-          title: "Postgraduate in Software Engineering",
+          id: "backend",
+          icon: "backend",
+          title: "Backend and architecture",
           description:
-            "Specialization in software architecture, quality, design patterns, and building scalable, resilient systems.",
-          highlighted: true,
+            "Building APIs and services with Node.js, NestJS, and the JVM stack using Java, Kotlin, and Spring across single-tenant and multi-tenant setups.",
+          tools: ["Node.js", "NestJS", "Java", "Kotlin", "Spring", "REST"],
         },
         {
-          id: "support",
-          period: "2024 - 2025",
-          title: "Remote Support Analyst",
+          id: "frontend",
+          icon: "frontend",
+          title: "Frontend and interfaces",
           description:
-            "Automated backup routines using PowerShell and Bash, reducing restore times and improving operational efficiency.",
+            "Responsive, well-structured interfaces built with React, Next.js, and TypeScript, paying close attention to form validation and everyday speed.",
+          tools: [
+            "React",
+            "Next.js",
+            "TypeScript",
+            "Vite",
+            "Material UI",
+            "Zod",
+          ],
         },
         {
-          id: "freelancer",
-          period: "2023 - 2024",
-          title: "Freelance Front-end Developer",
+          id: "ai",
+          icon: "ai",
+          title: "Applied AI and automation",
           description:
-            "Built corporate applications with React, TypeScript, and REST API integrations, prioritizing performance and accessibility.",
+            "Developing Python agents using Gemini, RAG, and the ReAct pattern alongside PowerShell and Bash scripts for operational automation.",
+          tools: ["Python", "Gemini", "RAG", "ReAct", "PowerShell", "Bash"],
         },
         {
-          id: "graduation",
-          period: "2021 - 2024",
-          title: "B.S. in Computer Science",
+          id: "cloud",
+          icon: "cloud",
+          title: "Cloud and delivery",
           description:
-            "Built a strong foundation in software development, algorithms, databases, and systems architecture through software engineering practices.",
-        },
-      ],
-    },
-    certifications: {
-      eyebrow: "Credentials",
-      title: "Certifications",
-      description:
-        "Continuous validation of technical competencies and methodologies.",
-      items: [
-        {
-          id: "english-live",
-          icon: "english",
-          issuer: "English Live",
-          title: "English Proficiency",
-        },
-        {
-          id: "sebrae",
-          icon: "business",
-          issuer: "SEBRAE",
-          title: "Digital Entrepreneurship",
-        },
-        {
-          id: "udemy-kotlin",
-          icon: "kotlin",
-          issuer: "Udemy",
-          title: "Kotlin Development",
-        },
-        {
-          id: "udemy-docker",
-          icon: "docker",
-          issuer: "Udemy",
-          title: "Docker for Developers",
+            "Containerizing applications with Docker, working with AWS and Supabase, and automating releases with predictable CI/CD pipelines.",
+          tools: [
+            "Docker",
+            "AWS",
+            "Supabase",
+            "GitHub Actions",
+            "Vercel",
+            "Git",
+          ],
         },
       ],
     },
@@ -509,41 +520,42 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         whatsapp: "WhatsApp",
         email: "Email",
       },
-      title: "Let's Talk?",
+      title: "Want to talk?",
       description:
-        "I am always open to discussing new projects, creative ideas, or opportunities to contribute to your engineering team.",
+        "If you have a role in mind, a project to build, or just want to talk software engineering, reach out here.",
       whatsappInfo: {
         directLabel: "Direct WhatsApp",
         directValue: "+55 (32) 99961-5269",
         directHref: "https://wa.me/5532999615269",
-        responseLabel: "Average reply",
-        responseValue: "Usually within 1 hour",
+        responseLabel: "Reply time",
+        responseValue: "Usually the same day",
       },
       emailInfo: {
-        emailLabel: "Work Email",
+        emailLabel: "Email",
         emailValue: "marcospvs96@gmail.com",
         emailHref: "mailto:marcospvs96@gmail.com",
         locationLabel: "Location",
-        locationValue: "Minas Gerais, Brazil",
+        locationValue: "Guiricema, MG, Brazil",
       },
       form: {
-        nameLabel: "Full name",
-        namePlaceholder: "e.g. Carlos Silva",
-        contactLabel: "Your contact (Email or WhatsApp)",
-        contactPlaceholder: "carlos@example.com or +55 (31) 99999-9999",
+        nameLabel: "Your name",
+        namePlaceholder: "e.g. Alex Rivera",
+        contactLabel: "Your email or WhatsApp",
+        contactPlaceholder: "alex@company.com or +55 (32) 99999-9999",
         messageLabel: "Message",
-        messagePlaceholder: "How can I help with your project?",
-        submit: "Send Message",
-        submitted: "Message ready! Thanks for reaching out.",
+        messagePlaceholder: "Tell me a bit about the role or project.",
+        submit: "Send message",
+        submitted: "Message ready, your app should open to finish sending.",
         errors: {
-          name: "Please enter your full name.",
-          contact: "Please provide an email or WhatsApp number.",
-          message: "Please write a short message about your project.",
+          name: "Please share your name so I know who is reaching out.",
+          contact: "Please include an email or WhatsApp so I can reply.",
+          message: "Please write a short message before sending.",
         },
       },
     },
     footer: {
-      copyright: "© 2025 Marcos Paulo Vimieiro. All rights reserved.",
+      copyright: "© 2026 Marcos Paulo Vimieiro",
+      resumeLabel: "Resume",
     },
   },
 };

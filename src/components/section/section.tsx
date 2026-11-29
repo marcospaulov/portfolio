@@ -5,9 +5,9 @@ import type * as React from "react";
 const sectionVariants = cva("scroll-mt-24", {
   variants: {
     variant: {
-      default: "space-y-8",
+      default: "space-y-10",
       spaced: "space-y-12",
-      hero: "flex flex-col-reverse items-center justify-between gap-12 pt-4 md:flex-row md:pt-10",
+      hero: "relative -mt-16 pt-24 pb-8 sm:pt-28 md:pt-30 md:pb-12",
       surface:
         "relative overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-10 md:p-12",
     },
@@ -36,9 +36,9 @@ const sectionGlowVariants = cva(
   {
     variants: {
       position: {
-        "bottom-right": "-right-24 -bottom-24 size-80 bg-orange-600/10",
-        "top-right": "-top-24 -right-24 size-80 bg-orange-600/10",
-        "bottom-left": "-bottom-24 -left-24 size-80 bg-orange-600/10",
+        "bottom-right": "-right-24 -bottom-24 size-80 bg-accent-warm/8",
+        "top-right": "-top-24 -right-24 size-80 bg-accent-warm/8",
+        "bottom-left": "-bottom-24 -left-24 size-80 bg-accent-warm/8",
       },
     },
     defaultVariants: {
@@ -76,9 +76,7 @@ function AmbientBackground({
       className={cn("pointer-events-none fixed inset-0 z-0", className)}
       {...props}
     >
-      <div className="ember-glow absolute inset-0" />
-      <div className="absolute top-1/3 -right-60 size-96 rounded-full bg-orange-600/5 blur-[140px]" />
-      <div className="absolute bottom-10 -left-60 size-96 rounded-full bg-orange-600/5 blur-[140px]" />
+      <div className="studio-aura absolute inset-0" />
     </div>
   );
 }

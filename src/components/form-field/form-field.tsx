@@ -11,7 +11,7 @@ function FormField({ className, invalid = false, ...props }: FormFieldProps) {
     <div
       data-slot="form-field"
       data-invalid={invalid || undefined}
-      className={cn("group/form-field space-y-1.5", className)}
+      className={cn("group/form-field space-y-2", className)}
       {...props}
     />
   );
@@ -24,7 +24,7 @@ function FormFieldLabel({ className, ...props }: FormFieldLabelProps) {
     <Label
       data-slot="form-field-label"
       className={cn(
-        "font-mono text-xs font-medium text-zinc-300 group-data-[invalid=true]/form-field:text-destructive-foreground",
+        "text-sm font-medium text-foreground/90 group-data-[invalid=true]/form-field:text-destructive-foreground",
         className,
       )}
       {...props}
@@ -37,7 +37,7 @@ function FormFieldError({ className, ...props }: React.ComponentProps<"p">) {
     <p
       role="alert"
       data-slot="form-field-error"
-      className={cn("font-mono text-xs text-red-400", className)}
+      className={cn("text-sm text-red-400", className)}
       {...props}
     />
   );

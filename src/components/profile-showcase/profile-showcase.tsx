@@ -6,7 +6,7 @@ function ProfileShowcase({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="profile-showcase"
       className={cn(
-        "relative size-64 rounded-2xl bg-linear-to-b from-orange-500/40 via-border to-transparent p-1 sm:size-80",
+        "relative size-64 rounded-2xl bg-linear-to-b from-border-strong via-border to-transparent p-px sm:size-80",
         className,
       )}
       {...props}
@@ -22,7 +22,7 @@ function ProfileShowcaseFrame({
     <div
       data-slot="profile-showcase-frame"
       className={cn(
-        "group/profile relative size-full overflow-hidden rounded-[14px] border border-border bg-card",
+        "group/profile relative size-full overflow-hidden rounded-[15px] bg-black",
         className,
       )}
       {...props}
@@ -39,7 +39,7 @@ function ProfileShowcaseScrim({
       aria-hidden="true"
       data-slot="profile-showcase-scrim"
       className={cn(
-        "pointer-events-none absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent opacity-60",
+        "pointer-events-none absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent opacity-70",
         className,
       )}
       {...props}
@@ -55,7 +55,7 @@ function ProfileShowcaseCaption({
     <div
       data-slot="profile-showcase-caption"
       className={cn(
-        "absolute right-3 bottom-3 left-3 flex items-center justify-between rounded-lg border border-border bg-background/80 p-2.5 backdrop-blur-md",
+        "absolute right-3 bottom-3 left-3 flex items-center justify-between rounded-lg border border-border bg-background/85 px-3 py-2 backdrop-blur-md",
         className,
       )}
       {...props}

@@ -1,15 +1,8 @@
-import {
-  Brand,
-  BrandMark,
-  BrandName,
-  BrandTagline,
-  BrandText,
-} from "@components/brand";
+import { Brand, BrandName } from "@components/brand";
 import { LanguageToggle } from "@components/language-toggle";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "@ui/button";
-import { Download, Menu } from "lucide-react";
-import Image from "next/image";
+import { ArrowUpRight, Menu } from "lucide-react";
 import {
   Navbar,
   NavbarActions,
@@ -31,36 +24,30 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Navbar>
+    <Navbar scrolled>
       <NavbarContainer>
         <Brand href="#inicio">
-          <BrandMark>
-            <Image
-              src="/logo.svg"
-              alt="Logo Marcos Paulo"
-              width={28}
-              height={28}
-            />
-          </BrandMark>
-          <BrandText>
-            <BrandName>Marcos Paulo</BrandName>
-            <BrandTagline>Full Stack Dev</BrandTagline>
-          </BrandText>
+          <BrandName>
+            Marcos Paulo
+            <span aria-hidden="true" className="text-accent-warm">
+              .
+            </span>
+          </BrandName>
         </Brand>
         <NavbarNav>
-          <NavbarLink href="#sobre" active>
-            Sobre Mim
+          <NavbarLink href="#projetos" active>
+            Projetos
           </NavbarLink>
-          <NavbarLink href="#especialidades">Especialidades</NavbarLink>
-          <NavbarLink href="#experiencia">Linha do Tempo</NavbarLink>
-          <NavbarLink href="#certificados">Certificados</NavbarLink>
+          <NavbarLink href="#experiencia">Experiência</NavbarLink>
+          <NavbarLink href="#sobre">Sobre</NavbarLink>
+          <NavbarLink href="#stack">Stack</NavbarLink>
           <NavbarLink href="#contato">Contato</NavbarLink>
         </NavbarNav>
         <NavbarActions>
           <LanguageToggle />
-          <Button size="sm" className="hidden sm:inline-flex">
-            <Download />
-            Download Currículo
+          <Button variant="outline" size="sm" className="hidden sm:inline-flex">
+            Currículo
+            <ArrowUpRight />
           </Button>
           <Button
             variant="outline"

@@ -36,7 +36,7 @@ function LanguageToggle({
       className={cn("inline-flex", className)}
       {...props}
     >
-      <TabsList className="h-8 rounded-md p-0.5 font-mono text-xs">
+      <TabsList className="h-9 rounded-md p-0.5 text-sm">
         {children ?? (
           <>
             <LanguageToggleItem value="pt">PT</LanguageToggleItem>
@@ -60,7 +60,7 @@ function LanguageToggleItem({ className, ...props }: LanguageToggleItemProps) {
     <TabsTrigger
       data-slot="language-toggle-item"
       className={cn(
-        "rounded-lg px-2.5 py-1 font-mono text-xs data-active:bg-secondary data-active:text-foreground",
+        "rounded px-2.5 py-1 text-sm font-medium data-active:bg-secondary data-active:text-foreground",
         className,
       )}
       {...props}
