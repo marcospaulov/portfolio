@@ -1,331 +1,349 @@
 "use client";
 
-import {
-  FloatingPill,
-  FloatingPillIcon,
-  FloatingPillLabel,
-} from "@components/floating-pill";
-import { IconBox } from "@components/icon-box";
 import { useLocale } from "@components/layout";
-import {
-  MetricItem,
-  MetricLabel,
-  MetricList,
-  MetricValue,
-} from "@components/metric";
-import {
-  ProfileShowcase,
-  ProfileShowcaseCaption,
-  ProfileShowcaseFrame,
-  ProfileShowcaseScrim,
-} from "@components/profile-showcase";
+import { Reveal } from "@components/motion";
 import { Section } from "@components/section";
 import {
   SectionHeader,
   SectionHeaderDescription,
-  SectionHeaderEyebrow,
   SectionHeaderGroup,
   SectionHeaderTitle,
 } from "@components/section-header";
-import { PulseDot, StatusBadge } from "@components/status-badge";
-import {
-  Timeline,
-  TimelineCard,
-  TimelineContent,
-  TimelineDescription,
-  TimelineDot,
-  TimelineItem,
-  TimelinePeriod,
-  TimelineTitle,
-} from "@components/timeline";
-import type { CertificationIconKey, SpecialtyIconKey } from "@lib/content";
-import { Badge } from "@ui/badge";
+import type { StackIconKey } from "@lib/content";
 import { buttonVariants } from "@ui/button";
-import { Card } from "@ui/card";
 import { cn } from "cn";
 import {
-  ArrowRight,
+  ArrowDown,
+  ArrowUpRight,
+  Bot,
   Cloud,
-  Code2,
-  Container,
-  Cpu,
-  Database,
-  Globe,
-  GraduationCap,
-  Languages,
+  LayoutGrid,
   Server,
-  Terminal,
 } from "lucide-react";
 import Image from "next/image";
-import { ContactSection } from "./components";
+import { ContactSection, ProjectVisual } from "./components";
 
-const specialtyIcons: Record<SpecialtyIconKey, React.ReactNode> = {
-  frontend: <Globe />,
-  backend: <Server />,
-  cloud: <Cloud />,
-  architecture: <Cpu />,
-};
-
-const certificationIcons: Record<CertificationIconKey, React.ReactNode> = {
-  english: <Languages />,
-  business: <GraduationCap />,
-  kotlin: <Code2 />,
-  docker: <Container />,
+const stackIcons: Record<StackIconKey, React.ReactNode> = {
+  backend: <Server className="size-5" />,
+  frontend: <LayoutGrid className="size-5" />,
+  ai: <Bot className="size-5" />,
+  cloud: <Cloud className="size-5" />,
 };
 
 function LandingPage() {
   const { content } = useLocale();
-  const { hero, specialties, about, timeline, certifications } = content;
+  const { hero, projects, experience, about, stack } = content;
 
   return (
-    <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 space-y-28 px-4 pt-4 pb-12 sm:px-8 md:pt-8 md:pb-20">
-      {/* Hero Section */}
-      <Section id="inicio" variant="hero">
-        <div className="flex-1 space-y-6 text-left">
-          <StatusBadge>
-            <PulseDot tone="emerald" size="md" />
-            {hero.status}
-          </StatusBadge>
+    <main className="relative z-10 flex flex-1 flex-col">
+      {/* Studio Hero Section - Full-bleed to y = 0 behind borderless header */}
+      <Section
+        id="inicio"
+        variant="hero"
+        className="w-full overflow-hidden border-b border-border/70 bg-[#070709]"
+      >
+        <div
+          aria-hidden="true"
+          className="studio-grid pointer-events-none absolute inset-0"
+        />
 
-          <h1 className="font-heading text-4xl leading-[1.15] font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            {hero.headlinePrefix} <br />
-            <span className="bg-linear-to-r from-orange-400 via-amber-400 to-orange-500 bg-clip-text text-transparent">
-              {hero.headlineHighlight}
-            </span>{" "}
-            <br className="hidden sm:inline" />
-            {hero.headlineSuffix}
+        <div className="relative mx-auto flex max-w-6xl flex-col items-center px-5 text-center sm:px-8">
+          <h1 className="type-display animate-hero-rise max-w-4xl font-heading font-bold text-foreground">
+            {hero.headline}
           </h1>
 
-          <p className="max-w-xl text-base leading-relaxed font-normal text-muted-foreground sm:text-lg">
+          <p
+            style={{ animationDelay: "90ms" }}
+            className="type-body animate-hero-rise mt-5 max-w-[52ch] text-muted-foreground"
+          >
             {hero.description}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div
+            style={{ animationDelay: "160ms" }}
+            className="animate-hero-rise mt-7"
+          >
             <a
-              href="#experiencia"
+              href="#projetos"
               className={cn(
                 buttonVariants({ variant: "default", size: "lg" }),
-                "font-semibold",
+                "group/cta font-semibold",
               )}
             >
               {hero.primaryCta}
-              <ArrowRight />
-            </a>
-            <a
-              href="#contato"
-              className={buttonVariants({ variant: "outline", size: "lg" })}
-            >
-              {hero.secondaryCta}
-            </a>
-            <a
-              href={hero.githubHref}
-              target="_blank"
-              rel="noreferrer"
-              className={buttonVariants({ variant: "outline", size: "lg" })}
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="size-4"
-              >
-                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-              </svg>
-              {hero.githubCta}
+              <ArrowDown className="transition-transform duration-[200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-y-0.5" />
             </a>
           </div>
 
-          <MetricList>
-            {hero.metrics.map((metric) => (
-              <MetricItem key={metric.label}>
-                <MetricLabel>{metric.label}</MetricLabel>
-                <MetricValue>{metric.value}</MetricValue>
-              </MetricItem>
-            ))}
-          </MetricList>
-        </div>
+          {/* Seamless Studio Portrait Stage */}
+          <div
+            style={{ animationDelay: "220ms" }}
+            className="animate-portrait-settle relative mt-8 w-full max-w-4xl sm:mt-10"
+          >
+            <div
+              aria-hidden="true"
+              className="portrait-rim pointer-events-none absolute inset-x-0 -top-8 bottom-0 mx-auto max-w-xl"
+            />
 
-        <div className="relative flex flex-1 items-center justify-center">
-          <ProfileShowcase>
-            <ProfileShowcaseFrame>
+            <div className="relative mx-auto h-[320px] w-[260px] overflow-hidden sm:h-[380px] sm:w-[320px] md:h-[400px] md:w-[340px]">
               <Image
                 src="/Classic Black-Tie Studio Portrait.png"
                 alt={hero.portraitAlt}
                 fill
                 priority
-                sizes="(max-width: 640px) 256px, 320px"
-                className="object-cover object-top transition-transform duration-500 group-hover/profile:scale-105"
+                sizes="(max-width: 640px) 260px, 340px"
+                className="object-cover object-top"
               />
-              <ProfileShowcaseScrim />
-              <ProfileShowcaseCaption>
-                <span className="font-mono text-xs text-zinc-300">
-                  {hero.handle}
-                </span>
-                <Badge
-                  variant="ember"
-                  className="h-auto rounded px-2 py-0.5 font-mono text-[11px]"
-                >
-                  {hero.roleBadge}
-                </Badge>
-              </ProfileShowcaseCaption>
-            </ProfileShowcaseFrame>
+              {/* Soft radial/edge dissolve into obsidian backdrop */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to top, #070709 0%, rgba(7,7,9,0.55) 16%, transparent 42%), linear-gradient(to right, #070709 0%, transparent 18%, transparent 82%, #070709 100%), linear-gradient(to bottom, #070709 0%, transparent 14%)",
+                }}
+              />
+            </div>
 
-            <FloatingPill position="top-right">
-              <FloatingPillIcon tone="orange">
-                <Terminal />
-              </FloatingPillIcon>
-              <FloatingPillLabel>{hero.pills.topRight}</FloatingPillLabel>
-            </FloatingPill>
-
-            <FloatingPill position="bottom-left">
-              <FloatingPillIcon tone="emerald">
-                <Database />
-              </FloatingPillIcon>
-              <FloatingPillLabel>{hero.pills.bottomLeft}</FloatingPillLabel>
-            </FloatingPill>
-          </ProfileShowcase>
-        </div>
-      </Section>
-
-      {/* Specialties Section */}
-      <Section id="especialidades">
-        <SectionHeader align="split">
-          <SectionHeaderGroup>
-            <SectionHeaderEyebrow>{specialties.eyebrow}</SectionHeaderEyebrow>
-            <SectionHeaderTitle>{specialties.title}</SectionHeaderTitle>
-          </SectionHeaderGroup>
-          <SectionHeaderDescription>
-            {specialties.description}
-          </SectionHeaderDescription>
-        </SectionHeader>
-
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {specialties.items.map((item) => (
-            <Card
-              key={item.id}
-              glow
-              className="justify-between gap-0 p-6 transition-all duration-200"
-            >
-              <div>
-                <IconBox tone={item.tone} className="mb-5">
-                  {specialtyIcons[item.icon]}
-                </IconBox>
-                <h3 className="mb-2 font-heading text-lg font-semibold tracking-tight text-foreground">
-                  {item.title}
-                </h3>
-                <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2 border-t border-border-subtle pt-4">
-                {item.tags.map((tag) => (
-                  <Badge key={tag} variant="tech">
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
-      {/* About Me Section */}
-      <Section id="sobre" variant="surface">
-        <div className="max-w-3xl space-y-6">
-          <SectionHeader align="left">
-            <SectionHeaderEyebrow>{about.eyebrow}</SectionHeaderEyebrow>
-            <SectionHeaderTitle>{about.title}</SectionHeaderTitle>
-          </SectionHeader>
-
-          <div className="space-y-4 text-sm leading-relaxed font-normal text-zinc-300 sm:text-base">
-            {about.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-            ))}
+            <div className="mt-2 flex flex-col items-center justify-between gap-2 border-t border-border/70 pt-4 text-sm text-muted-foreground sm:flex-row">
+              <span className="inline-flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 rounded-full bg-accent-warm"
+                />
+                {hero.locationNote}
+              </span>
+              <span className="font-mono text-sm text-muted-foreground">
+                {hero.focusNote}
+              </span>
+            </div>
           </div>
         </div>
       </Section>
 
-      {/* Timeline Section */}
-      <Section id="experiencia" variant="spaced">
-        <SectionHeader align="center">
-          <SectionHeaderEyebrow>{timeline.eyebrow}</SectionHeaderEyebrow>
-          <SectionHeaderTitle>{timeline.title}</SectionHeaderTitle>
-          <SectionHeaderDescription>
-            {timeline.description}
-          </SectionHeaderDescription>
-        </SectionHeader>
+      {/* Main Content Container */}
+      <div className="mx-auto w-full max-w-6xl space-y-24 px-5 py-20 sm:px-8 md:space-y-32 md:py-28">
+        {/* Selected Projects */}
+        <Section id="projetos">
+          <Reveal>
+            <SectionHeader align="split">
+              <SectionHeaderGroup>
+                <SectionHeaderTitle>{projects.title}</SectionHeaderTitle>
+              </SectionHeaderGroup>
+              <SectionHeaderDescription>
+                {projects.description}
+              </SectionHeaderDescription>
+            </SectionHeader>
+          </Reveal>
 
-        <Timeline>
-          {timeline.items.map((item, index) => {
-            const side = index % 2 === 0 ? "left" : "right";
-            return (
-              <TimelineItem
-                key={item.id}
-                side={side}
-                highlighted={item.highlighted}
-              >
-                <TimelineDot />
-                <TimelineContent>
-                  <TimelineCard>
-                    <TimelinePeriod>
-                      {item.highlighted ? (
-                        <StatusBadge className="rounded px-2 py-0.5 font-mono text-[11px]">
-                          <PulseDot tone="orange" size="sm" />
-                          {item.period}
-                        </StatusBadge>
-                      ) : (
-                        item.period
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {projects.items.map((project, index) => (
+              <Reveal key={project.id} delay={index * 90}>
+                <article className="group/project card-glow flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
+                  <ProjectVisual variant={project.visual} />
+
+                  <div className="flex flex-1 flex-col justify-between gap-6 p-6 sm:p-7">
+                    <div className="space-y-3">
+                      <p className="text-sm font-medium text-accent-warm-soft">
+                        {project.category}
+                      </p>
+                      <h3 className="font-heading type-body font-semibold text-foreground">
+                        {project.title}
+                      </h3>
+                      <p className="type-body text-muted-foreground">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col gap-4 border-t border-border-subtle pt-5 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="font-mono text-sm text-muted-foreground">
+                        {project.stack.join(" · ")}
+                      </p>
+
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group/link inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground transition-colors duration-[180ms] hover:text-accent-warm-soft"
+                      >
+                        {projects.repoLabel}
+                        <ArrowUpRight className="size-4 transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+
+        {/* Experience and Education */}
+        <Section id="experiencia" variant="spaced">
+          <Reveal>
+            <SectionHeader align="split">
+              <SectionHeaderGroup>
+                <SectionHeaderTitle>{experience.title}</SectionHeaderTitle>
+              </SectionHeaderGroup>
+              <SectionHeaderDescription>
+                {experience.description}
+              </SectionHeaderDescription>
+            </SectionHeader>
+          </Reveal>
+
+          <div className="divide-y divide-border border-b border-border">
+            {experience.roles.map((role, index) => (
+              <Reveal key={role.id} delay={index * 80}>
+                <article className="grid grid-cols-1 gap-6 py-9 first:pt-2 md:grid-cols-12 md:gap-8">
+                  <div className="space-y-1.5 md:col-span-4">
+                    <h3 className="font-heading type-body font-semibold text-foreground">
+                      {role.company}
+                    </h3>
+                    <p className="inline-flex items-center gap-2 font-mono text-sm text-muted-foreground tabular-nums">
+                      {role.current && (
+                        <span
+                          aria-hidden="true"
+                          className="size-1.5 rounded-full bg-accent-warm"
+                        />
                       )}
-                    </TimelinePeriod>
-                    <TimelineTitle>{item.title}</TimelineTitle>
-                    <TimelineDescription>
-                      {item.description}
-                    </TimelineDescription>
-                  </TimelineCard>
-                </TimelineContent>
-              </TimelineItem>
-            );
-          })}
-        </Timeline>
-      </Section>
+                      {role.period}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {role.location}
+                    </p>
+                  </div>
 
-      {/* Certifications Section */}
-      <Section id="certificados">
-        <SectionHeader align="split">
-          <SectionHeaderGroup>
-            <SectionHeaderEyebrow>
-              {certifications.eyebrow}
-            </SectionHeaderEyebrow>
-            <SectionHeaderTitle>{certifications.title}</SectionHeaderTitle>
-          </SectionHeaderGroup>
-          <SectionHeaderDescription>
-            {certifications.description}
-          </SectionHeaderDescription>
-        </SectionHeader>
+                  <div className="space-y-4 md:col-span-8">
+                    <p className="font-heading type-body font-semibold text-foreground">
+                      {role.role}
+                    </p>
+                    <p className="max-w-[65ch] type-body text-muted-foreground">
+                      {role.summary}
+                    </p>
+                    <ul className="max-w-[65ch] space-y-2.5 type-body text-muted-foreground">
+                      {role.highlights.map((item) => (
+                        <li key={item.slice(0, 28)} className="flex gap-3">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2.5 size-1 shrink-0 rounded-full bg-accent-warm/80"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {certifications.items.map((cert) => (
-            <Card
-              key={cert.id}
-              glow
-              className="items-center gap-0 p-5 text-center transition-all"
-            >
-              <IconBox tone="muted" size="lg" className="mb-4">
-                {certificationIcons[cert.icon]}
-              </IconBox>
-              <h3 className="font-heading text-sm font-semibold text-foreground">
-                {cert.issuer}
+          {/* Education Strip */}
+          <Reveal>
+            <div className="space-y-6 pt-2">
+              <h3 className="font-heading type-body font-semibold text-foreground">
+                {experience.educationTitle}
               </h3>
-              <p className="mt-1 font-mono text-xs text-muted-foreground">
-                {cert.title}
-              </p>
-            </Card>
-          ))}
+
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+                {experience.education.map((edu) => (
+                  <div
+                    key={edu.id}
+                    className="space-y-1.5 border-l border-border pl-4"
+                  >
+                    <p className="font-mono text-sm text-muted-foreground tabular-nums">
+                      {edu.period}
+                    </p>
+                    <p className="font-heading type-body font-semibold text-foreground">
+                      {edu.institution}
+                    </p>
+                    <p className="type-body text-muted-foreground">
+                      {edu.program}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </Section>
+      </div>
+
+      {/* Full-bleed Tonal About Section */}
+      <Section
+        id="sobre"
+        className="w-full border-y border-border/80 bg-surface/60 py-20 md:py-24"
+      >
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
+              <div className="space-y-4 md:col-span-4">
+                <h2 className="type-heading font-heading font-bold text-foreground">
+                  {about.title}
+                </h2>
+                <div className="space-y-1 pt-1">
+                  <p className="text-sm text-muted-foreground">
+                    {about.noteLabel}
+                  </p>
+                  <p className="text-sm font-medium text-foreground">
+                    {about.noteValue}
+                  </p>
+                </div>
+              </div>
+
+              <div className="max-w-[65ch] space-y-5 type-body text-foreground/85 md:col-span-8">
+                {about.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 28)}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          </Reveal>
         </div>
       </Section>
 
-      {/* Contact Section */}
-      <ContactSection />
+      {/* Stack & Contact Container */}
+      <div className="mx-auto w-full max-w-6xl space-y-24 px-5 py-20 sm:px-8 md:space-y-32 md:py-28">
+        {/* Technical Focus / Stack */}
+        <Section id="stack">
+          <Reveal>
+            <SectionHeader align="split">
+              <SectionHeaderGroup>
+                <SectionHeaderTitle>{stack.title}</SectionHeaderTitle>
+              </SectionHeaderGroup>
+              <SectionHeaderDescription>
+                {stack.description}
+              </SectionHeaderDescription>
+            </SectionHeader>
+          </Reveal>
+
+          <Reveal>
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
+              {stack.items.map((item) => (
+                <div
+                  key={item.id}
+                  className="group/stack flex flex-col justify-between gap-6 bg-card p-6 transition-colors duration-[200ms] hover:bg-[#141418] sm:p-8"
+                >
+                  <div className="space-y-3">
+                    <div className="inline-flex size-10 items-center justify-center rounded-lg border border-border bg-surface-container text-muted-foreground transition-colors duration-[200ms] group-hover/stack:border-accent-warm/30 group-hover/stack:text-accent-warm-soft">
+                      {stackIcons[item.icon]}
+                    </div>
+                    <h3 className="font-heading type-body font-semibold text-foreground">
+                      {item.title}
+                    </h3>
+                    <p className="type-body text-muted-foreground">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <p className="border-t border-border-subtle pt-4 font-mono text-sm text-muted-foreground">
+                    {item.tools.join(" · ")}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </Section>
+
+        {/* Contact Section */}
+        <ContactSection />
+      </div>
     </main>
   );
 }

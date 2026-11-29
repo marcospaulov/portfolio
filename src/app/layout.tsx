@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Marcos Paulo Vimieiro | Desenvolvedor Full Stack",
   description:
-    "Portfólio de Marcos Paulo Vimieiro, Desenvolvedor Full Stack com foco em Node.js, Java, React e Next.js. Construindo aplicações modernas e escaláveis.",
+    "Portfólio de Marcos Paulo Vimieiro, Desenvolvedor Full Stack em Minas Gerais com foco em Node.js, Java, React, Next.js e aplicações com IA.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

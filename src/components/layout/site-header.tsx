@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  Brand,
-  BrandMark,
-  BrandName,
-  BrandTagline,
-  BrandText,
-} from "@components/brand";
+import { Brand, BrandName } from "@components/brand";
 import { LanguageToggle } from "@components/language-toggle";
 import {
   Navbar,
@@ -14,6 +8,7 @@ import {
   NavbarContainer,
   NavbarLink,
   NavbarNav,
+  NavbarProgress,
 } from "@components/navbar";
 import { Button, buttonVariants } from "@ui/button";
 import {
@@ -26,45 +21,94 @@ import {
   SheetTrigger,
 } from "@ui/sheet";
 import { cn } from "cn";
-import { Download, Menu } from "lucide-react";
-import Image from "next/image";
+import { ArrowUpRight, Menu } from "lucide-react";
 import * as React from "react";
 import { useLocale } from "./locale-provider";
+
+const sectionIds = ["projetos", "experiencia", "sobre", "stack", "contato"];
 
 function SiteHeader() {
   const { locale, setLocale, content } = useLocale();
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+  const [progress, setProgress] = React.useState(0);
+  const [activeSection, setActiveSection] = React.useState<string>("");
+
+  React.useEffect(() => {
+    function handleScroll() {
+      const scrollTop = window.scrollY;
+      setScrolled(scrollTop > 20);
+      if (scrollTop < 260) {
+        setActiveSection("");
+      }
+
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(docHeight > 0 ? scrollTop / docHeight : 0);
+    }
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  React.useEffect(() => {
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((node): node is HTMLElement => Boolean(node));
+
+    if (sections.length === 0) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      {
+        rootMargin: "-35% 0px -55% 0px",
+        threshold: 0,
+      },
+    );
+
+    for (const section of sections) {
+      observer.observe(section);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   const navItems = [
-    { href: "#sobre", label: content.nav.about },
-    { href: "#especialidades", label: content.nav.specialties },
-    { href: "#experiencia", label: content.nav.timeline },
-    { href: "#certificados", label: content.nav.certifications },
-    { href: "#contato", label: content.nav.contact },
+    { id: "projetos", href: "#projetos", label: content.nav.projects },
+    { id: "experiencia", href: "#experiencia", label: content.nav.experience },
+    { id: "sobre", href: "#sobre", label: content.nav.about },
+    { id: "stack", href: "#stack", label: content.nav.stack },
+    { id: "contato", href: "#contato", label: content.nav.contact },
   ];
 
   return (
-    <Navbar>
+    <Navbar scrolled={scrolled}>
       <NavbarContainer>
         <Brand href="#inicio">
-          <BrandMark>
-            <Image
-              src="/logo.svg"
-              alt={content.brand.logoAlt}
-              width={28}
-              height={28}
-              priority
-            />
-          </BrandMark>
-          <BrandText>
-            <BrandName>{content.brand.name}</BrandName>
-            <BrandTagline>{content.brand.tagline}</BrandTagline>
-          </BrandText>
+          <BrandName>
+            {content.brand.name}
+            <span aria-hidden="true" className="text-accent-warm">
+              .
+            </span>
+          </BrandName>
         </Brand>
 
         <NavbarNav aria-label={content.nav.menuTitle}>
           {navItems.map((item) => (
-            <NavbarLink key={item.href} href={item.href}>
+            <NavbarLink
+              key={item.href}
+              href={item.href}
+              active={activeSection === item.id}
+            >
               {item.label}
             </NavbarLink>
           ))}
@@ -78,12 +122,12 @@ function SiteHeader() {
             target="_blank"
             rel="noreferrer"
             className={cn(
-              buttonVariants({ variant: "default", size: "sm" }),
-              "hidden font-semibold sm:inline-flex",
+              buttonVariants({ variant: "outline", size: "sm" }),
+              "hidden sm:inline-flex",
             )}
           >
-            <Download />
             {content.nav.downloadResume}
+            <ArrowUpRight />
           </a>
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -118,7 +162,7 @@ function SiteHeader() {
                       <a
                         {...props}
                         href={item.href}
-                        className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors duration-[180ms] hover:bg-surface-container hover:text-foreground"
                       >
                         {props.children}
                       </a>
@@ -139,21 +183,22 @@ function SiteHeader() {
                       rel="noreferrer"
                       className={cn(
                         buttonVariants({ variant: "default", size: "default" }),
-                        "w-full font-semibold",
+                        "w-full font-medium",
                       )}
                     >
                       {props.children}
                     </a>
                   )}
                 >
-                  <Download />
                   {content.nav.downloadResume}
+                  <ArrowUpRight />
                 </SheetClose>
               </div>
             </SheetContent>
           </Sheet>
         </NavbarActions>
       </NavbarContainer>
+      {scrolled && <NavbarProgress progress={progress} />}
     </Navbar>
   );
 }

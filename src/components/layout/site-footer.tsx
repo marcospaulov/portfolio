@@ -1,42 +1,32 @@
 "use client";
 
-import {
-  Brand,
-  BrandMark,
-  BrandName,
-  BrandTagline,
-  BrandText,
-} from "@components/brand";
-import Image from "next/image";
+import { Brand, BrandName, BrandTagline, BrandText } from "@components/brand";
 import { useLocale } from "./locale-provider";
 
 const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/marcospaulov0/" },
   { label: "GitHub", href: "https://github.com/marcospaulov" },
-  { label: "X (Twitter)", href: "https://x.com/marcospaulov01" },
+  { label: "X", href: "https://x.com/marcospaulov01" },
 ];
 
 function SiteFooter() {
   const { content } = useLocale();
 
   return (
-    <footer className="relative z-10 border-t border-border bg-background py-10 text-xs text-muted-foreground">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:px-8 md:flex-row">
+    <footer className="relative z-10 border-t border-border bg-background py-10 text-sm text-muted-foreground">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 sm:px-8 md:flex-row">
         <Brand href="#inicio" size="sm">
-          <BrandMark>
-            <Image
-              src="/logo.svg"
-              alt={content.brand.logoAlt}
-              width={20}
-              height={20}
-            />
-          </BrandMark>
           <BrandText>
-            <BrandName>{content.brand.name}</BrandName>
-            <span aria-hidden="true" className="text-zinc-600">
-              |
+            <BrandName>
+              {content.brand.name}
+              <span aria-hidden="true" className="text-accent-warm">
+                .
+              </span>
+            </BrandName>
+            <span aria-hidden="true" className="text-border-strong">
+              /
             </span>
-            <BrandTagline>{content.brand.footerTagline}</BrandTagline>
+            <BrandTagline>{content.brand.role}</BrandTagline>
           </BrandText>
         </Brand>
 
@@ -49,11 +39,19 @@ function SiteFooter() {
               href={social.href}
               target="_blank"
               rel="noreferrer"
-              className="transition-colors hover:text-orange-400"
+              className="transition-colors duration-[180ms] hover:text-accent-warm-soft"
             >
               {social.label}
             </a>
           ))}
+          <a
+            href={content.nav.resumeHref}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors duration-[180ms] hover:text-accent-warm-soft"
+          >
+            {content.footer.resumeLabel}
+          </a>
         </div>
       </div>
     </footer>
