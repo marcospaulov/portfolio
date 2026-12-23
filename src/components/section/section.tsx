@@ -9,7 +9,7 @@ const sectionVariants = cva("scroll-mt-28", {
       spaced: "space-y-14",
       hero: "relative pt-28 pb-10 sm:pt-32 md:pt-36 md:pb-16",
       surface:
-        "relative overflow-hidden rounded-[40px] bg-surface p-7 sm:p-10 md:p-14",
+        "relative overflow-hidden rounded-[40px] border border-transparent bg-surface p-7 sm:p-10 md:p-14 dark:border-border",
     },
   },
   defaultVariants: {

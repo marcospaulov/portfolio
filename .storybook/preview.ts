@@ -9,6 +9,7 @@ const preview: Preview = {
       options: {
         canvasCream: { name: "Canvas Cream", value: "#f3f0ee" },
         liftedCream: { name: "Lifted Cream", value: "#fcfbfa" },
+        warmInk: { name: "Warm Ink (Dark)", value: "#121110" },
         inkBlack: { name: "Ink Black", value: "#141413" },
       },
     },

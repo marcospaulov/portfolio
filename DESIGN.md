@@ -6,34 +6,39 @@ Canonical design system specification for the personal portfolio of **Marcos Pau
 
 ## 1. Visual Theme & Surface Rhythm
 
-The page alternates intentionally across three surface tones rather than flat pure white or dark boxes:
+The portfolio supports both **Light (Warm Editorial Cream)** and **Dark (Warm Editorial Obsidian)** modes. On first visit it automatically follows the browser's `prefers-color-scheme` preference via an inline hydration-safe head script and `ThemeProvider`, while allowing instant manual overrides from the circular `ThemeToggle` button in both the floating navigation pill and editorial footer (persisted to `localStorage` under `portfolio-theme`).
 
-- **Canvas Cream (`#F3F0EE` / `--background`):** Default warm putty-cream body canvas. Never pure `#FFFFFF`.
-- **Lifted Cream (`#FCFBFA` / `--surface`):** Slightly lighter paper-on-paper surface for raised `40px` stadium sheets (Experience, Stack cards, Contact).
-- **White (`#FFFFFF` / `--surface-container`):** Reserved strictly for the floating navigation pill, circular white satellite CTAs, outlined secondary pills, and form inputs.
-- **Ink Black (`#141413` / `--surface-ink`):** Warm near-black for primary CTA pills (with `#F3F0EE` cream text), the `40px` Hero Stadium media frame, and the tall 4-column editorial footer.
+The page alternates intentionally across three surface tones rather than flat pure white or harsh pure black:
+
+- **Canvas (`#F3F0EE` light / `#121110` dark / `--background`):** Default warm putty-cream or deep warm ink body canvas. Never pure `#FFFFFF` or cold blue-gray.
+- **Lifted Surface (`#FCFBFA` light / `#1B1A18` dark / `--surface`):** Elevated paper-on-paper surface for raised `40px` stadium sheets (Experience, Stack cards, Contact, Projects filter console).
+- **Elevated Container (`#FFFFFF` light / `#242220` dark / `--surface-container`):** Reserved strictly for the floating navigation pill, circular satellite CTAs, outlined secondary pills, and form inputs.
+- **Ink Anchor (`#141413` light / `#0B0A09` dark / `--surface-ink`):** Warm near-black for the `40px` Hero Stadium media frame, README code blocks, and the tall 4-column editorial footer.
 
 ---
 
 ## 2. Color Palette & Semantic Tokens (`src/app/globals.css`)
 
-| Role | Token | Hex / Value | Usage |
-| :--- | :--- | :--- | :--- |
-| Canvas | `--background` | `#F3F0EE` | Default page body and open spreads |
-| Lifted Surface | `--surface` / `--card` | `#FCFBFA` | Raised `40px` stadium containers & capability cards |
-| Pure White | `--surface-container` | `#FFFFFF` | Floating nav pill, satellite CTAs, form fields, secondary pills |
-| Ink Black | `--foreground` / `--primary` / `--surface-ink` | `#141413` | Headlines, body text, primary pill CTAs, hero frame, footer |
-| Primary CTA Text | `--primary-foreground` | `#F3F0EE` | Canvas Cream text on Ink Black buttons |
-| Muted Text | `--muted-foreground` / `--granite` | `#555555` | Supporting prose, metadata, descriptions (WCAG AA on cream) |
-| Ghost Watermark | `--ghost` | `#E4DDD5` | Cream-on-cream oversized drifting background typography |
-| Dust Taupe | `--taupe` | `#D1CDC7` | Scrollbar thumb and subdued accents |
-| Light Signal Orange | `--accent-warm` | `#F37338` | Orbital SVG arcs, active nav indicator, period accent, dot cues |
-| Signal Orange | `--accent-warm-soft` / `--ring` | `#CF4500` | Eyebrow accent dots, focus rings, validation borders |
-| Clay Brown | `--accent-clay` | `#9A3A0A` | Secondary text links and hover states |
-| Link Blue | `--link` | `#3860BE` | Optional informational inline links |
-| Hairlines | `--border` / `--border-strong` | `rgba(20, 20, 19, 0.12)` / `0.34` | Structural dividers and input borders |
+| Role | Token | Light Value | Dark Value (`:root.dark`) | Usage |
+| :--- | :--- | :--- | :--- | :--- |
+| Canvas | `--background` | `#F3F0EE` | `#121110` | Default page body and open spreads |
+| Lifted Surface | `--surface` / `--card` | `#FCFBFA` | `#1B1A18` | Raised `40px` stadium containers & capability cards |
+| Elevated Container | `--surface-container` | `#FFFFFF` | `#242220` | Floating nav pill, satellite CTAs, form fields, secondary pills |
+| Ink Anchor | `--surface-ink` | `#141413` | `#0B0A09` | Hero frame, editorial footer, README code blocks |
+| Foreground / Primary Pill | `--foreground` / `--primary` | `#141413` | `#F3F0EE` | Headlines, body text, primary pill CTAs |
+| Primary CTA Text | `--primary-foreground` | `#F3F0EE` | `#141413` | Contrasting text on primary CTA pills |
+| Primary CTA Hover | `--primary-hover` | `#262627` | `#E4DDD5` | Hover fill for primary CTA pills |
+| Muted Text | `--muted-foreground` / `--granite` | `#555555` | `#AEA8A0` | Supporting prose, metadata, descriptions (WCAG AA+ on both themes) |
+| Ghost Watermark | `--ghost` | `#E4DDD5` | `#23211E` | Tone-on-tone oversized drifting background typography |
+| Dust Taupe | `--taupe` | `#D1CDC7` | `#3F3B36` | Scrollbar thumb and subdued accents |
+| Light Signal Orange | `--accent-warm` | `#F37338` | `#F58049` | Orbital SVG arcs, active nav indicator, period accent, dot cues |
+| Signal Orange | `--accent-warm-soft` / `--ring` | `#CF4500` | `#F37338` | Eyebrow accent dots, focus rings, validation borders |
+| Clay Accent | `--accent-clay` | `#9A3A0A` | `#F58B58` | Secondary text links and hover states |
+| Link Blue | `--link` | `#3860BE` | `#7BA3F7` | Optional informational inline links |
+| Success | `--success` | `#166534` | `#4ADE80` | Confirmation banners and WhatsApp accent |
+| Hairlines | `--border` / `--border-strong` | `rgba(20, 20, 19, 0.12)` / `0.34` | `rgba(243, 240, 238, 0.11)` / `0.28` | Structural dividers and input borders |
 
-> **Accent Restraint:** Primary marketing CTAs are always Ink Black (`#141413`) pills with Canvas Cream text (`#F3F0EE`). Never use `#CF4500` as a marketing CTA background.
+> **Accent Restraint:** Primary marketing CTAs are always high-contrast `--primary` pills (`#141413` with `#F3F0EE` text in light mode; `#F3F0EE` with `#141413` text in dark mode). Never use Signal Orange as a marketing CTA background.
 
 ---
 

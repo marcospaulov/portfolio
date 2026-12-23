@@ -2,10 +2,12 @@
 
 import { Brand, BrandName } from "@components/brand";
 import { LanguageToggle } from "@components/language-toggle";
+import { ThemeToggle } from "@components/theme-toggle";
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale } from "./locale-provider";
+import { useTheme } from "./theme-provider";
 
 const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/marcospaulov0/" },
@@ -17,6 +19,12 @@ function SiteFooter() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const { locale, setLocale, content } = useLocale();
+  const { resolvedTheme, mounted, toggleTheme } = useTheme();
+  const themeLabel = !mounted
+    ? content.nav.toggleTheme
+    : resolvedTheme === "dark"
+      ? content.nav.switchToLight
+      : content.nav.switchToDark;
 
   const navItems = [
     { href: isHome ? "#projetos" : "/projects", label: content.nav.projects },
@@ -32,7 +40,7 @@ function SiteFooter() {
   const topHref = isHome ? "#inicio" : "#top";
 
   return (
-    <footer className="relative z-10 mt-12 bg-surface-ink text-white">
+    <footer className="relative z-10 mt-12 border-t border-transparent bg-surface-ink text-white dark:border-border">
       <div className="mx-auto max-w-[1280px] px-6 pt-20 pb-24 sm:px-10 md:pt-24 md:pb-32 lg:px-14">
         {/* Conversational Headline & Top Row */}
         <div className="flex flex-col justify-between gap-8 pb-16 md:flex-row md:items-end">
@@ -201,11 +209,14 @@ function SiteFooter() {
             <p>{content.brand.role}</p>
           </div>
 
-          <LanguageToggle
-            tone="dark"
-            value={locale}
-            onValueChange={setLocale}
-          />
+          <div className="flex items-center gap-3">
+            <ThemeToggle tone="dark" label={themeLabel} onClick={toggleTheme} />
+            <LanguageToggle
+              tone="dark"
+              value={locale}
+              onValueChange={setLocale}
+            />
+          </div>
         </div>
       </div>
     </footer>

@@ -111,7 +111,7 @@ function EditorialRepoMedallion({
       className={cn(
         "relative flex size-full flex-col items-center justify-center overflow-hidden rounded-full p-8 text-center transition-transform duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/orbit:scale-[1.03]",
         isDark
-          ? "bg-surface-ink text-[#f3f0ee]"
+          ? "border border-transparent bg-surface-ink text-[#f3f0ee] dark:border-border"
           : "border border-border bg-surface text-foreground",
       )}
     >
@@ -245,7 +245,7 @@ function LandingPage({ latestRepos = [] }: LandingPageProps) {
               background:
                 "radial-gradient(ellipse 52% 82% at 50% 62%, #000000 0%, #090908 42%, #141413 84%)",
             }}
-            className="animate-portrait-settle relative h-[430px] w-full overflow-hidden rounded-[40px] bg-surface-ink sm:h-[490px] md:h-[540px] lg:h-[580px]"
+            className="animate-portrait-settle relative h-[430px] w-full overflow-hidden rounded-[40px] border border-transparent bg-surface-ink sm:h-[490px] md:h-[540px] lg:h-[580px] dark:border-border"
           >
             {/* Plane 1 (z-scene): Atmospheric glow, orbital trajectory & giant Z-sandwiched ghost title */}
             <div
@@ -304,25 +304,23 @@ function LandingPage({ latestRepos = [] }: LandingPageProps) {
                   "translate3d(calc(var(--px) * 10px), calc(var(--py) * 8px + var(--sp) * -18px), 0)",
               }}
             >
-              <div
-                className="relative h-[375px] w-[300px] sm:h-[445px] sm:w-[360px] md:h-[495px] md:w-[400px] lg:h-[535px] lg:w-[435px]"
-                style={{
-                  maskImage:
-                    "radial-gradient(ellipse 64% 78% at 50% 62%, #000 54%, transparent 94%)",
-                  WebkitMaskImage:
-                    "radial-gradient(ellipse 64% 78% at 50% 62%, #000 54%, transparent 94%)",
-                }}
-              >
+              <div className="relative h-[375px] w-[300px] sm:h-[445px] sm:w-[360px] md:h-[495px] md:w-[400px] lg:h-[535px] lg:w-[435px]">
                 <Image
                   src="/Classic Black-Tie Studio Portrait.png"
                   alt={hero.portraitAlt}
                   fill
                   priority
                   sizes="(max-width: 640px) 300px, (max-width: 1024px) 400px, 435px"
-                  className="object-cover object-top"
+                  className="object-contain object-bottom drop-shadow-[0_20px_36px_rgba(0,0,0,0.45)]"
                 />
               </div>
             </div>
+
+            {/* Bottom atmospheric scrim anchoring portrait & ensuring foreground label contrast */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-40 bg-gradient-to-t from-[#0b0a09]/90 via-[#0b0a09]/40 to-transparent"
+            />
 
             {/* Plane 3 (z-near): Foreground editorial anchors */}
             <div
@@ -860,7 +858,7 @@ function LandingPage({ latestRepos = [] }: LandingPageProps) {
                 delay={index * 75}
                 className={cn(index % 2 === 1 && "md:mt-8")}
               >
-                <article className="group/stack flex h-full flex-col justify-between gap-7 rounded-[40px] bg-surface p-8 shadow-pill transition-[transform,box-shadow] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-halo sm:p-10">
+                <article className="group/stack flex h-full flex-col justify-between gap-7 rounded-[40px] border border-transparent bg-surface p-8 shadow-pill transition-[transform,box-shadow,border-color] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-halo sm:p-10 dark:border-border">
                   <div className="space-y-5">
                     <div className="inline-flex size-14 items-center justify-center rounded-full bg-surface-container text-foreground shadow-pill transition-colors duration-[200ms] group-hover/stack:bg-primary group-hover/stack:text-primary-foreground">
                       {stackIcons[item.icon]}

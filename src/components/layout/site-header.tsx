@@ -10,6 +10,7 @@ import {
   NavbarNav,
   NavbarProgress,
 } from "@components/navbar";
+import { ThemeToggle } from "@components/theme-toggle";
 import { Button, buttonVariants } from "@ui/button";
 import {
   Sheet,
@@ -26,6 +27,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
 import { useLocale } from "./locale-provider";
+import { useTheme } from "./theme-provider";
 
 const sectionIds = ["projetos", "experiencia", "sobre", "stack", "contato"];
 
@@ -34,6 +36,12 @@ function SiteHeader() {
   const isHome = pathname === "/";
   const isProjectsPage = pathname.startsWith("/projects");
   const { locale, setLocale, content } = useLocale();
+  const { resolvedTheme, mounted, toggleTheme } = useTheme();
+  const themeLabel = !mounted
+    ? content.nav.toggleTheme
+    : resolvedTheme === "dark"
+      ? content.nav.switchToLight
+      : content.nav.switchToDark;
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const [progress, setProgress] = React.useState(0);
@@ -161,6 +169,8 @@ function SiteHeader() {
         </NavbarNav>
 
         <NavbarActions>
+          <ThemeToggle label={themeLabel} onClick={toggleTheme} />
+
           <LanguageToggle value={locale} onValueChange={setLocale} />
 
           <a
@@ -181,7 +191,7 @@ function SiteHeader() {
               render={
                 <Button
                   variant="secondary"
-                  size="icon"
+                  size="icon-sm"
                   className="md:hidden"
                   aria-label={content.nav.openMenu}
                 />

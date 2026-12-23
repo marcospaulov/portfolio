@@ -18,8 +18,8 @@ All AI coding agents working in this repository MUST follow these guidelines to 
 ├── .storybook/                      # Storybook 10 (Next.js Vite) configuration
 └── src/
     ├── app/
-    │   ├── globals.css              # Design tokens (:root, @theme inline), keyframes, utilities
-    │   ├── layout.tsx               # Root layout, Sofia Sans variable font, metadata, LocaleProvider
+    │   ├── globals.css              # Design tokens (:root, :root.dark, @theme inline), keyframes, utilities
+    │   ├── layout.tsx               # Root layout, Sofia Sans variable font, theme init script, ThemeProvider, LocaleProvider
     │   ├── page.tsx                 # Entry route fetching latest 2 GitHub repos for <LandingPage />
     │   ├── projects/page.tsx        # All public GitHub repositories route rendering <ProjectsPage />
     │   └── api/github/readme/[repo]/route.ts # Cached server proxy for repository README.md
@@ -30,7 +30,7 @@ All AI coding agents working in this repository MUST follow these guidelines to 
     └── components/
         ├── ui/                      # Low-level primitives (Button, Card, Dialog, Input, Tabs, Sheet, ...)
         ├── motion/                  # Motion & parallax primitives (<Reveal />, <ParallaxLayer />, <HeroParallaxStage />, <OrbitalPath />)
-        ├── layout/                  # App shell (LocaleProvider, SiteHeader floating pill, SiteFooter dark editorial)
+        ├── layout/                  # App shell (ThemeProvider, LocaleProvider, SiteHeader floating pill, SiteFooter dark editorial)
         ├── pages/landing-page/      # Landing page composition & sections (ContactSection, ProjectVisual)
         ├── pages/projects-page/     # All public repositories catalog with filters & README modal
         ├── project-readme-modal/    # Reusable editorial Dialog modal loading GitHub READMEs
@@ -91,7 +91,7 @@ Before editing any file:
 
 Follow [`DESIGN.md`](./DESIGN.md) strictly when building or modifying UI:
 
-- **Warm Editorial Surface Tokens Only:** Default body background is Canvas Cream (`bg-background` / `#F3F0EE`), raised sheets use Lifted Cream (`bg-surface` / `#FCFBFA`), floating nav pill and circular satellite CTAs use pure White (`bg-surface-container` / `#FFFFFF`), and the Hero stadium and editorial footer use warm Ink Black (`bg-surface-ink` / `#141413`). Never use pure white as the page canvas.
+- **Warm Editorial Surface Tokens Only:** Default body background uses `bg-background` (`#F3F0EE` light / `#121110` dark), raised sheets use `bg-surface` (`#FCFBFA` light / `#1B1A18` dark), floating nav pill and circular satellite CTAs use `bg-surface-container` (`#FFFFFF` light / `#242220` dark), and the Hero stadium and editorial footer use warm Ink (`bg-surface-ink`, `#141413` light / `#0B0A09` dark). Never hardcode hex fills when semantic CSS tokens exist; both light and dark modes follow the browser `prefers-color-scheme` by default with a manual `ThemeToggle` override persisted in `localStorage`.
 - **Restrained Accent Usage:** Primary CTAs are always Ink Black (`bg-primary text-primary-foreground`) `20px` pills with Canvas Cream text. Light Signal Orange (`--accent-warm` / `#F37338`) is reserved for orbital arcs, accent dots, active indicators, and hover links. Signal Orange (`--accent-warm-soft` / `#CF4500`) is reserved for eyebrow dots, focus rings, and validation states — never marketing CTAs.
 - **Single-Font Typography (`Sofia Sans`):** Use `Sofia Sans` across the entire site with `.type-display`, `.type-ghost`, `.type-heading`, `.type-card-title`, `.type-eyebrow` (14px / 700 / `+4%` tracking with accent dot), `.type-body` (`16px` / weight **`450`**), and `.type-label` (`14px` / weight `450`). Use `tabular-nums` for dates and periods rather than introducing a second monospace font.
 - **Oversized Radius Discipline:** Stick strictly to `20px` (buttons/inputs), `40px` (hero frame & raised sheets), `50%` (circular portraits & satellite CTAs), and `999px` (floating nav pill & toggles). Avoid `8px–16px` mid-ground radii.
@@ -113,7 +113,7 @@ Before considering any change complete, verify all of the following:
 4. **Storybook:** When modifying shared UI or domain components, update their colocated `*.stories.tsx` files and verify `pnpm build-storybook` succeeds.
 5. **Visual & Responsive Verification:** Inspect rendered changes in a real browser across desktop (`1440×900`, `1366×768`) above-the-fold hero + scrolled below-the-fold sections and mobile (`390×844`) viewports, verifying:
    - Floating white navigation pill on a single line desktop and compact pill + overlay menu on mobile.
-   - Both `PT` and `EN` language toggle states (header and dark editorial footer).
+   - Both `PT` and `EN` language toggle states and both Light and Dark theme states (including browser `prefers-color-scheme` default and manual `ThemeToggle` override in header and footer).
    - 2.5D hero stadium parallax, circular project constellation + satellite CTAs + expandable architecture schematics.
    - Contact form channel switching (`WhatsApp` / `E-mail`) and validation states.
    - Zero horizontal overflow, clipped typography, or visual collisions.

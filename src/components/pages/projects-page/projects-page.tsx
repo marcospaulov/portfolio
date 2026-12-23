@@ -418,7 +418,7 @@ function ProjectsPage({
         {/* Repository Cards Grid or Error/Empty State */}
         <Section>
           {hasError && repos.length === 0 ? (
-            <div className="flex flex-col items-start gap-5 rounded-[40px] bg-surface p-8 shadow-pill sm:p-12">
+            <div className="flex flex-col items-start gap-5 rounded-[40px] border border-transparent bg-surface p-8 shadow-pill sm:p-12 dark:border-border">
               <div className="inline-flex size-14 items-center justify-center rounded-full bg-surface-container text-foreground shadow-pill">
                 <FolderGit2 className="size-6 text-accent-warm-soft" />
               </div>
@@ -442,7 +442,7 @@ function ProjectsPage({
               </a>
             </div>
           ) : filteredRepos.length === 0 ? (
-            <div className="flex flex-col items-center gap-5 rounded-[40px] bg-surface px-6 py-16 text-center shadow-pill sm:px-12">
+            <div className="flex flex-col items-center gap-5 rounded-[40px] border border-transparent bg-surface px-6 py-16 text-center shadow-pill sm:px-12 dark:border-border">
               <div className="inline-flex size-14 items-center justify-center rounded-full bg-surface-container text-foreground shadow-pill">
                 <Search className="size-6 text-accent-warm" />
               </div>
@@ -471,7 +471,7 @@ function ProjectsPage({
 
                 return (
                   <Reveal key={repo.id} delay={Math.min(index, 8) * 45}>
-                    <article className="group/repo-card relative flex h-full flex-col justify-between gap-6 rounded-[40px] bg-surface p-7 shadow-pill transition-[transform,box-shadow] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-halo sm:p-8">
+                    <article className="group/repo-card relative flex h-full flex-col justify-between gap-6 rounded-[40px] border border-transparent bg-surface p-7 shadow-pill transition-[transform,box-shadow,border-color] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-halo sm:p-8 dark:border-border">
                       {/* Stretched accessible button making the full card open the README modal */}
                       <button
                         type="button"

@@ -50,7 +50,7 @@ function NavbarContainer({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="navbar-container"
       className={cn(
-        "pointer-events-auto mx-auto flex h-15 max-w-[1240px] items-center justify-between gap-4 rounded-full border border-border/80 bg-surface-container/95 px-4 shadow-pill backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-[68px] sm:px-8 lg:px-10",
+        "pointer-events-auto mx-auto flex h-15 max-w-[1240px] items-center justify-between gap-2 rounded-full border border-border/80 bg-surface-container/95 px-3.5 shadow-pill backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-[68px] sm:gap-4 sm:px-8 lg:px-10",
         className,
       )}
       {...props}
@@ -102,7 +102,7 @@ function NavbarActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="navbar-actions"
-      className={cn("flex items-center gap-2.5 sm:gap-3", className)}
+      className={cn("flex items-center gap-2 sm:gap-3", className)}
       {...props}
     />
   );
