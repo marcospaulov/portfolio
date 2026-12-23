@@ -14,7 +14,8 @@ import {
 } from "@components/info-row";
 import { useLocale } from "@components/layout";
 import { Reveal } from "@components/motion";
-import { Section, SectionGlow } from "@components/section";
+import { Section } from "@components/section";
+import { SectionHeaderEyebrow } from "@components/section-header";
 import { Button } from "@ui/button";
 import { Input } from "@ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/tabs";
@@ -95,13 +96,12 @@ function ContactSection() {
 
   return (
     <Reveal>
-      <Section id="contato" variant="surface">
-        <SectionGlow position="bottom-right" />
-
-        <div className="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <Section id="contato" variant="surface" className="shadow-halo">
+        <div className="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="space-y-6 lg:col-span-5">
             <div className="space-y-3">
-              <h2 className="type-heading font-heading font-bold text-foreground">
+              <SectionHeaderEyebrow>{contact.eyebrow}</SectionHeaderEyebrow>
+              <h2 className="type-heading font-heading text-foreground">
                 {contact.title}
               </h2>
               <p className="type-body text-muted-foreground">
@@ -119,11 +119,11 @@ function ContactSection() {
               className="gap-5"
             >
               <TabsList variant="segmented" className="h-auto p-1">
-                <TabsTrigger value="whatsapp" className="px-3.5 py-1.5 text-sm">
+                <TabsTrigger value="whatsapp" className="px-4 py-2 text-sm">
                   <MessageCircle className="size-4" />
                   {contact.channels.whatsapp}
                 </TabsTrigger>
-                <TabsTrigger value="email" className="px-3.5 py-1.5 text-sm">
+                <TabsTrigger value="email" className="px-4 py-2 text-sm">
                   <Mail className="size-4" />
                   {contact.channels.email}
                 </TabsTrigger>
@@ -204,7 +204,7 @@ function ContactSection() {
             </Tabs>
           </div>
 
-          <div className="border-t border-border pt-8 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+          <div className="border-t border-border pt-8 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-14">
             <form noValidate onSubmit={handleSubmit} className="space-y-5">
               <FormField invalid={Boolean(errors.name)}>
                 <FormFieldLabel htmlFor={nameId}>
@@ -273,14 +273,14 @@ function ContactSection() {
               <Button
                 type="submit"
                 size="lg"
-                className="w-full font-semibold sm:w-auto sm:min-w-48"
+                className="w-full sm:w-auto sm:min-w-52"
               >
                 <span>{contact.form.submit}</span>
                 <Send />
               </Button>
 
               {submitted && (
-                <output className="flex items-center gap-2.5 rounded-md border border-success/30 bg-success/10 px-3.5 py-2.5 text-sm text-success">
+                <output className="flex items-center gap-2.5 rounded-[20px] border border-success/30 bg-success/10 px-4 py-3 text-sm font-medium text-success">
                   <CheckCircle2 className="size-4 shrink-0" />
                   <span>{contact.form.submitted}</span>
                 </output>

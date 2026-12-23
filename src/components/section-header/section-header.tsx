@@ -5,8 +5,7 @@ import type * as React from "react";
 const sectionHeaderVariants = cva("group/section-header", {
   variants: {
     align: {
-      split:
-        "flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end",
+      split: "flex flex-col justify-between gap-5 sm:flex-row sm:items-end",
       center: "mx-auto max-w-2xl space-y-3 text-center",
       left: "space-y-3 text-left",
     },
@@ -41,7 +40,7 @@ function SectionHeaderGroup({
   return (
     <div
       data-slot="section-header-group"
-      className={cn("space-y-1.5", className)}
+      className={cn("space-y-3", className)}
       {...props}
     />
   );
@@ -49,14 +48,24 @@ function SectionHeaderGroup({
 
 function SectionHeaderEyebrow({
   className,
+  children,
   ...props
 }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="section-header-eyebrow"
-      className={cn("text-sm font-medium text-accent-warm-soft", className)}
+      className={cn(
+        "type-eyebrow inline-flex items-center gap-2 text-foreground",
+        className,
+      )}
       {...props}
-    />
+    >
+      <span
+        aria-hidden="true"
+        className="size-1.5 shrink-0 rounded-full bg-accent-warm-soft"
+      />
+      <span>{children}</span>
+    </p>
   );
 }
 
@@ -67,10 +76,7 @@ function SectionHeaderTitle({
   return (
     <h2
       data-slot="section-header-title"
-      className={cn(
-        "type-heading font-heading font-bold text-foreground",
-        className,
-      )}
+      className={cn("type-heading font-heading text-foreground", className)}
       {...props}
     />
   );
@@ -84,7 +90,7 @@ function SectionHeaderDescription({
     <p
       data-slot="section-header-description"
       className={cn(
-        "type-body text-muted-foreground group-data-[align=split]/section-header:max-w-md",
+        "type-body text-muted-foreground group-data-[align=split]/section-header:max-w-[44ch]",
         className,
       )}
       {...props}

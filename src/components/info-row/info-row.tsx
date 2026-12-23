@@ -12,7 +12,7 @@ function InfoRow({ className, render, ...props }: InfoRowProps) {
     props: mergeProps<"div">(
       {
         className: cn(
-          "group/info-row flex items-center gap-3.5 rounded-lg border border-border bg-surface-container/70 p-3.5 transition-[border-color,background-color] duration-[180ms] [a&]:hover:border-border-strong [a&]:hover:bg-surface-container",
+          "group/info-row flex items-center gap-4 rounded-[20px] border border-border bg-surface-container p-4 transition-[border-color,background-color,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] [a&]:hover:border-foreground [a&]:hover:-translate-y-0.5",
           className,
         ),
       },
@@ -26,13 +26,13 @@ function InfoRow({ className, render, ...props }: InfoRowProps) {
 }
 
 const infoRowIconVariants = cva(
-  "inline-flex shrink-0 items-center justify-center [&_svg]:size-4.5 [&_svg]:shrink-0",
+  "inline-flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-4.5 [&_svg]:shrink-0",
   {
     variants: {
       tone: {
-        emerald: "text-success",
-        copper: "text-accent-warm-soft",
-        muted: "text-muted-foreground",
+        emerald: "bg-background text-success",
+        copper: "bg-background text-accent-warm-soft",
+        muted: "bg-background text-foreground",
       },
     },
     defaultVariants: {
@@ -73,7 +73,7 @@ function InfoRowLabel({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="info-row-label"
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("type-label text-muted-foreground", className)}
       {...props}
     />
   );
@@ -84,7 +84,7 @@ function InfoRowValue({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="info-row-value"
       className={cn(
-        "type-body leading-snug font-medium break-words text-foreground transition-colors duration-[180ms] [a:hover>&]:text-accent-warm-soft",
+        "type-body leading-snug font-medium break-words text-foreground transition-colors duration-[180ms] [a:hover>&]:text-accent-clay",
         className,
       )}
       {...props}

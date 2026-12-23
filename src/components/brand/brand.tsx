@@ -5,7 +5,7 @@ import { cn } from "cn";
 import type * as React from "react";
 
 const brandVariants = cva(
-  "group/brand inline-flex items-center transition-opacity duration-[180ms] hover:opacity-90",
+  "group/brand inline-flex items-center transition-opacity duration-[180ms] hover:opacity-85",
   {
     variants: {
       size: {
@@ -44,8 +44,8 @@ function BrandMark({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="brand-mark"
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-md border border-border bg-surface-container font-mono text-sm font-semibold tracking-tight text-foreground",
-        "size-8 group-data-[size=sm]/brand:size-6 group-data-[size=sm]/brand:rounded",
+        "flex shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold tracking-tight text-primary-foreground",
+        "size-8 group-data-[size=sm]/brand:size-7",
         className,
       )}
       {...props}
@@ -58,7 +58,7 @@ function BrandText({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="brand-text"
       className={cn(
-        "flex items-baseline gap-1.5 group-data-[size=sm]/brand:flex-row group-data-[size=sm]/brand:items-center group-data-[size=sm]/brand:gap-2",
+        "flex items-baseline gap-2 group-data-[size=sm]/brand:flex-row group-data-[size=sm]/brand:items-center",
         className,
       )}
       {...props}
@@ -71,7 +71,7 @@ function BrandName({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="brand-name"
       className={cn(
-        "font-heading text-[1.0625rem] leading-none font-semibold tracking-[-0.025em] text-foreground group-data-[size=sm]/brand:text-sm",
+        "font-heading text-[1.1875rem] leading-none font-medium tracking-[-0.025em] text-foreground group-data-[size=sm]/brand:text-base",
         className,
       )}
       {...props}
@@ -83,7 +83,7 @@ function BrandTagline({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="brand-tagline"
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("type-label text-muted-foreground", className)}
       {...props}
     />
   );

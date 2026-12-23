@@ -24,7 +24,7 @@ function FormFieldLabel({ className, ...props }: FormFieldLabelProps) {
     <Label
       data-slot="form-field-label"
       className={cn(
-        "text-sm font-medium text-foreground/90 group-data-[invalid=true]/form-field:text-destructive-foreground",
+        "text-sm font-medium text-foreground group-data-[invalid=true]/form-field:text-destructive-foreground",
         className,
       )}
       {...props}
@@ -37,7 +37,7 @@ function FormFieldError({ className, ...props }: React.ComponentProps<"p">) {
     <p
       role="alert"
       data-slot="form-field-error"
-      className={cn("text-sm text-red-400", className)}
+      className={cn("text-sm font-medium text-destructive", className)}
       {...props}
     />
   );

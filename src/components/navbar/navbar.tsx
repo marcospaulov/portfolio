@@ -13,10 +13,7 @@ function Navbar({ className, scrolled = false, ...props }: NavbarProps) {
       data-slot="navbar"
       data-scrolled={scrolled || undefined}
       className={cn(
-        "sticky top-0 z-50 w-full border-b transition-[background-color,border-color,backdrop-filter] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
-        scrolled
-          ? "border-border/80 bg-background/85 backdrop-blur-md"
-          : "border-transparent bg-transparent",
+        "pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-6",
         className,
       )}
       {...props}
@@ -36,12 +33,12 @@ function NavbarProgress({
       aria-hidden="true"
       data-slot="navbar-progress"
       className={cn(
-        "pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] overflow-hidden",
+        "pointer-events-none mx-auto mt-1.5 h-[2px] max-w-[1160px] overflow-hidden rounded-full px-8",
         className,
       )}
     >
       <div
-        className="h-full origin-left bg-accent-warm/80 transition-transform duration-[120ms] ease-out motion-reduce:hidden"
+        className="h-full origin-left rounded-full bg-accent-warm transition-transform duration-[120ms] ease-out motion-reduce:hidden"
         style={{ transform: `scaleX(${Math.max(0, Math.min(1, progress))})` }}
       />
     </div>
@@ -53,7 +50,7 @@ function NavbarContainer({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="navbar-container"
       className={cn(
-        "mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8",
+        "pointer-events-auto mx-auto flex h-15 max-w-[1240px] items-center justify-between gap-4 rounded-full border border-border/80 bg-surface-container/95 px-4 shadow-pill backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-[68px] sm:px-8 lg:px-10",
         className,
       )}
       {...props}
@@ -65,7 +62,7 @@ function NavbarNav({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
       data-slot="navbar-nav"
-      className={cn("hidden items-center gap-7 md:flex", className)}
+      className={cn("hidden items-center gap-7 md:flex lg:gap-10", className)}
       {...props}
     />
   );
@@ -86,8 +83,8 @@ function NavbarLink({
     props: mergeProps<"a">(
       {
         className: cn(
-          "relative py-1 text-sm font-medium text-muted-foreground transition-colors duration-[180ms] hover:text-foreground data-active:text-foreground",
-          "after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent-warm after:transition-transform after:duration-[200ms] after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:scale-x-100 data-active:after:scale-x-100",
+          "relative py-1.5 text-base leading-none font-medium tracking-[-0.03em] text-foreground/75 transition-colors duration-[180ms] hover:text-foreground data-active:text-foreground",
+          "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-warm after:transition-transform after:duration-[200ms] after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:scale-x-100 data-active:after:scale-x-100",
           className,
         ),
       },
@@ -105,7 +102,7 @@ function NavbarActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="navbar-actions"
-      className={cn("flex items-center gap-3", className)}
+      className={cn("flex items-center gap-2.5 sm:gap-3", className)}
       {...props}
     />
   );

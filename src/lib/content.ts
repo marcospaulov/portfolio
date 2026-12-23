@@ -29,12 +29,23 @@ export interface PortfolioContent {
     focusNote: string;
   };
   projects: {
+    eyebrow: string;
     title: string;
     description: string;
     repoLabel: string;
+    viewAllLabel: string;
+    readReadmeLabel: string;
+    liveDemoLabel: string;
+    emptyDescription: string;
+    updatedLabel: string;
+    fallbackCategory: string;
+    architectureShow: string;
+    architectureHide: string;
     items: Array<{
       id: string;
       visual: ProjectVisualKey;
+      imageSrc: string;
+      imageAlt: string;
       category: string;
       title: string;
       description: string;
@@ -42,7 +53,52 @@ export interface PortfolioContent {
       href: string;
     }>;
   };
+  projectsPage: {
+    eyebrow: string;
+    title: string;
+    backHome: string;
+    profileLabel: string;
+    searchPlaceholder: string;
+    searchAriaLabel: string;
+    allLanguages: string;
+    allTopics: string;
+    sortLabel: string;
+    sortRecent: string;
+    sortStars: string;
+    sortName: string;
+    includeForks: string;
+    hideForks: string;
+    showingSingular: string;
+    showingPlural: string;
+    ofTotal: string;
+    emptyTitle: string;
+    emptyDescription: string;
+    resetFilters: string;
+    apiErrorTitle: string;
+    apiErrorDescription: string;
+    forkBadge: string;
+    archivedBadge: string;
+    openReadmeHint: string;
+    openGitHubAria: string;
+  };
+  readmeModal: {
+    eyebrow: string;
+    loading: string;
+    notFoundTitle: string;
+    notFoundDescription: string;
+    errorTitle: string;
+    errorDescription: string;
+    retry: string;
+    close: string;
+    openGitHub: string;
+    openHomepage: string;
+    starsLabel: string;
+    forksLabel: string;
+    updatedLabel: string;
+    defaultDescription: string;
+  };
   experience: {
+    eyebrow: string;
     title: string;
     description: string;
     roles: Array<{
@@ -64,12 +120,14 @@ export interface PortfolioContent {
     }>;
   };
   about: {
+    eyebrow: string;
     title: string;
     noteLabel: string;
     noteValue: string;
     paragraphs: string[];
   };
   stack: {
+    eyebrow: string;
     title: string;
     description: string;
     items: Array<{
@@ -81,6 +139,7 @@ export interface PortfolioContent {
     }>;
   };
   contact: {
+    eyebrow: string;
     channels: {
       whatsapp: string;
       email: string;
@@ -118,6 +177,11 @@ export interface PortfolioContent {
     };
   };
   footer: {
+    headline: string;
+    navigationTitle: string;
+    projectsTitle: string;
+    contactTitle: string;
+    linksTitle: string;
     copyright: string;
     resumeLabel: string;
   };
@@ -152,14 +216,26 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       focusNote: "Node.js · Java · React · IA",
     },
     projects: {
-      title: "Projetos em destaque",
+      eyebrow: "Projetos",
+      title: "Projetos recentes",
       description:
-        "Aplicações que desenvolvi para resolver rotinas reais, da gestão de atendimentos à geração automática de documentação.",
+        "Os dois repositórios públicos mais recentes do meu GitHub, atualizados automaticamente a partir da API.",
       repoLabel: "Ver no GitHub",
+      viewAllLabel: "Ver todos os projetos",
+      readReadmeLabel: "Ler README",
+      liveDemoLabel: "Acessar projeto",
+      emptyDescription: "Sem descrição pública neste repositório.",
+      updatedLabel: "Atualizado em",
+      fallbackCategory: "Repositório",
+      architectureShow: "Ver arquitetura",
+      architectureHide: "Ocultar arquitetura",
       items: [
         {
           id: "fisiolink",
           visual: "fisiolink",
+          imageSrc: "/projects/fisiolink-editorial.jpg",
+          imageAlt:
+            "Composição editorial representando o FisioLink com arcos em pedra, vidro laranja e dial escuro",
           category: "SaaS Full Stack",
           title: "FisioLink",
           description:
@@ -170,6 +246,9 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         {
           id: "react-ai-doc-agent",
           visual: "react-ai-agent",
+          imageSrc: "/projects/react-ai-agent-editorial.jpg",
+          imageAlt:
+            "Composição editorial representando o React AI Documentation Agent com lâminas de papel, vidro fumê e trilha luminosa",
           category: "Agente de IA",
           title: "React AI Documentation Agent",
           description:
@@ -179,7 +258,56 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         },
       ],
     },
+    projectsPage: {
+      eyebrow: "GitHub",
+      title: "Projetos",
+      backHome: "Voltar ao início",
+      profileLabel: "Perfil no GitHub",
+      searchPlaceholder: "Buscar por nome, descrição, linguagem ou tópico...",
+      searchAriaLabel: "Buscar repositórios",
+      allLanguages: "Todas",
+      allTopics: "Todos os tópicos",
+      sortLabel: "Ordenar por",
+      sortRecent: "Recentes",
+      sortStars: "Estrelas",
+      sortName: "A-Z",
+      includeForks: "Incluir forks",
+      hideForks: "Ocultar forks",
+      showingSingular: "repositório",
+      showingPlural: "repositórios",
+      ofTotal: "de",
+      emptyTitle: "Nenhum repositório encontrado",
+      emptyDescription:
+        "Tente ajustar a busca ou limpar os filtros ativos para ver todos os projetos.",
+      resetFilters: "Limpar filtros",
+      apiErrorTitle: "Não foi possível carregar os repositórios agora",
+      apiErrorDescription:
+        "A API pública do GitHub não respondeu ou atingiu o limite temporário. Você pode acessar o perfil diretamente no GitHub.",
+      forkBadge: "Fork",
+      archivedBadge: "Arquivado",
+      openReadmeHint: "Ler README",
+      openGitHubAria: "Abrir repositório no GitHub",
+    },
+    readmeModal: {
+      eyebrow: "README do repositório",
+      loading: "Carregando README diretamente do GitHub...",
+      notFoundTitle: "README indisponível",
+      notFoundDescription:
+        "Este repositório público ainda não possui um arquivo README.md publicado.",
+      errorTitle: "Não foi possível carregar o README",
+      errorDescription:
+        "Ocorreu um erro temporário ao consultar a API do GitHub. Tente novamente ou abra o repositório diretamente.",
+      retry: "Tentar novamente",
+      close: "Fechar modal",
+      openGitHub: "Ver no GitHub",
+      openHomepage: "Acessar projeto",
+      starsLabel: "estrelas",
+      forksLabel: "forks",
+      updatedLabel: "Atualizado em",
+      defaultDescription: "Sem descrição pública neste repositório.",
+    },
     experience: {
+      eyebrow: "Experiência",
       title: "Experiência e formação",
       description:
         "Onde atuei na prática com desenvolvimento, automação e operação, junto da base acadêmica em engenharia de software.",
@@ -236,6 +364,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     about: {
+      eyebrow: "Sobre",
       title: "Um pouco sobre mim",
       noteLabel: "Base",
       noteValue: "Guiricema, Minas Gerais · Atuação remota",
@@ -246,6 +375,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     stack: {
+      eyebrow: "Stack",
       title: "Ferramentas e foco técnico",
       description:
         "As tecnologias que uso no dia a dia para tirar sistemas do papel e manter tudo estável em produção.",
@@ -299,6 +429,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     contact: {
+      eyebrow: "Contato",
       channels: {
         whatsapp: "WhatsApp",
         email: "E-mail",
@@ -337,6 +468,11 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       },
     },
     footer: {
+      headline: "Sempre aberto a boas conversas sobre produto e engenharia.",
+      navigationTitle: "Navegação",
+      projectsTitle: "Projetos",
+      contactTitle: "Contato direto",
+      linksTitle: "Links",
       copyright: "© 2026 Marcos Paulo Vimieiro",
       resumeLabel: "Currículo",
     },
@@ -369,14 +505,26 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       focusNote: "Node.js · Java · React · AI",
     },
     projects: {
-      title: "Selected projects",
+      eyebrow: "Projects",
+      title: "Latest projects",
       description:
-        "Real tools I built from scratch, from clinic scheduling software to automated technical documentation.",
+        "The two most recently updated public repositories from my GitHub profile, synced automatically via the API.",
       repoLabel: "View on GitHub",
+      viewAllLabel: "View all projects",
+      readReadmeLabel: "Read README",
+      liveDemoLabel: "Live demo",
+      emptyDescription: "No public description provided on GitHub.",
+      updatedLabel: "Updated",
+      fallbackCategory: "Repository",
+      architectureShow: "View architecture",
+      architectureHide: "Hide architecture",
       items: [
         {
           id: "fisiolink",
           visual: "fisiolink",
+          imageSrc: "/projects/fisiolink-editorial.jpg",
+          imageAlt:
+            "Editorial studio still life representing FisioLink with sculpted stone arches, glowing orange glass arc, and dark anodized dial",
           category: "Full Stack SaaS",
           title: "FisioLink",
           description:
@@ -387,6 +535,9 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         {
           id: "react-ai-doc-agent",
           visual: "react-ai-agent",
+          imageSrc: "/projects/react-ai-agent-editorial.jpg",
+          imageAlt:
+            "Editorial studio still life representing React AI Documentation Agent with ivory folios, smoked glass planes, and a luminous reasoning loop",
           category: "AI Agent",
           title: "React AI Documentation Agent",
           description:
@@ -396,7 +547,56 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         },
       ],
     },
+    projectsPage: {
+      eyebrow: "GitHub",
+      title: "Projects",
+      backHome: "Back to home",
+      profileLabel: "GitHub profile",
+      searchPlaceholder: "Search by name, description, language, or topic...",
+      searchAriaLabel: "Search repositories",
+      allLanguages: "All",
+      allTopics: "All topics",
+      sortLabel: "Sort by",
+      sortRecent: "Recent",
+      sortStars: "Stars",
+      sortName: "A-Z",
+      includeForks: "Include forks",
+      hideForks: "Hide forks",
+      showingSingular: "repository",
+      showingPlural: "repositories",
+      ofTotal: "of",
+      emptyTitle: "No matching repositories",
+      emptyDescription:
+        "Try adjusting your search query or clearing active filters to see all projects.",
+      resetFilters: "Reset filters",
+      apiErrorTitle: "Could not load repositories right now",
+      apiErrorDescription:
+        "The GitHub public API did not respond or hit a temporary rate limit. You can still browse all repositories directly on GitHub.",
+      forkBadge: "Fork",
+      archivedBadge: "Archived",
+      openReadmeHint: "Read README",
+      openGitHubAria: "Open repository on GitHub",
+    },
+    readmeModal: {
+      eyebrow: "Repository README",
+      loading: "Loading README directly from GitHub...",
+      notFoundTitle: "README not found",
+      notFoundDescription:
+        "This public repository does not have a published README.md file yet.",
+      errorTitle: "Could not load README",
+      errorDescription:
+        "There was a temporary issue querying the GitHub API. Try again or open the repository directly.",
+      retry: "Try again",
+      close: "Close dialog",
+      openGitHub: "View on GitHub",
+      openHomepage: "Live demo",
+      starsLabel: "stars",
+      forksLabel: "forks",
+      updatedLabel: "Updated",
+      defaultDescription: "No public description provided on GitHub.",
+    },
     experience: {
+      eyebrow: "Experience",
       title: "Experience and education",
       description:
         "Hands-on work across front-end systems, automation, and client operations alongside my software engineering studies.",
@@ -453,6 +653,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     about: {
+      eyebrow: "About",
       title: "A bit about me",
       noteLabel: "Based in",
       noteValue: "Guiricema, Minas Gerais · Remote",
@@ -463,6 +664,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     stack: {
+      eyebrow: "Stack",
       title: "Stack and technical focus",
       description:
         "The languages, frameworks, and tools I rely on to ship and maintain production systems.",
@@ -516,6 +718,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     contact: {
+      eyebrow: "Contact",
       channels: {
         whatsapp: "WhatsApp",
         email: "Email",
@@ -554,6 +757,11 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       },
     },
     footer: {
+      headline: "Always open to good conversations on product and engineering.",
+      navigationTitle: "Navigation",
+      projectsTitle: "Projects",
+      contactTitle: "Direct contact",
+      linksTitle: "Links",
       copyright: "© 2026 Marcos Paulo Vimieiro",
       resumeLabel: "Resume",
     },

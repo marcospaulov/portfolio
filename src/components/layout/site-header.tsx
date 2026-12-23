@@ -22,12 +22,17 @@ import {
 } from "@ui/sheet";
 import { cn } from "cn";
 import { ArrowUpRight, Menu } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import * as React from "react";
 import { useLocale } from "./locale-provider";
 
 const sectionIds = ["projetos", "experiencia", "sobre", "stack", "contato"];
 
 function SiteHeader() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isProjectsPage = pathname.startsWith("/projects");
   const { locale, setLocale, content } = useLocale();
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
@@ -37,8 +42,8 @@ function SiteHeader() {
   React.useEffect(() => {
     function handleScroll() {
       const scrollTop = window.scrollY;
-      setScrolled(scrollTop > 20);
-      if (scrollTop < 260) {
+      setScrolled(scrollTop > 24);
+      if (isHome && scrollTop < 240) {
         setActiveSection("");
       }
 
@@ -50,9 +55,14 @@ function SiteHeader() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isHome]);
 
   React.useEffect(() => {
+    if (!isHome) {
+      setActiveSection(isProjectsPage ? "projetos" : "");
+      return;
+    }
+
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter((node): node is HTMLElement => Boolean(node));
@@ -80,20 +90,45 @@ function SiteHeader() {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [isHome, isProjectsPage]);
 
   const navItems = [
-    { id: "projetos", href: "#projetos", label: content.nav.projects },
-    { id: "experiencia", href: "#experiencia", label: content.nav.experience },
-    { id: "sobre", href: "#sobre", label: content.nav.about },
-    { id: "stack", href: "#stack", label: content.nav.stack },
-    { id: "contato", href: "#contato", label: content.nav.contact },
+    {
+      id: "projetos",
+      href: isHome ? "#projetos" : "/projects",
+      label: content.nav.projects,
+    },
+    {
+      id: "experiencia",
+      href: isHome ? "#experiencia" : "/#experiencia",
+      label: content.nav.experience,
+    },
+    {
+      id: "sobre",
+      href: isHome ? "#sobre" : "/#sobre",
+      label: content.nav.about,
+    },
+    {
+      id: "stack",
+      href: isHome ? "#stack" : "/#stack",
+      label: content.nav.stack,
+    },
+    {
+      id: "contato",
+      href: isHome ? "#contato" : "/#contato",
+      label: content.nav.contact,
+    },
   ];
+
+  const brandHref = isHome ? "#inicio" : "/";
 
   return (
     <Navbar scrolled={scrolled}>
       <NavbarContainer>
-        <Brand href="#inicio">
+        <Brand
+          href={isHome ? brandHref : undefined}
+          render={isHome ? undefined : <Link href={brandHref} />}
+        >
           <BrandName>
             {content.brand.name}
             <span aria-hidden="true" className="text-accent-warm">
@@ -103,15 +138,26 @@ function SiteHeader() {
         </Brand>
 
         <NavbarNav aria-label={content.nav.menuTitle}>
-          {navItems.map((item) => (
-            <NavbarLink
-              key={item.href}
-              href={item.href}
-              active={activeSection === item.id}
-            >
-              {item.label}
-            </NavbarLink>
-          ))}
+          {navItems.map((item) => {
+            const isActive =
+              (isProjectsPage && item.id === "projetos") ||
+              (isHome && activeSection === item.id);
+
+            return (
+              <NavbarLink
+                key={item.id}
+                active={isActive}
+                href={item.href.startsWith("#") ? item.href : undefined}
+                render={
+                  item.href.startsWith("#") ? undefined : (
+                    <Link href={item.href} />
+                  )
+                }
+              >
+                {item.label}
+              </NavbarLink>
+            );
+          })}
         </NavbarNav>
 
         <NavbarActions>
@@ -123,7 +169,7 @@ function SiteHeader() {
             rel="noreferrer"
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "hidden sm:inline-flex",
+              "hidden lg:inline-flex",
             )}
           >
             {content.nav.downloadResume}
@@ -134,8 +180,8 @@ function SiteHeader() {
             <SheetTrigger
               render={
                 <Button
-                  variant="outline"
-                  size="icon-sm"
+                  variant="secondary"
+                  size="icon"
                   className="md:hidden"
                   aria-label={content.nav.openMenu}
                 />
@@ -143,8 +189,8 @@ function SiteHeader() {
             >
               <Menu />
             </SheetTrigger>
-            <SheetContent side="right" className="border-border bg-background">
-              <SheetHeader className="border-b border-border pb-4">
+            <SheetContent side="right">
+              <SheetHeader className="border-b border-border">
                 <SheetTitle>{content.nav.menuTitle}</SheetTitle>
                 <SheetDescription>
                   {content.nav.menuDescription}
@@ -152,27 +198,54 @@ function SiteHeader() {
               </SheetHeader>
               <nav
                 aria-label={content.nav.menuTitle}
-                className="flex flex-col gap-1 px-4"
+                className="flex flex-col gap-1.5 px-4 pt-2"
               >
-                {navItems.map((item) => (
-                  <SheetClose
-                    key={item.href}
-                    nativeButton={false}
-                    render={(props) => (
-                      <a
-                        {...props}
-                        href={item.href}
-                        className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors duration-[180ms] hover:bg-surface-container hover:text-foreground"
-                      >
-                        {props.children}
-                      </a>
-                    )}
-                  >
-                    {item.label}
-                  </SheetClose>
-                ))}
+                {navItems.map((item) => {
+                  const isActive =
+                    (isProjectsPage && item.id === "projetos") ||
+                    (isHome && activeSection === item.id);
+                  const linkClassName = cn(
+                    "flex items-center justify-between rounded-[20px] px-4 py-3 text-lg font-medium tracking-[-0.02em] text-foreground/80 transition-[background-color,color] duration-[180ms] hover:bg-surface-container hover:text-foreground",
+                    isActive &&
+                      "bg-surface-container text-foreground shadow-pill",
+                  );
+
+                  return (
+                    <SheetClose
+                      key={item.id}
+                      nativeButton={false}
+                      render={(props) =>
+                        item.href.startsWith("#") ? (
+                          <a
+                            {...props}
+                            href={item.href}
+                            className={linkClassName}
+                          >
+                            {props.children}
+                          </a>
+                        ) : (
+                          <Link
+                            {...props}
+                            href={item.href}
+                            className={linkClassName}
+                          >
+                            {props.children}
+                          </Link>
+                        )
+                      }
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="size-2 rounded-full bg-accent-warm"
+                        />
+                      )}
+                    </SheetClose>
+                  );
+                })}
               </nav>
-              <div className="mt-auto border-t border-border p-4">
+              <div className="mt-auto border-t border-border p-6">
                 <SheetClose
                   nativeButton={false}
                   render={(props) => (
@@ -182,8 +255,8 @@ function SiteHeader() {
                       target="_blank"
                       rel="noreferrer"
                       className={cn(
-                        buttonVariants({ variant: "default", size: "default" }),
-                        "w-full font-medium",
+                        buttonVariants({ variant: "default", size: "lg" }),
+                        "w-full",
                       )}
                     >
                       {props.children}
