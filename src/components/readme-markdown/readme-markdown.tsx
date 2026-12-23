@@ -255,7 +255,7 @@ function ReadmeMarkdown({
     pre: ({ className: elClass, ...props }) => (
       <pre
         className={cn(
-          "my-5 overflow-x-auto rounded-[20px] bg-surface-ink p-5 text-sm leading-relaxed text-[#f3f0ee] [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit",
+          "my-5 overflow-x-auto rounded-[20px] border border-transparent bg-surface-ink p-5 text-sm leading-relaxed text-[#f3f0ee] dark:border-border [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit",
           elClass,
         )}
         {...props}

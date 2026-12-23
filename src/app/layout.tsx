@@ -1,4 +1,10 @@
-import { LocaleProvider, SiteFooter, SiteHeader } from "@components/layout";
+import {
+  LocaleProvider,
+  SiteFooter,
+  SiteHeader,
+  THEME_INIT_SCRIPT,
+  ThemeProvider,
+} from "@components/layout";
 import type { Metadata } from "next";
 import { Sofia_Sans } from "next/font/google";
 import "./globals.css";
@@ -18,13 +24,22 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${sofiaSans.variable} h-full antialiased`}>
+    <html
+      lang="pt-BR"
+      suppressHydrationWarning
+      className={`${sofiaSans.variable} h-full antialiased`}
+    >
+      <head>
+        <script>{THEME_INIT_SCRIPT}</script>
+      </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <LocaleProvider>
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </LocaleProvider>
+        <ThemeProvider>
+          <LocaleProvider>
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </LocaleProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

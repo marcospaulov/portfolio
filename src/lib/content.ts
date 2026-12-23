@@ -15,6 +15,9 @@ export interface PortfolioContent {
     openMenu: string;
     menuTitle: string;
     menuDescription: string;
+    toggleTheme: string;
+    switchToDark: string;
+    switchToLight: string;
   };
   brand: {
     name: string;
@@ -201,6 +204,9 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       openMenu: "Abrir menu de navegação",
       menuTitle: "Navegação",
       menuDescription: "Ir direto para uma seção do portfólio.",
+      toggleTheme: "Alternar tema",
+      switchToDark: "Ativar tema escuro",
+      switchToLight: "Ativar tema claro",
     },
     brand: {
       name: "Marcos Paulo",
@@ -490,6 +496,9 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       openMenu: "Open navigation menu",
       menuTitle: "Navigation",
       menuDescription: "Jump directly to any section of the portfolio.",
+      toggleTheme: "Toggle theme",
+      switchToDark: "Switch to dark theme",
+      switchToLight: "Switch to light theme",
     },
     brand: {
       name: "Marcos Paulo",

@@ -2,6 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -65,6 +67,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
@@ -85,7 +88,9 @@
 }
 
 :root {
-  /* Warm Editorial Cream & Ink Palette (design.md) */
+  color-scheme: light;
+
+  /* Warm Editorial Cream & Ink Palette (DESIGN.md) */
   --background: #f3f0ee;
   --foreground: #141413;
   --card: #fcfbfa;
@@ -96,6 +101,7 @@
   /* Ink Black Primary Pill CTA with Canvas Cream text */
   --primary: #141413;
   --primary-foreground: #f3f0ee;
+  --primary-hover: #262627;
   --secondary: #ffffff;
   --secondary-foreground: #141413;
   --muted: #e8e2da;
@@ -167,6 +173,78 @@
   --sidebar-accent-foreground: #141413;
   --sidebar-border: rgba(20, 20, 19, 0.12);
   --sidebar-ring: #cf4500;
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  /* Warm Editorial Obsidian & Cream Dark Palette (DESIGN.md) */
+  --background: #121110;
+  --foreground: #f3f0ee;
+  --card: #1b1a18;
+  --card-foreground: #f3f0ee;
+  --popover: #242220;
+  --popover-foreground: #f3f0ee;
+
+  /* Canvas Cream Primary Pill CTA with Ink Black text */
+  --primary: #f3f0ee;
+  --primary-foreground: #141413;
+  --primary-hover: #e4ddd5;
+  --secondary: #242220;
+  --secondary-foreground: #f3f0ee;
+  --muted: #2b2825;
+  --muted-foreground: #aea8a0;
+  --granite: #aea8a0;
+  --accent: #242220;
+  --accent-foreground: #f3f0ee;
+
+  /* Luminous Light Signal Orange & Warm Clay accents */
+  --accent-warm: #f58049;
+  --accent-warm-soft: #f37338;
+  --accent-clay: #f58b58;
+  --accent-warm-foreground: #141413;
+  --link: #7ba3f7;
+
+  /* Ghost watermark & whisper neutrals */
+  --ghost: #23211e;
+  --taupe: #3f3b36;
+
+  /* Semantic feedback */
+  --success: #4ade80;
+  --destructive: #f37338;
+  --destructive-foreground: #fdba74;
+
+  /* Surfaces & functional hairlines */
+  --surface: #1b1a18;
+  --surface-container: #242220;
+  --surface-bone: #1e1d1b;
+  --surface-ink: #0b0a09;
+  --surface-highlight: #2b2825;
+  --border: rgba(243, 240, 238, 0.11);
+  --border-subtle: rgba(243, 240, 238, 0.07);
+  --border-strong: rgba(243, 240, 238, 0.28);
+  --input: rgba(243, 240, 238, 0.22);
+  --ring: #f58049;
+
+  /* Atmospheric Shadows tuned for dark surfaces */
+  --shadow-pill: 0 4px 24px 0 rgba(0, 0, 0, 0.32);
+  --shadow-halo: 0 24px 48px 0 rgba(0, 0, 0, 0.48);
+  --shadow-feature: 0 70px 110px 0 rgba(0, 0, 0, 0.65);
+
+  /* Charts & Sidebar compatibility tokens */
+  --chart-1: #f58049;
+  --chart-2: #f37338;
+  --chart-3: #f3f0ee;
+  --chart-4: #aea8a0;
+  --chart-5: #3f3b36;
+  --sidebar: #1b1a18;
+  --sidebar-foreground: #f3f0ee;
+  --sidebar-primary: #f3f0ee;
+  --sidebar-primary-foreground: #141413;
+  --sidebar-accent: #242220;
+  --sidebar-accent-foreground: #f3f0ee;
+  --sidebar-border: rgba(243, 240, 238, 0.11);
+  --sidebar-ring: #f58049;
 }
 
 @layer base {
