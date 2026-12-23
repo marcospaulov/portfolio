@@ -7,9 +7,9 @@ const preview: Preview = {
     layout: "centered",
     backgrounds: {
       options: {
-        obsidian: { name: "Obsidian Studio", value: "#0a0a0c" },
-        surface: { name: "Surface", value: "#111114" },
-        container: { name: "Surface Container", value: "#16161a" },
+        canvasCream: { name: "Canvas Cream", value: "#f3f0ee" },
+        liftedCream: { name: "Lifted Cream", value: "#fcfbfa" },
+        inkBlack: { name: "Ink Black", value: "#141413" },
       },
     },
     controls: {
@@ -20,7 +20,7 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
-    backgrounds: { value: "obsidian" },
+    backgrounds: { value: "canvasCream" },
   },
 };
 

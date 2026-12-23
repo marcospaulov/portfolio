@@ -37,8 +37,8 @@ function SiteHeader() {
   React.useEffect(() => {
     function handleScroll() {
       const scrollTop = window.scrollY;
-      setScrolled(scrollTop > 20);
-      if (scrollTop < 260) {
+      setScrolled(scrollTop > 24);
+      if (scrollTop < 240) {
         setActiveSection("");
       }
 
@@ -123,7 +123,7 @@ function SiteHeader() {
             rel="noreferrer"
             className={cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "hidden sm:inline-flex",
+              "hidden lg:inline-flex",
             )}
           >
             {content.nav.downloadResume}
@@ -134,8 +134,8 @@ function SiteHeader() {
             <SheetTrigger
               render={
                 <Button
-                  variant="outline"
-                  size="icon-sm"
+                  variant="secondary"
+                  size="icon"
                   className="md:hidden"
                   aria-label={content.nav.openMenu}
                 />
@@ -143,8 +143,8 @@ function SiteHeader() {
             >
               <Menu />
             </SheetTrigger>
-            <SheetContent side="right" className="border-border bg-background">
-              <SheetHeader className="border-b border-border pb-4">
+            <SheetContent side="right">
+              <SheetHeader className="border-b border-border">
                 <SheetTitle>{content.nav.menuTitle}</SheetTitle>
                 <SheetDescription>
                   {content.nav.menuDescription}
@@ -152,7 +152,7 @@ function SiteHeader() {
               </SheetHeader>
               <nav
                 aria-label={content.nav.menuTitle}
-                className="flex flex-col gap-1 px-4"
+                className="flex flex-col gap-1.5 px-4 pt-2"
               >
                 {navItems.map((item) => (
                   <SheetClose
@@ -162,17 +162,27 @@ function SiteHeader() {
                       <a
                         {...props}
                         href={item.href}
-                        className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors duration-[180ms] hover:bg-surface-container hover:text-foreground"
+                        className={cn(
+                          "flex items-center justify-between rounded-[20px] px-4 py-3 text-lg font-medium tracking-[-0.02em] text-foreground/80 transition-[background-color,color] duration-[180ms] hover:bg-surface-container hover:text-foreground",
+                          activeSection === item.id &&
+                            "bg-surface-container text-foreground shadow-pill",
+                        )}
                       >
                         {props.children}
                       </a>
                     )}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {activeSection === item.id && (
+                      <span
+                        aria-hidden="true"
+                        className="size-2 rounded-full bg-accent-warm"
+                      />
+                    )}
                   </SheetClose>
                 ))}
               </nav>
-              <div className="mt-auto border-t border-border p-4">
+              <div className="mt-auto border-t border-border p-6">
                 <SheetClose
                   nativeButton={false}
                   render={(props) => (
@@ -182,8 +192,8 @@ function SiteHeader() {
                       target="_blank"
                       rel="noreferrer"
                       className={cn(
-                        buttonVariants({ variant: "default", size: "default" }),
-                        "w-full font-medium",
+                        buttonVariants({ variant: "default", size: "lg" }),
+                        "w-full",
                       )}
                     >
                       {props.children}

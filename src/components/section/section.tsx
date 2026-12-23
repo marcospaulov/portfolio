@@ -2,14 +2,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import type * as React from "react";
 
-const sectionVariants = cva("scroll-mt-24", {
+const sectionVariants = cva("scroll-mt-28", {
   variants: {
     variant: {
-      default: "space-y-10",
-      spaced: "space-y-12",
-      hero: "relative -mt-16 pt-24 pb-8 sm:pt-28 md:pt-30 md:pb-12",
+      default: "space-y-12",
+      spaced: "space-y-14",
+      hero: "relative pt-28 pb-10 sm:pt-32 md:pt-36 md:pb-16",
       surface:
-        "relative overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-10 md:p-12",
+        "relative overflow-hidden rounded-[40px] bg-surface p-7 sm:p-10 md:p-14",
     },
   },
   defaultVariants: {
@@ -36,9 +36,9 @@ const sectionGlowVariants = cva(
   {
     variants: {
       position: {
-        "bottom-right": "-right-24 -bottom-24 size-80 bg-accent-warm/8",
-        "top-right": "-top-24 -right-24 size-80 bg-accent-warm/8",
-        "bottom-left": "-bottom-24 -left-24 size-80 bg-accent-warm/8",
+        "bottom-right": "-right-24 -bottom-24 size-80 bg-accent-warm/10",
+        "top-right": "-top-24 -right-24 size-80 bg-accent-warm/10",
+        "bottom-left": "-bottom-24 -left-24 size-80 bg-accent-warm/10",
       },
     },
     defaultVariants: {
@@ -75,9 +75,7 @@ function AmbientBackground({
       data-slot="ambient-background"
       className={cn("pointer-events-none fixed inset-0 z-0", className)}
       {...props}
-    >
-      <div className="studio-aura absolute inset-0" />
-    </div>
+    />
   );
 }
 

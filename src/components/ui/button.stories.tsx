@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { Button } from "./button";
 
 const meta = {
@@ -13,6 +13,8 @@ const meta = {
         "outline",
         "secondary",
         "ghost",
+        "satellite",
+        "signal",
         "destructive",
         "link",
       ],
@@ -41,7 +43,7 @@ export const Primary: Story = {
     variant: "default",
     children: (
       <>
-        Ver Trajetória
+        Ver projetos
         <ArrowRight />
       </>
     ),
@@ -51,14 +53,16 @@ export const Primary: Story = {
 export const Outline: Story = {
   args: {
     variant: "outline",
-    children: "Entrar em Contato",
+    children: "Currículo",
   },
 };
 
-export const Secondary: Story = {
+export const Satellite: Story = {
   args: {
-    variant: "secondary",
-    children: "Secundário",
+    variant: "satellite",
+    size: "icon-lg",
+    "aria-label": "Ver no GitHub",
+    children: <ArrowUpRight />,
   },
 };
 
@@ -69,7 +73,7 @@ export const WithIcon: Story = {
     children: (
       <>
         <Download />
-        Download Currículo
+        Baixar currículo
       </>
     ),
   },
@@ -78,11 +82,14 @@ export const WithIcon: Story = {
 export const AllVariants: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-3">
-      <Button variant="default">Default</Button>
-      <Button variant="outline">Outline</Button>
+      <Button variant="default">Ink Pill</Button>
+      <Button variant="outline">Outlined Pill</Button>
       <Button variant="secondary">Secondary</Button>
       <Button variant="ghost">Ghost</Button>
-      <Button variant="destructive">Destructive</Button>
+      <Button variant="satellite" size="icon-lg" aria-label="Satellite CTA">
+        <ArrowUpRight />
+      </Button>
+      <Button variant="signal">Signal</Button>
       <Button variant="link">Link</Button>
     </div>
   ),

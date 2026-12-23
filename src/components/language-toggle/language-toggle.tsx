@@ -13,6 +13,7 @@ type LanguageToggleProps = Omit<
   value?: Locale;
   defaultValue?: Locale;
   onValueChange?: (locale: Locale) => void;
+  tone?: "light" | "dark";
 };
 
 function LanguageToggle({
@@ -20,12 +21,14 @@ function LanguageToggle({
   value,
   defaultValue = "pt",
   onValueChange,
+  tone = "light",
   children,
   ...props
 }: LanguageToggleProps) {
   return (
     <Tabs
       data-slot="language-toggle"
+      data-tone={tone}
       value={value}
       defaultValue={defaultValue}
       onValueChange={(nextValue) => {
@@ -36,11 +39,22 @@ function LanguageToggle({
       className={cn("inline-flex", className)}
       {...props}
     >
-      <TabsList className="h-9 rounded-md p-0.5 text-sm">
+      <TabsList
+        className={cn(
+          "h-10 rounded-full p-1 text-sm",
+          tone === "dark"
+            ? "border border-white/30 bg-transparent text-white/75"
+            : "border border-border bg-background text-muted-foreground",
+        )}
+      >
         {children ?? (
           <>
-            <LanguageToggleItem value="pt">PT</LanguageToggleItem>
-            <LanguageToggleItem value="en">EN</LanguageToggleItem>
+            <LanguageToggleItem value="pt" tone={tone}>
+              PT
+            </LanguageToggleItem>
+            <LanguageToggleItem value="en" tone={tone}>
+              EN
+            </LanguageToggleItem>
           </>
         )}
       </TabsList>
@@ -53,14 +67,22 @@ type LanguageToggleItemProps = Omit<
   "value"
 > & {
   value: Locale;
+  tone?: "light" | "dark";
 };
 
-function LanguageToggleItem({ className, ...props }: LanguageToggleItemProps) {
+function LanguageToggleItem({
+  className,
+  tone = "light",
+  ...props
+}: LanguageToggleItemProps) {
   return (
     <TabsTrigger
       data-slot="language-toggle-item"
       className={cn(
-        "rounded px-2.5 py-1 text-sm font-medium data-active:bg-secondary data-active:text-foreground",
+        "rounded-full px-3 py-1 text-sm font-medium tracking-[-0.01em]",
+        tone === "dark"
+          ? "text-white/75 hover:text-white data-active:bg-white data-active:text-surface-ink data-active:hover:text-surface-ink"
+          : "text-muted-foreground hover:text-foreground data-active:bg-primary data-active:text-primary-foreground data-active:shadow-none data-active:hover:text-primary-foreground",
         className,
       )}
       {...props}

@@ -29,12 +29,17 @@ export interface PortfolioContent {
     focusNote: string;
   };
   projects: {
+    eyebrow: string;
     title: string;
     description: string;
     repoLabel: string;
+    architectureShow: string;
+    architectureHide: string;
     items: Array<{
       id: string;
       visual: ProjectVisualKey;
+      imageSrc: string;
+      imageAlt: string;
       category: string;
       title: string;
       description: string;
@@ -43,6 +48,7 @@ export interface PortfolioContent {
     }>;
   };
   experience: {
+    eyebrow: string;
     title: string;
     description: string;
     roles: Array<{
@@ -64,12 +70,14 @@ export interface PortfolioContent {
     }>;
   };
   about: {
+    eyebrow: string;
     title: string;
     noteLabel: string;
     noteValue: string;
     paragraphs: string[];
   };
   stack: {
+    eyebrow: string;
     title: string;
     description: string;
     items: Array<{
@@ -81,6 +89,7 @@ export interface PortfolioContent {
     }>;
   };
   contact: {
+    eyebrow: string;
     channels: {
       whatsapp: string;
       email: string;
@@ -118,6 +127,11 @@ export interface PortfolioContent {
     };
   };
   footer: {
+    headline: string;
+    navigationTitle: string;
+    projectsTitle: string;
+    contactTitle: string;
+    linksTitle: string;
     copyright: string;
     resumeLabel: string;
   };
@@ -152,14 +166,20 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       focusNote: "Node.js · Java · React · IA",
     },
     projects: {
+      eyebrow: "Projetos",
       title: "Projetos em destaque",
       description:
         "Aplicações que desenvolvi para resolver rotinas reais, da gestão de atendimentos à geração automática de documentação.",
       repoLabel: "Ver no GitHub",
+      architectureShow: "Ver arquitetura",
+      architectureHide: "Ocultar arquitetura",
       items: [
         {
           id: "fisiolink",
           visual: "fisiolink",
+          imageSrc: "/projects/fisiolink-editorial.jpg",
+          imageAlt:
+            "Composição editorial representando o FisioLink com arcos em pedra, vidro laranja e dial escuro",
           category: "SaaS Full Stack",
           title: "FisioLink",
           description:
@@ -170,6 +190,9 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         {
           id: "react-ai-doc-agent",
           visual: "react-ai-agent",
+          imageSrc: "/projects/react-ai-agent-editorial.jpg",
+          imageAlt:
+            "Composição editorial representando o React AI Documentation Agent com lâminas de papel, vidro fumê e trilha luminosa",
           category: "Agente de IA",
           title: "React AI Documentation Agent",
           description:
@@ -180,6 +203,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     experience: {
+      eyebrow: "Experiência",
       title: "Experiência e formação",
       description:
         "Onde atuei na prática com desenvolvimento, automação e operação, junto da base acadêmica em engenharia de software.",
@@ -236,6 +260,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     about: {
+      eyebrow: "Sobre",
       title: "Um pouco sobre mim",
       noteLabel: "Base",
       noteValue: "Guiricema, Minas Gerais · Atuação remota",
@@ -246,6 +271,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     stack: {
+      eyebrow: "Stack",
       title: "Ferramentas e foco técnico",
       description:
         "As tecnologias que uso no dia a dia para tirar sistemas do papel e manter tudo estável em produção.",
@@ -299,6 +325,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     contact: {
+      eyebrow: "Contato",
       channels: {
         whatsapp: "WhatsApp",
         email: "E-mail",
@@ -337,6 +364,11 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       },
     },
     footer: {
+      headline: "Sempre aberto a boas conversas sobre produto e engenharia.",
+      navigationTitle: "Navegação",
+      projectsTitle: "Projetos",
+      contactTitle: "Contato direto",
+      linksTitle: "Links",
       copyright: "© 2026 Marcos Paulo Vimieiro",
       resumeLabel: "Currículo",
     },
@@ -369,14 +401,20 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       focusNote: "Node.js · Java · React · AI",
     },
     projects: {
+      eyebrow: "Projects",
       title: "Selected projects",
       description:
         "Real tools I built from scratch, from clinic scheduling software to automated technical documentation.",
       repoLabel: "View on GitHub",
+      architectureShow: "View architecture",
+      architectureHide: "Hide architecture",
       items: [
         {
           id: "fisiolink",
           visual: "fisiolink",
+          imageSrc: "/projects/fisiolink-editorial.jpg",
+          imageAlt:
+            "Editorial studio still life representing FisioLink with sculpted stone arches, glowing orange glass arc, and dark anodized dial",
           category: "Full Stack SaaS",
           title: "FisioLink",
           description:
@@ -387,6 +425,9 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
         {
           id: "react-ai-doc-agent",
           visual: "react-ai-agent",
+          imageSrc: "/projects/react-ai-agent-editorial.jpg",
+          imageAlt:
+            "Editorial studio still life representing React AI Documentation Agent with ivory folios, smoked glass planes, and a luminous reasoning loop",
           category: "AI Agent",
           title: "React AI Documentation Agent",
           description:
@@ -397,6 +438,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     experience: {
+      eyebrow: "Experience",
       title: "Experience and education",
       description:
         "Hands-on work across front-end systems, automation, and client operations alongside my software engineering studies.",
@@ -453,6 +495,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     about: {
+      eyebrow: "About",
       title: "A bit about me",
       noteLabel: "Based in",
       noteValue: "Guiricema, Minas Gerais · Remote",
@@ -463,6 +506,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     stack: {
+      eyebrow: "Stack",
       title: "Stack and technical focus",
       description:
         "The languages, frameworks, and tools I rely on to ship and maintain production systems.",
@@ -516,6 +560,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       ],
     },
     contact: {
+      eyebrow: "Contact",
       channels: {
         whatsapp: "WhatsApp",
         email: "Email",
@@ -554,6 +599,11 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       },
     },
     footer: {
+      headline: "Always open to good conversations on product and engineering.",
+      navigationTitle: "Navigation",
+      projectsTitle: "Projects",
+      contactTitle: "Direct contact",
+      linksTitle: "Links",
       copyright: "© 2026 Marcos Paulo Vimieiro",
       resumeLabel: "Resume",
     },

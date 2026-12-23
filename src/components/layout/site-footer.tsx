@@ -1,6 +1,8 @@
 "use client";
 
-import { Brand, BrandName, BrandTagline, BrandText } from "@components/brand";
+import { Brand, BrandName } from "@components/brand";
+import { LanguageToggle } from "@components/language-toggle";
+import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { useLocale } from "./locale-provider";
 
 const socialLinks = [
@@ -10,48 +12,169 @@ const socialLinks = [
 ];
 
 function SiteFooter() {
-  const { content } = useLocale();
+  const { locale, setLocale, content } = useLocale();
+
+  const navItems = [
+    { href: "#projetos", label: content.nav.projects },
+    { href: "#experiencia", label: content.nav.experience },
+    { href: "#sobre", label: content.nav.about },
+    { href: "#stack", label: content.nav.stack },
+    { href: "#contato", label: content.nav.contact },
+  ];
 
   return (
-    <footer className="relative z-10 border-t border-border bg-background py-10 text-sm text-muted-foreground">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 sm:px-8 md:flex-row">
-        <Brand href="#inicio" size="sm">
-          <BrandText>
-            <BrandName>
-              {content.brand.name}
-              <span aria-hidden="true" className="text-accent-warm">
-                .
-              </span>
-            </BrandName>
-            <span aria-hidden="true" className="text-border-strong">
-              /
-            </span>
-            <BrandTagline>{content.brand.role}</BrandTagline>
-          </BrandText>
-        </Brand>
+    <footer className="relative z-10 mt-12 bg-surface-ink text-white">
+      <div className="mx-auto max-w-[1280px] px-6 pt-20 pb-24 sm:px-10 md:pt-24 md:pb-32 lg:px-14">
+        {/* Conversational Headline & Top Row */}
+        <div className="flex flex-col justify-between gap-8 pb-16 md:flex-row md:items-end">
+          <div className="space-y-5">
+            <Brand href="#inicio" className="text-white">
+              <BrandName className="text-xl text-white">
+                {content.brand.name}
+                <span aria-hidden="true" className="text-accent-warm">
+                  .
+                </span>
+              </BrandName>
+            </Brand>
+            <h2 className="max-w-[20ch] font-heading text-[clamp(2rem,3.6vw,3rem)] leading-[1.08] font-medium tracking-[-0.02em] text-white">
+              {content.footer.headline}
+            </h2>
+          </div>
 
-        <p>{content.footer.copyright}</p>
-
-        <div className="flex items-center gap-6 font-medium">
-          {socialLinks.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noreferrer"
-              className="transition-colors duration-[180ms] hover:text-accent-warm-soft"
-            >
-              {social.label}
-            </a>
-          ))}
           <a
-            href={content.nav.resumeHref}
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors duration-[180ms] hover:text-accent-warm-soft"
+            href="#inicio"
+            aria-label={content.brand.name}
+            className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-[background-color,color,border-color,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-surface-ink"
           >
-            {content.footer.resumeLabel}
+            <ArrowUp className="size-5" />
           </a>
+        </div>
+
+        {/* 4-Column Editorial Link Grid */}
+        <div className="grid grid-cols-1 gap-10 pb-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+          {/* Column 1: Navigation */}
+          <div className="space-y-4">
+            <h3 className="text-xs leading-none font-bold tracking-[0.04em] text-white/55 uppercase">
+              {content.footer.navigationTitle}
+            </h3>
+            <ul className="space-y-3 text-sm font-[450]">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="text-white/85 transition-colors duration-[180ms] hover:text-accent-warm"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 2: Selected Projects */}
+          <div className="space-y-4">
+            <h3 className="text-xs leading-none font-bold tracking-[0.04em] text-white/55 uppercase">
+              {content.footer.projectsTitle}
+            </h3>
+            <ul className="space-y-3 text-sm font-[450]">
+              {content.projects.items.map((project) => (
+                <li key={project.id}>
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-1.5 text-white/85 transition-colors duration-[180ms] hover:text-accent-warm"
+                  >
+                    <span>{project.title}</span>
+                    <ArrowUpRight className="size-3.5 text-white/55 transition-transform duration-[180ms] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-warm" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Direct Contact (with small prefix icons per design.md) */}
+          <div className="space-y-4">
+            <h3 className="text-xs leading-none font-bold tracking-[0.04em] text-white/55 uppercase">
+              {content.footer.contactTitle}
+            </h3>
+            <ul className="space-y-3 text-sm font-[450]">
+              <li>
+                <a
+                  href={content.contact.whatsappInfo.directHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2.5 text-white/85 transition-colors duration-[180ms] hover:text-accent-warm"
+                >
+                  <Phone className="size-4 shrink-0 text-accent-warm" />
+                  <span>{content.contact.whatsappInfo.directValue}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={content.contact.emailInfo.emailHref}
+                  className="inline-flex items-center gap-2.5 text-white/85 transition-colors duration-[180ms] hover:text-accent-warm"
+                >
+                  <Mail className="size-4 shrink-0 text-accent-warm" />
+                  <span>{content.contact.emailInfo.emailValue}</span>
+                </a>
+              </li>
+              <li className="inline-flex items-center gap-2.5 text-white/70">
+                <MapPin className="size-4 shrink-0 text-white/55" />
+                <span>{content.contact.emailInfo.locationValue}</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Social & Resume */}
+          <div className="space-y-4">
+            <h3 className="text-xs leading-none font-bold tracking-[0.04em] text-white/55 uppercase">
+              {content.footer.linksTitle}
+            </h3>
+            <ul className="space-y-3 text-sm font-[450]">
+              {socialLinks.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-1.5 text-white/85 transition-colors duration-[180ms] hover:text-accent-warm"
+                  >
+                    <span>{social.label}</span>
+                    <ArrowUpRight className="size-3.5 text-white/55 transition-transform duration-[180ms] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-warm" />
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={content.nav.resumeHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-1.5 text-white/85 transition-colors duration-[180ms] hover:text-accent-warm"
+                >
+                  <span>{content.footer.resumeLabel}</span>
+                  <ArrowUpRight className="size-3.5 text-white/55 transition-transform duration-[180ms] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-warm" />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Divider & Row */}
+        <div className="flex flex-col items-start justify-between gap-6 border-t border-white/20 pt-8 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-1 text-sm font-[450] text-white/65 sm:flex-row sm:items-center sm:gap-4">
+            <p>{content.footer.copyright}</p>
+            <span aria-hidden="true" className="hidden text-white/30 sm:inline">
+              ·
+            </span>
+            <p>{content.brand.role}</p>
+          </div>
+
+          <LanguageToggle
+            tone="dark"
+            value={locale}
+            onValueChange={setLocale}
+          />
         </div>
       </div>
     </footer>

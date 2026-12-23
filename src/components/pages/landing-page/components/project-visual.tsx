@@ -12,93 +12,84 @@ function FisioLinkSchematic() {
       fill="none"
       className="h-full w-full"
     >
-      {/* Subtle architectural grid */}
-      <g stroke="currentColor" strokeOpacity="0.06" strokeWidth="1">
-        <line x1="0" y1="55" x2="480" y2="55" />
-        <line x1="0" y1="110" x2="480" y2="110" />
-        <line x1="0" y1="165" x2="480" y2="165" />
-        <line x1="120" y1="0" x2="120" y2="220" />
-        <line x1="240" y1="0" x2="240" y2="220" />
-        <line x1="360" y1="0" x2="360" y2="220" />
-      </g>
+      {/* Subtle orbital editorial curve */}
+      <path
+        d="M -20 175 C 120 28, 340 24, 500 165"
+        stroke="#f37338"
+        strokeOpacity="0.45"
+        strokeWidth="1.25"
+      />
 
       {/* Pipeline connectors */}
       <path
-        d="M144 108 H176 M304 108 H336"
-        stroke="currentColor"
-        strokeOpacity="0.28"
+        d="M144 104 H176 M304 104 H336"
+        stroke="#141413"
+        strokeOpacity="0.32"
         strokeWidth="1.25"
         strokeDasharray="3 4"
       />
       <path
-        d="M240 142 V172"
-        stroke="var(--accent-warm)"
-        strokeOpacity="0.55"
+        d="M240 138 V168"
+        stroke="#cf4500"
+        strokeOpacity="0.7"
         strokeWidth="1.25"
       />
 
       {/* Node 1: Next.js Web */}
       <rect
         x="18"
-        y="76"
+        y="72"
         width="126"
         height="64"
-        rx="8"
-        fill="#111114"
-        stroke="#2a2a33"
+        rx="20"
+        fill="#ffffff"
+        stroke="rgba(20,20,19,0.16)"
       />
       <text
         x="81"
-        y="103"
+        y="99"
         textAnchor="middle"
-        fill="#f4f4f6"
-        fontSize="12"
-        fontFamily="var(--font-geist-sans), sans-serif"
+        fill="#141413"
+        fontSize="12.5"
+        fontFamily="var(--font-sofia-sans), sans-serif"
         fontWeight="600"
       >
         Next.js UI
       </text>
       <text
         x="81"
-        y="123"
+        y="119"
         textAnchor="middle"
-        fill="#a1a1ad"
-        fontSize="10.5"
-        fontFamily="var(--font-geist-mono), monospace"
+        fill="#555555"
+        fontSize="11"
+        fontFamily="var(--font-sofia-sans), sans-serif"
+        fontWeight="450"
       >
         Agenda / App
       </text>
 
-      {/* Node 2: NestJS API (Copper accent border) */}
-      <rect
-        x="176"
-        y="72"
-        width="128"
-        height="72"
-        rx="8"
-        fill="#161412"
-        stroke="var(--accent-warm)"
-        strokeOpacity="0.65"
-      />
-      <circle cx="290" cy="86" r="3.2" fill="var(--accent-warm)" />
+      {/* Node 2: NestJS API */}
+      <rect x="176" y="68" width="128" height="72" rx="20" fill="#141413" />
+      <circle cx="288" cy="84" r="3.5" fill="#f37338" />
       <text
         x="240"
-        y="103"
+        y="99"
         textAnchor="middle"
-        fill="#f4f4f6"
-        fontSize="12"
-        fontFamily="var(--font-geist-sans), sans-serif"
+        fill="#f3f0ee"
+        fontSize="12.5"
+        fontFamily="var(--font-sofia-sans), sans-serif"
         fontWeight="600"
       >
         NestJS API
       </text>
       <text
         x="240"
-        y="124"
+        y="120"
         textAnchor="middle"
-        fill="#e6956c"
-        fontSize="10.5"
-        fontFamily="var(--font-geist-mono), monospace"
+        fill="#f37338"
+        fontSize="11"
+        fontFamily="var(--font-sofia-sans), sans-serif"
+        fontWeight="500"
       >
         Multi-tenant
       </text>
@@ -106,52 +97,54 @@ function FisioLinkSchematic() {
       {/* Node 3: Supabase */}
       <rect
         x="336"
-        y="76"
+        y="72"
         width="126"
         height="64"
-        rx="8"
-        fill="#111114"
-        stroke="#2a2a33"
+        rx="20"
+        fill="#ffffff"
+        stroke="rgba(20,20,19,0.16)"
       />
       <text
         x="399"
-        y="103"
+        y="99"
         textAnchor="middle"
-        fill="#f4f4f6"
-        fontSize="12"
-        fontFamily="var(--font-geist-sans), sans-serif"
+        fill="#141413"
+        fontSize="12.5"
+        fontFamily="var(--font-sofia-sans), sans-serif"
         fontWeight="600"
       >
         Supabase
       </text>
       <text
         x="399"
-        y="123"
+        y="119"
         textAnchor="middle"
-        fill="#a1a1ad"
-        fontSize="10.5"
-        fontFamily="var(--font-geist-mono), monospace"
+        fill="#555555"
+        fontSize="11"
+        fontFamily="var(--font-sofia-sans), sans-serif"
+        fontWeight="450"
       >
         Postgres / Auth
       </text>
 
-      {/* Bottom CI/CD strip */}
+      {/* Bottom CI/CD pill */}
       <rect
         x="136"
-        y="172"
+        y="168"
         width="208"
-        height="30"
-        rx="6"
-        fill="#111114"
-        stroke="#23232a"
+        height="32"
+        rx="16"
+        fill="#ffffff"
+        stroke="rgba(20,20,19,0.16)"
       />
       <text
         x="240"
-        y="191"
+        y="188"
         textAnchor="middle"
-        fill="#a1a1ad"
-        fontSize="10.5"
-        fontFamily="var(--font-geist-mono), monospace"
+        fill="#141413"
+        fontSize="11"
+        fontFamily="var(--font-sofia-sans), sans-serif"
+        fontWeight="500"
       >
         GitHub Actions → Vercel
       </text>
@@ -167,27 +160,16 @@ function ReactAiAgentSchematic() {
       fill="none"
       className="h-full w-full"
     >
-      {/* Subtle architectural grid */}
-      <g stroke="currentColor" strokeOpacity="0.06" strokeWidth="1">
-        <line x1="0" y1="55" x2="480" y2="55" />
-        <line x1="0" y1="110" x2="480" y2="110" />
-        <line x1="0" y1="165" x2="480" y2="165" />
-        <line x1="120" y1="0" x2="120" y2="220" />
-        <line x1="240" y1="0" x2="240" y2="220" />
-        <line x1="360" y1="0" x2="360" y2="220" />
-      </g>
-
-      {/* ReAct reasoning loop arc */}
+      {/* ReAct reasoning orbital loop */}
       <path
-        d="M196 76 C214 38, 266 38, 284 76"
-        stroke="var(--accent-warm)"
-        strokeOpacity="0.6"
-        strokeWidth="1.25"
+        d="M192 78 C212 36, 268 36, 288 78"
+        stroke="#f37338"
+        strokeWidth="1.5"
       />
       <path
-        d="M144 112 H174 M306 112 H336"
-        stroke="currentColor"
-        strokeOpacity="0.28"
+        d="M144 114 H174 M306 114 H336"
+        stroke="#141413"
+        strokeOpacity="0.32"
         strokeWidth="1.25"
         strokeDasharray="3 4"
       />
@@ -195,65 +177,58 @@ function ReactAiAgentSchematic() {
       {/* Node 1: Git Repo */}
       <rect
         x="18"
-        y="80"
+        y="82"
         width="126"
         height="64"
-        rx="8"
-        fill="#111114"
-        stroke="#2a2a33"
+        rx="20"
+        fill="#ffffff"
+        stroke="rgba(20,20,19,0.16)"
       />
       <text
         x="81"
-        y="107"
+        y="109"
         textAnchor="middle"
-        fill="#f4f4f6"
-        fontSize="12"
-        fontFamily="var(--font-geist-sans), sans-serif"
+        fill="#141413"
+        fontSize="12.5"
+        fontFamily="var(--font-sofia-sans), sans-serif"
         fontWeight="600"
       >
         Git Repo
       </text>
       <text
         x="81"
-        y="127"
+        y="129"
         textAnchor="middle"
-        fill="#a1a1ad"
-        fontSize="10.5"
-        fontFamily="var(--font-geist-mono), monospace"
+        fill="#555555"
+        fontSize="11"
+        fontFamily="var(--font-sofia-sans), sans-serif"
+        fontWeight="450"
       >
         AST / Files
       </text>
 
       {/* Node 2: ReAct + Gemini Core */}
-      <rect
-        x="174"
-        y="76"
-        width="132"
-        height="72"
-        rx="8"
-        fill="#161412"
-        stroke="var(--accent-warm)"
-        strokeOpacity="0.65"
-      />
-      <circle cx="292" cy="90" r="3.2" fill="var(--accent-warm)" />
+      <rect x="174" y="78" width="132" height="72" rx="20" fill="#141413" />
+      <circle cx="290" cy="94" r="3.5" fill="#f37338" />
       <text
         x="240"
-        y="107"
+        y="109"
         textAnchor="middle"
-        fill="#f4f4f6"
-        fontSize="12"
-        fontFamily="var(--font-geist-sans), sans-serif"
+        fill="#f3f0ee"
+        fontSize="12.5"
+        fontFamily="var(--font-sofia-sans), sans-serif"
         fontWeight="600"
       >
         Gemini ReAct
       </text>
       <text
         x="240"
-        y="128"
+        y="130"
         textAnchor="middle"
-        fill="#e6956c"
-        fontSize="10.5"
-        fontFamily="var(--font-geist-mono), monospace"
+        fill="#f37338"
+        fontSize="11"
+        fontFamily="var(--font-sofia-sans), sans-serif"
+        fontWeight="500"
       >
         Python Agent
       </text>
@@ -261,31 +236,32 @@ function ReactAiAgentSchematic() {
       {/* Node 3: Docs output */}
       <rect
         x="336"
-        y="80"
+        y="82"
         width="126"
         height="64"
-        rx="8"
-        fill="#111114"
-        stroke="#2a2a33"
+        rx="20"
+        fill="#ffffff"
+        stroke="rgba(20,20,19,0.16)"
       />
       <text
         x="399"
-        y="107"
+        y="109"
         textAnchor="middle"
-        fill="#f4f4f6"
-        fontSize="12"
-        fontFamily="var(--font-geist-sans), sans-serif"
+        fill="#141413"
+        fontSize="12.5"
+        fontFamily="var(--font-sofia-sans), sans-serif"
         fontWeight="600"
       >
         Tech Docs
       </text>
       <text
         x="399"
-        y="127"
+        y="129"
         textAnchor="middle"
-        fill="#a1a1ad"
-        fontSize="10.5"
-        fontFamily="var(--font-geist-mono), monospace"
+        fill="#555555"
+        fontSize="11"
+        fontFamily="var(--font-sofia-sans), sans-serif"
+        fontWeight="450"
       >
         Markdown
       </text>
@@ -293,11 +269,12 @@ function ReactAiAgentSchematic() {
       {/* Top label on loop */}
       <text
         x="240"
-        y="38"
+        y="36"
         textAnchor="middle"
-        fill="#e6956c"
-        fontSize="10.5"
-        fontFamily="var(--font-geist-mono), monospace"
+        fill="#9a3a0a"
+        fontSize="11"
+        fontFamily="var(--font-sofia-sans), sans-serif"
+        fontWeight="600"
       >
         Reason → Act → Observe
       </text>
@@ -307,7 +284,7 @@ function ReactAiAgentSchematic() {
 
 function ProjectVisual({ variant }: ProjectVisualProps) {
   return (
-    <div className="relative aspect-[16/7.5] w-full overflow-hidden border-b border-border bg-[#0c0c0f] transition-colors duration-[220ms] group-hover/project:bg-[#0e0e12]">
+    <div className="relative aspect-[16/7.5] w-full overflow-hidden rounded-[20px] border border-border bg-surface p-2">
       {variant === "fisiolink" ? (
         <FisioLinkSchematic />
       ) : (

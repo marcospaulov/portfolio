@@ -1,11 +1,17 @@
 "use client";
 
 import { useLocale } from "@components/layout";
-import { Reveal } from "@components/motion";
+import {
+  HeroParallaxStage,
+  OrbitalPath,
+  ParallaxLayer,
+  Reveal,
+} from "@components/motion";
 import { Section } from "@components/section";
 import {
   SectionHeader,
   SectionHeaderDescription,
+  SectionHeaderEyebrow,
   SectionHeaderGroup,
   SectionHeaderTitle,
 } from "@components/section-header";
@@ -16,11 +22,13 @@ import {
   ArrowDown,
   ArrowUpRight,
   Bot,
+  ChevronDown,
   Cloud,
   LayoutGrid,
   Server,
 } from "lucide-react";
 import Image from "next/image";
+import * as React from "react";
 import { ContactSection, ProjectVisual } from "./components";
 
 const stackIcons: Record<StackIconKey, React.ReactNode> = {
@@ -33,101 +41,165 @@ const stackIcons: Record<StackIconKey, React.ReactNode> = {
 function LandingPage() {
   const { content } = useLocale();
   const { hero, projects, experience, about, stack } = content;
+  const [openArchitectureId, setOpenArchitectureId] = React.useState<
+    string | null
+  >(null);
 
   return (
     <main className="relative z-10 flex flex-1 flex-col">
-      {/* Studio Hero Section - Full-bleed to y = 0 behind borderless header */}
-      <Section
-        id="inicio"
-        variant="hero"
-        className="w-full overflow-hidden border-b border-border/70 bg-[#070709]"
-      >
-        <div
-          aria-hidden="true"
-          className="studio-grid pointer-events-none absolute inset-0"
-        />
+      {/* Editorial Hero Section with 40px Stadium 3-Plane 2.5D Parallax Frame */}
+      <Section id="inicio" variant="hero" className="w-full overflow-x-clip">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+          {/* Asymmetric Editorial Masthead */}
+          <div className="flex flex-col items-start justify-between gap-6 pb-8 md:flex-row md:items-end md:gap-10 md:pb-10">
+            <h1 className="type-display animate-hero-rise font-heading text-foreground">
+              {hero.headline}
+            </h1>
 
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center px-5 text-center sm:px-8">
-          <h1 className="type-display animate-hero-rise max-w-4xl font-heading font-bold text-foreground">
-            {hero.headline}
-          </h1>
-
-          <p
-            style={{ animationDelay: "90ms" }}
-            className="type-body animate-hero-rise mt-5 max-w-[52ch] text-muted-foreground"
-          >
-            {hero.description}
-          </p>
-
-          <div
-            style={{ animationDelay: "160ms" }}
-            className="animate-hero-rise mt-7"
-          >
-            <a
-              href="#projetos"
-              className={cn(
-                buttonVariants({ variant: "default", size: "lg" }),
-                "group/cta font-semibold",
-              )}
+            <div
+              style={{ animationDelay: "90ms" }}
+              className="animate-hero-rise shrink-0"
             >
-              {hero.primaryCta}
-              <ArrowDown className="transition-transform duration-[200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-y-0.5" />
-            </a>
+              <a
+                href="#projetos"
+                className={cn(
+                  buttonVariants({ variant: "default", size: "lg" }),
+                  "group/cta",
+                )}
+              >
+                <span>{hero.primaryCta}</span>
+                <ArrowDown className="transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:translate-y-0.5" />
+              </a>
+            </div>
           </div>
 
-          {/* Seamless Studio Portrait Stage */}
-          <div
-            style={{ animationDelay: "220ms" }}
-            className="animate-portrait-settle relative mt-8 w-full max-w-4xl sm:mt-10"
+          {/* 40px Stadium Media Frame — 3-Plane 2.5D Parallax Stage */}
+          <HeroParallaxStage
+            style={{
+              animationDelay: "160ms",
+              background:
+                "radial-gradient(ellipse 52% 82% at 50% 62%, #000000 0%, #090908 42%, #141413 84%)",
+            }}
+            className="animate-portrait-settle relative h-[430px] w-full overflow-hidden rounded-[40px] bg-surface-ink sm:h-[490px] md:h-[540px] lg:h-[580px]"
           >
+            {/* Plane 1 (z-scene): Atmospheric glow, orbital trajectory & giant Z-sandwiched ghost title */}
             <div
               aria-hidden="true"
-              className="portrait-rim pointer-events-none absolute inset-x-0 -top-8 bottom-0 mx-auto max-w-xl"
-            />
-
-            <div className="relative mx-auto h-[320px] w-[260px] overflow-hidden sm:h-[380px] sm:w-[320px] md:h-[400px] md:w-[340px]">
-              <Image
-                src="/Classic Black-Tie Studio Portrait.png"
-                alt={hero.portraitAlt}
-                fill
-                priority
-                sizes="(max-width: 640px) 260px, 340px"
-                className="object-cover object-top"
-              />
-              {/* Soft radial/edge dissolve into obsidian backdrop */}
+              className="pointer-events-none absolute inset-0 select-none will-change-transform motion-reduce:transform-none"
+              style={{
+                transform:
+                  "translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px + var(--sp) * 34px), 0)",
+              }}
+            >
+              {/* Soft warm studio rim */}
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
+                className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(to top, #070709 0%, rgba(7,7,9,0.55) 16%, transparent 42%), linear-gradient(to right, #070709 0%, transparent 18%, transparent 82%, #070709 100%), linear-gradient(to bottom, #070709 0%, transparent 14%)",
+                    "radial-gradient(ellipse 56% 52% at 50% 44%, rgba(243, 115, 56, 0.16) 0%, rgba(243, 115, 56, 0.04) 44%, transparent 74%)",
                 }}
               />
+
+              {/* Sweeping Light Signal Orange orbital trajectory */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 1280 580"
+                fill="none"
+                preserveAspectRatio="none"
+                className="absolute inset-0 h-full w-full opacity-75"
+              >
+                <path
+                  d="M -60 440 C 260 110, 740 70, 1340 315"
+                  stroke="#f37338"
+                  strokeWidth="1.35"
+                  strokeOpacity="0.65"
+                />
+                <circle
+                  cx="960"
+                  cy="192"
+                  r="4"
+                  fill="#f37338"
+                  fillOpacity="0.85"
+                />
+              </svg>
+
+              {/* Monumental Z-sandwiched ghost typography behind portrait */}
+              <div className="absolute inset-x-0 top-[14%] flex justify-center overflow-hidden px-4 sm:top-[12%]">
+                <span className="font-heading text-[clamp(4.25rem,13vw,11.5rem)] leading-[0.88] font-medium tracking-[-0.03em] whitespace-nowrap text-[#f3f0ee]/[0.08]">
+                  FULL STACK
+                </span>
+              </div>
             </div>
 
-            <div className="mt-2 flex flex-col items-center justify-between gap-2 border-t border-border/70 pt-4 text-sm text-muted-foreground sm:flex-row">
-              <span className="inline-flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-full bg-accent-warm"
+            {/* Plane 2 (z-mid): Studio Portrait subject seamlessly anchored in stadium */}
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center will-change-transform motion-reduce:transform-none"
+              style={{
+                transform:
+                  "translate3d(calc(var(--px) * 10px), calc(var(--py) * 8px + var(--sp) * -18px), 0)",
+              }}
+            >
+              <div
+                className="relative h-[375px] w-[300px] sm:h-[445px] sm:w-[360px] md:h-[495px] md:w-[400px] lg:h-[535px] lg:w-[435px]"
+                style={{
+                  maskImage:
+                    "radial-gradient(ellipse 64% 78% at 50% 62%, #000 54%, transparent 94%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 64% 78% at 50% 62%, #000 54%, transparent 94%)",
+                }}
+              >
+                <Image
+                  src="/Classic Black-Tie Studio Portrait.png"
+                  alt={hero.portraitAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 300px, (max-width: 1024px) 400px, 435px"
+                  className="object-cover object-top"
                 />
-                {hero.locationNote}
-              </span>
-              <span className="font-mono text-sm text-muted-foreground">
-                {hero.focusNote}
-              </span>
+              </div>
             </div>
-          </div>
+
+            {/* Plane 3 (z-near): Foreground editorial anchors & docked satellite CTA */}
+            <div
+              className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-6 sm:p-9 lg:p-11 will-change-transform motion-reduce:transform-none"
+              style={{
+                transform:
+                  "translate3d(calc(var(--px) * 18px), calc(var(--py) * 12px + var(--sp) * -32px), 0)",
+              }}
+            >
+              <div className="flex items-center justify-between gap-4">
+                <p className="type-eyebrow inline-flex items-center gap-2 text-[#f3f0ee]/90">
+                  <span
+                    aria-hidden="true"
+                    className="size-2 rounded-full bg-accent-warm"
+                  />
+                  <span>{content.brand.role}</span>
+                </p>
+              </div>
+
+              <div className="flex items-end justify-between gap-4">
+                <div className="space-y-1">
+                  <p className="text-sm font-medium text-[#f3f0ee]">
+                    {hero.locationNote}
+                  </p>
+                  <p className="text-sm font-[450] text-[#f3f0ee]/70">
+                    {hero.focusNote}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </HeroParallaxStage>
         </div>
       </Section>
 
-      {/* Main Content Container */}
-      <div className="mx-auto w-full max-w-6xl space-y-24 px-5 py-20 sm:px-8 md:space-y-32 md:py-28">
-        {/* Selected Projects */}
-        <Section id="projetos">
+      {/* Main Content Flow */}
+      <div className="mx-auto w-full max-w-[1280px] space-y-24 px-5 py-16 sm:px-8 md:space-y-32 md:py-24 lg:px-12">
+        {/* Selected Projects — Asymmetric Circular Constellation with Orbital Arcs */}
+        <Section id="projetos" className="relative">
           <Reveal>
             <SectionHeader align="split">
               <SectionHeaderGroup>
+                <SectionHeaderEyebrow>{projects.eyebrow}</SectionHeaderEyebrow>
                 <SectionHeaderTitle>{projects.title}</SectionHeaderTitle>
               </SectionHeaderGroup>
               <SectionHeaderDescription>
@@ -136,52 +208,161 @@ function LandingPage() {
             </SectionHeader>
           </Reveal>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {projects.items.map((project, index) => (
-              <Reveal key={project.id} delay={index * 90}>
-                <article className="group/project card-glow flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
-                  <ProjectVisual variant={project.visual} />
+          {/* Staggered Constellation Grid */}
+          <div className="relative pt-4 md:pt-8">
+            {/* Ghost Watermark positioned cleanly in the open upper-right editorial pocket */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 right-0 -z-10 hidden overflow-x-clip py-2 select-none lg:block"
+            >
+              <ParallaxLayer xRange={-28} yRange={0}>
+                <p className="type-ghost leading-none whitespace-nowrap text-ghost">
+                  {projects.eyebrow}
+                </p>
+              </ParallaxLayer>
+            </div>
 
-                  <div className="flex flex-1 flex-col justify-between gap-6 p-6 sm:p-7">
-                    <div className="space-y-3">
-                      <p className="text-sm font-medium text-accent-warm-soft">
-                        {project.category}
-                      </p>
-                      <h3 className="font-heading type-body font-semibold text-foreground">
-                        {project.title}
-                      </h3>
-                      <p className="type-body text-muted-foreground">
-                        {project.description}
-                      </p>
-                    </div>
+            {/* Desktop Light Signal Orange orbital trajectory connecting both portraits */}
+            <OrbitalPath className="pointer-events-none absolute inset-x-0 top-10 -z-10 hidden h-[460px] w-full lg:block" />
 
-                    <div className="flex flex-col gap-4 border-t border-border-subtle pt-5 sm:flex-row sm:items-center sm:justify-between">
-                      <p className="font-mono text-sm text-muted-foreground">
-                        {project.stack.join(" · ")}
-                      </p>
+            <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
+              {projects.items.map((project, index) => {
+                const isArchitectureOpen = openArchitectureId === project.id;
+                const isSecond = index % 2 === 1;
 
-                      <a
-                        href={project.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="group/link inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground transition-colors duration-[180ms] hover:text-accent-warm-soft"
+                return (
+                  <article
+                    key={project.id}
+                    className={cn(
+                      "flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left",
+                      isSecond ? "lg:mt-36 lg:pl-10" : "lg:pr-10",
+                    )}
+                  >
+                    <Reveal
+                      delay={index * 110}
+                      className="w-full max-w-[460px]"
+                    >
+                      {/* Circular Portrait + Protruding White Satellite CTA */}
+                      <ParallaxLayer
+                        yRange={isSecond ? -24 : 20}
+                        className="relative mx-auto mb-10 size-[240px] sm:size-[300px] lg:mx-0 lg:size-[324px]"
                       >
-                        {projects.repoLabel}
-                        <ArrowUpRight className="size-4 transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                        <div className="group/orbit relative size-full">
+                          <div className="relative size-full overflow-hidden rounded-full bg-surface shadow-halo">
+                            <Image
+                              src={project.imageSrc}
+                              alt={project.imageAlt}
+                              fill
+                              sizes="(max-width: 640px) 240px, (max-width: 1024px) 300px, 324px"
+                              className="object-cover transition-transform duration-[480ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/orbit:scale-[1.04]"
+                            />
+                          </div>
+
+                          {/* Docked White Satellite Circular Micro-CTA (protruding ~40% bottom-right) */}
+                          <a
+                            href={project.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${project.title} — ${projects.repoLabel}`}
+                            className={cn(
+                              buttonVariants({
+                                variant: "satellite",
+                                size: "icon-lg",
+                              }),
+                              "group/sat absolute right-1 bottom-2 z-20 size-14 shadow-halo transition-[background-color,color,transform] duration-[200ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 sm:right-2 sm:bottom-3",
+                            )}
+                          >
+                            <ArrowUpRight className="size-5 transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/sat:translate-x-0.5 group-hover/sat:-translate-y-0.5" />
+                          </a>
+                        </div>
+                      </ParallaxLayer>
+
+                      {/* Editorial Metadata & Copy below Circle */}
+                      <div className="space-y-4">
+                        <p className="type-eyebrow inline-flex items-center gap-2 text-foreground">
+                          <span
+                            aria-hidden="true"
+                            className="size-1.5 rounded-full bg-accent-warm"
+                          />
+                          <span>{project.category}</span>
+                        </p>
+
+                        <h3 className="type-card-title font-heading text-foreground">
+                          {project.title}
+                        </h3>
+
+                        <p className="type-body mx-auto max-w-[44ch] text-muted-foreground lg:mx-0">
+                          {project.description}
+                        </p>
+
+                        <p className="border-t border-border pt-4 text-sm font-medium text-foreground/80">
+                          {project.stack.join(" · ")}
+                        </p>
+
+                        {/* Clean interactive actions: GitHub + on-demand architecture schematic */}
+                        <div className="flex flex-wrap items-center justify-center gap-5 pt-1 lg:justify-start">
+                          <a
+                            href={project.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className={cn(
+                              buttonVariants({
+                                variant: "default",
+                                size: "sm",
+                              }),
+                              "group/repo",
+                            )}
+                          >
+                            <span>{projects.repoLabel}</span>
+                            <ArrowUpRight className="size-4 transition-transform duration-[180ms] group-hover/repo:translate-x-0.5 group-hover/repo:-translate-y-0.5" />
+                          </a>
+
+                          <button
+                            type="button"
+                            aria-expanded={isArchitectureOpen}
+                            onClick={() =>
+                              setOpenArchitectureId(
+                                isArchitectureOpen ? null : project.id,
+                              )
+                            }
+                            className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-accent-clay transition-colors duration-[180ms] hover:text-foreground"
+                          >
+                            <span>
+                              {isArchitectureOpen
+                                ? projects.architectureHide
+                                : projects.architectureShow}
+                            </span>
+                            <ChevronDown
+                              className={cn(
+                                "size-4 transition-transform duration-[200ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                isArchitectureOpen && "rotate-180",
+                              )}
+                            />
+                          </button>
+                        </div>
+
+                        {isArchitectureOpen && (
+                          <div className="animate-tab-in pt-3">
+                            <ProjectVisual variant={project.visual} />
+                          </div>
+                        )}
+                      </div>
+                    </Reveal>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </Section>
 
-        {/* Experience and Education */}
-        <Section id="experiencia" variant="spaced">
+        {/* Experience & Education — Raised Lifted Cream 40px Stadium Sheet */}
+        <Section id="experiencia" variant="surface" className="shadow-pill">
           <Reveal>
             <SectionHeader align="split">
               <SectionHeaderGroup>
+                <SectionHeaderEyebrow>
+                  {experience.eyebrow}
+                </SectionHeaderEyebrow>
                 <SectionHeaderTitle>{experience.title}</SectionHeaderTitle>
               </SectionHeaderGroup>
               <SectionHeaderDescription>
@@ -190,30 +371,30 @@ function LandingPage() {
             </SectionHeader>
           </Reveal>
 
-          <div className="divide-y divide-border border-b border-border">
+          <div className="mt-10 divide-y divide-border border-t border-b border-border">
             {experience.roles.map((role, index) => (
               <Reveal key={role.id} delay={index * 80}>
-                <article className="grid grid-cols-1 gap-6 py-9 first:pt-2 md:grid-cols-12 md:gap-8">
-                  <div className="space-y-1.5 md:col-span-4">
-                    <h3 className="font-heading type-body font-semibold text-foreground">
+                <article className="grid grid-cols-1 gap-6 py-9 md:grid-cols-12 md:gap-10">
+                  <div className="space-y-2 md:col-span-4">
+                    <h3 className="type-card-title font-heading text-foreground">
                       {role.company}
                     </h3>
-                    <p className="inline-flex items-center gap-2 font-mono text-sm text-muted-foreground tabular-nums">
+                    <p className="inline-flex items-center gap-2 text-sm font-medium text-foreground/80 tabular-nums">
                       {role.current && (
                         <span
                           aria-hidden="true"
-                          className="size-1.5 rounded-full bg-accent-warm"
+                          className="size-2 rounded-full bg-accent-warm"
                         />
                       )}
                       {role.period}
                     </p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="type-label text-muted-foreground">
                       {role.location}
                     </p>
                   </div>
 
                   <div className="space-y-4 md:col-span-8">
-                    <p className="font-heading type-body font-semibold text-foreground">
+                    <p className="type-body font-semibold text-foreground">
                       {role.role}
                     </p>
                     <p className="max-w-[65ch] type-body text-muted-foreground">
@@ -224,7 +405,7 @@ function LandingPage() {
                         <li key={item.slice(0, 28)} className="flex gap-3">
                           <span
                             aria-hidden="true"
-                            className="mt-2.5 size-1 shrink-0 rounded-full bg-accent-warm/80"
+                            className="mt-2 size-1.5 shrink-0 rounded-full bg-accent-warm"
                           />
                           <span>{item}</span>
                         </li>
@@ -236,23 +417,27 @@ function LandingPage() {
             ))}
           </div>
 
-          {/* Education Strip */}
+          {/* Education & Languages Strip */}
           <Reveal>
-            <div className="space-y-6 pt-2">
-              <h3 className="font-heading type-body font-semibold text-foreground">
-                {experience.educationTitle}
-              </h3>
+            <div className="mt-10 space-y-6">
+              <p className="type-eyebrow inline-flex items-center gap-2 text-foreground">
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 rounded-full bg-accent-warm-soft"
+                />
+                <span>{experience.educationTitle}</span>
+              </p>
 
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
                 {experience.education.map((edu) => (
                   <div
                     key={edu.id}
-                    className="space-y-1.5 border-l border-border pl-4"
+                    className="space-y-1.5 border-l border-border pl-5"
                   >
-                    <p className="font-mono text-sm text-muted-foreground tabular-nums">
+                    <p className="type-label text-muted-foreground tabular-nums">
                       {edu.period}
                     </p>
-                    <p className="font-heading type-body font-semibold text-foreground">
+                    <p className="type-body font-semibold text-foreground">
                       {edu.institution}
                     </p>
                     <p className="type-body text-muted-foreground">
@@ -264,47 +449,55 @@ function LandingPage() {
             </div>
           </Reveal>
         </Section>
-      </div>
 
-      {/* Full-bleed Tonal About Section */}
-      <Section
-        id="sobre"
-        className="w-full border-y border-border/80 bg-surface/60 py-20 md:py-24"
-      >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        {/* About — Airy Editorial Canvas Cream Spread with Ghost Watermark */}
+        <Section
+          id="sobre"
+          className="relative space-y-6 py-4 md:space-y-8 md:py-10"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none -mx-2 overflow-x-clip py-2 select-none"
+          >
+            <ParallaxLayer xRange={36} yRange={0}>
+              <p className="type-ghost leading-none whitespace-nowrap text-ghost">
+                MINAS GERAIS
+              </p>
+            </ParallaxLayer>
+          </div>
+
           <Reveal>
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
               <div className="space-y-4 md:col-span-4">
-                <h2 className="type-heading font-heading font-bold text-foreground">
+                <SectionHeaderEyebrow>{about.eyebrow}</SectionHeaderEyebrow>
+                <h2 className="type-heading font-heading text-foreground">
                   {about.title}
                 </h2>
-                <div className="space-y-1 pt-1">
-                  <p className="text-sm text-muted-foreground">
+                <div className="space-y-1 pt-2">
+                  <p className="type-label text-muted-foreground">
                     {about.noteLabel}
                   </p>
-                  <p className="text-sm font-medium text-foreground">
+                  <p className="type-body font-medium text-foreground">
                     {about.noteValue}
                   </p>
                 </div>
               </div>
 
-              <div className="max-w-[65ch] space-y-5 type-body text-foreground/85 md:col-span-8">
+              <div className="max-w-[62ch] space-y-5 type-body text-foreground/85 md:col-span-8">
                 {about.paragraphs.map((paragraph) => (
                   <p key={paragraph.slice(0, 28)}>{paragraph}</p>
                 ))}
               </div>
             </div>
           </Reveal>
-        </div>
-      </Section>
+        </Section>
 
-      {/* Stack & Contact Container */}
-      <div className="mx-auto w-full max-w-6xl space-y-24 px-5 py-20 sm:px-8 md:space-y-32 md:py-28">
-        {/* Technical Focus / Stack */}
+        {/* Technical Stack — 40px Editorial Stadium Capabilities */}
         <Section id="stack">
           <Reveal>
             <SectionHeader align="split">
               <SectionHeaderGroup>
+                <SectionHeaderEyebrow>{stack.eyebrow}</SectionHeaderEyebrow>
                 <SectionHeaderTitle>{stack.title}</SectionHeaderTitle>
               </SectionHeaderGroup>
               <SectionHeaderDescription>
@@ -313,32 +506,36 @@ function LandingPage() {
             </SectionHeader>
           </Reveal>
 
-          <Reveal>
-            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
-              {stack.items.map((item) => (
-                <div
-                  key={item.id}
-                  className="group/stack flex flex-col justify-between gap-6 bg-card p-6 transition-colors duration-[200ms] hover:bg-[#141418] sm:p-8"
-                >
-                  <div className="space-y-3">
-                    <div className="inline-flex size-10 items-center justify-center rounded-lg border border-border bg-surface-container text-muted-foreground transition-colors duration-[200ms] group-hover/stack:border-accent-warm/30 group-hover/stack:text-accent-warm-soft">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+            {stack.items.map((item, index) => (
+              <Reveal
+                key={item.id}
+                delay={index * 75}
+                className={cn(index % 2 === 1 && "md:mt-8")}
+              >
+                <article className="group/stack flex h-full flex-col justify-between gap-7 rounded-[40px] bg-surface p-8 shadow-pill transition-[transform,box-shadow] duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-halo sm:p-10">
+                  <div className="space-y-5">
+                    <div className="inline-flex size-14 items-center justify-center rounded-full bg-surface-container text-foreground shadow-pill transition-colors duration-[200ms] group-hover/stack:bg-primary group-hover/stack:text-primary-foreground">
                       {stackIcons[item.icon]}
                     </div>
-                    <h3 className="font-heading type-body font-semibold text-foreground">
-                      {item.title}
-                    </h3>
-                    <p className="type-body text-muted-foreground">
-                      {item.description}
-                    </p>
+
+                    <div className="space-y-2.5">
+                      <h3 className="type-card-title font-heading text-foreground">
+                        {item.title}
+                      </h3>
+                      <p className="type-body text-muted-foreground">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
 
-                  <p className="border-t border-border-subtle pt-4 font-mono text-sm text-muted-foreground">
+                  <p className="border-t border-border pt-5 text-sm font-medium text-foreground/80">
                     {item.tools.join(" · ")}
                   </p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </Section>
 
         {/* Contact Section */}
