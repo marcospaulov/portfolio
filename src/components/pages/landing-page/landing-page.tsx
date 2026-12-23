@@ -304,25 +304,23 @@ function LandingPage({ latestRepos = [] }: LandingPageProps) {
                   "translate3d(calc(var(--px) * 10px), calc(var(--py) * 8px + var(--sp) * -18px), 0)",
               }}
             >
-              <div
-                className="relative h-[375px] w-[300px] sm:h-[445px] sm:w-[360px] md:h-[495px] md:w-[400px] lg:h-[535px] lg:w-[435px]"
-                style={{
-                  maskImage:
-                    "radial-gradient(ellipse 64% 78% at 50% 62%, #000 54%, transparent 94%)",
-                  WebkitMaskImage:
-                    "radial-gradient(ellipse 64% 78% at 50% 62%, #000 54%, transparent 94%)",
-                }}
-              >
+              <div className="relative h-[375px] w-[300px] sm:h-[445px] sm:w-[360px] md:h-[495px] md:w-[400px] lg:h-[535px] lg:w-[435px]">
                 <Image
                   src="/Classic Black-Tie Studio Portrait.png"
                   alt={hero.portraitAlt}
                   fill
                   priority
                   sizes="(max-width: 640px) 300px, (max-width: 1024px) 400px, 435px"
-                  className="object-cover object-top"
+                  className="object-contain object-bottom drop-shadow-[0_20px_36px_rgba(0,0,0,0.45)]"
                 />
               </div>
             </div>
+
+            {/* Bottom atmospheric scrim anchoring portrait & ensuring foreground label contrast */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-40 bg-gradient-to-t from-[#0b0a09]/90 via-[#0b0a09]/40 to-transparent"
+            />
 
             {/* Plane 3 (z-near): Foreground editorial anchors */}
             <div
