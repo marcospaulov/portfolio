@@ -3,6 +3,8 @@
 import { Brand, BrandName } from "@components/brand";
 import { LanguageToggle } from "@components/language-toggle";
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLocale } from "./locale-provider";
 
 const socialLinks = [
@@ -12,15 +14,22 @@ const socialLinks = [
 ];
 
 function SiteFooter() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const { locale, setLocale, content } = useLocale();
 
   const navItems = [
-    { href: "#projetos", label: content.nav.projects },
-    { href: "#experiencia", label: content.nav.experience },
-    { href: "#sobre", label: content.nav.about },
-    { href: "#stack", label: content.nav.stack },
-    { href: "#contato", label: content.nav.contact },
+    { href: isHome ? "#projetos" : "/projects", label: content.nav.projects },
+    {
+      href: isHome ? "#experiencia" : "/#experiencia",
+      label: content.nav.experience,
+    },
+    { href: isHome ? "#sobre" : "/#sobre", label: content.nav.about },
+    { href: isHome ? "#stack" : "/#stack", label: content.nav.stack },
+    { href: isHome ? "#contato" : "/#contato", label: content.nav.contact },
   ];
+
+  const topHref = isHome ? "#inicio" : "#top";
 
   return (
     <footer className="relative z-10 mt-12 bg-surface-ink text-white">
@@ -28,7 +37,11 @@ function SiteFooter() {
         {/* Conversational Headline & Top Row */}
         <div className="flex flex-col justify-between gap-8 pb-16 md:flex-row md:items-end">
           <div className="space-y-5">
-            <Brand href="#inicio" className="text-white">
+            <Brand
+              href={isHome ? "#inicio" : undefined}
+              render={isHome ? undefined : <Link href="/" />}
+              className="text-white"
+            >
               <BrandName className="text-xl text-white">
                 {content.brand.name}
                 <span aria-hidden="true" className="text-accent-warm">
@@ -42,7 +55,7 @@ function SiteFooter() {
           </div>
 
           <a
-            href="#inicio"
+            href={topHref}
             aria-label={content.brand.name}
             className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-[background-color,color,border-color,transform] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-surface-ink"
           >
@@ -60,12 +73,21 @@ function SiteFooter() {
             <ul className="space-y-3 text-sm font-[450]">
               {navItems.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="text-white/85 transition-colors duration-[180ms] hover:text-accent-warm"
-                  >
-                    {item.label}
-                  </a>
+                  {item.href.startsWith("#") ? (
+                    <a
+                      href={item.href}
+                      className="text-white/85 transition-colors duration-[180ms] hover:text-accent-warm"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="text-white/85 transition-colors duration-[180ms] hover:text-accent-warm"
+                    >
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -77,6 +99,15 @@ function SiteFooter() {
               {content.footer.projectsTitle}
             </h3>
             <ul className="space-y-3 text-sm font-[450]">
+              <li>
+                <Link
+                  href="/projects"
+                  className="group inline-flex items-center gap-1.5 text-white transition-colors duration-[180ms] hover:text-accent-warm"
+                >
+                  <span>{content.projects.viewAllLabel}</span>
+                  <ArrowUpRight className="size-3.5 text-accent-warm transition-transform duration-[180ms] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              </li>
               {content.projects.items.map((project) => (
                 <li key={project.id}>
                   <a

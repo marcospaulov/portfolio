@@ -33,6 +33,12 @@ export interface PortfolioContent {
     title: string;
     description: string;
     repoLabel: string;
+    viewAllLabel: string;
+    readReadmeLabel: string;
+    liveDemoLabel: string;
+    emptyDescription: string;
+    updatedLabel: string;
+    fallbackCategory: string;
     architectureShow: string;
     architectureHide: string;
     items: Array<{
@@ -46,6 +52,50 @@ export interface PortfolioContent {
       stack: string[];
       href: string;
     }>;
+  };
+  projectsPage: {
+    eyebrow: string;
+    title: string;
+    backHome: string;
+    profileLabel: string;
+    searchPlaceholder: string;
+    searchAriaLabel: string;
+    allLanguages: string;
+    allTopics: string;
+    sortLabel: string;
+    sortRecent: string;
+    sortStars: string;
+    sortName: string;
+    includeForks: string;
+    hideForks: string;
+    showingSingular: string;
+    showingPlural: string;
+    ofTotal: string;
+    emptyTitle: string;
+    emptyDescription: string;
+    resetFilters: string;
+    apiErrorTitle: string;
+    apiErrorDescription: string;
+    forkBadge: string;
+    archivedBadge: string;
+    openReadmeHint: string;
+    openGitHubAria: string;
+  };
+  readmeModal: {
+    eyebrow: string;
+    loading: string;
+    notFoundTitle: string;
+    notFoundDescription: string;
+    errorTitle: string;
+    errorDescription: string;
+    retry: string;
+    close: string;
+    openGitHub: string;
+    openHomepage: string;
+    starsLabel: string;
+    forksLabel: string;
+    updatedLabel: string;
+    defaultDescription: string;
   };
   experience: {
     eyebrow: string;
@@ -167,10 +217,16 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     projects: {
       eyebrow: "Projetos",
-      title: "Projetos em destaque",
+      title: "Projetos recentes",
       description:
-        "Aplicações que desenvolvi para resolver rotinas reais, da gestão de atendimentos à geração automática de documentação.",
+        "Os dois repositórios públicos mais recentes do meu GitHub, atualizados automaticamente a partir da API.",
       repoLabel: "Ver no GitHub",
+      viewAllLabel: "Ver todos os projetos",
+      readReadmeLabel: "Ler README",
+      liveDemoLabel: "Acessar projeto",
+      emptyDescription: "Sem descrição pública neste repositório.",
+      updatedLabel: "Atualizado em",
+      fallbackCategory: "Repositório",
       architectureShow: "Ver arquitetura",
       architectureHide: "Ocultar arquitetura",
       items: [
@@ -201,6 +257,54 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
           href: "https://github.com/marcospaulov",
         },
       ],
+    },
+    projectsPage: {
+      eyebrow: "GitHub",
+      title: "Projetos",
+      backHome: "Voltar ao início",
+      profileLabel: "Perfil no GitHub",
+      searchPlaceholder: "Buscar por nome, descrição, linguagem ou tópico...",
+      searchAriaLabel: "Buscar repositórios",
+      allLanguages: "Todas",
+      allTopics: "Todos os tópicos",
+      sortLabel: "Ordenar por",
+      sortRecent: "Recentes",
+      sortStars: "Estrelas",
+      sortName: "A-Z",
+      includeForks: "Incluir forks",
+      hideForks: "Ocultar forks",
+      showingSingular: "repositório",
+      showingPlural: "repositórios",
+      ofTotal: "de",
+      emptyTitle: "Nenhum repositório encontrado",
+      emptyDescription:
+        "Tente ajustar a busca ou limpar os filtros ativos para ver todos os projetos.",
+      resetFilters: "Limpar filtros",
+      apiErrorTitle: "Não foi possível carregar os repositórios agora",
+      apiErrorDescription:
+        "A API pública do GitHub não respondeu ou atingiu o limite temporário. Você pode acessar o perfil diretamente no GitHub.",
+      forkBadge: "Fork",
+      archivedBadge: "Arquivado",
+      openReadmeHint: "Ler README",
+      openGitHubAria: "Abrir repositório no GitHub",
+    },
+    readmeModal: {
+      eyebrow: "README do repositório",
+      loading: "Carregando README diretamente do GitHub...",
+      notFoundTitle: "README indisponível",
+      notFoundDescription:
+        "Este repositório público ainda não possui um arquivo README.md publicado.",
+      errorTitle: "Não foi possível carregar o README",
+      errorDescription:
+        "Ocorreu um erro temporário ao consultar a API do GitHub. Tente novamente ou abra o repositório diretamente.",
+      retry: "Tentar novamente",
+      close: "Fechar modal",
+      openGitHub: "Ver no GitHub",
+      openHomepage: "Acessar projeto",
+      starsLabel: "estrelas",
+      forksLabel: "forks",
+      updatedLabel: "Atualizado em",
+      defaultDescription: "Sem descrição pública neste repositório.",
     },
     experience: {
       eyebrow: "Experiência",
@@ -402,10 +506,16 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
     },
     projects: {
       eyebrow: "Projects",
-      title: "Selected projects",
+      title: "Latest projects",
       description:
-        "Real tools I built from scratch, from clinic scheduling software to automated technical documentation.",
+        "The two most recently updated public repositories from my GitHub profile, synced automatically via the API.",
       repoLabel: "View on GitHub",
+      viewAllLabel: "View all projects",
+      readReadmeLabel: "Read README",
+      liveDemoLabel: "Live demo",
+      emptyDescription: "No public description provided on GitHub.",
+      updatedLabel: "Updated",
+      fallbackCategory: "Repository",
       architectureShow: "View architecture",
       architectureHide: "Hide architecture",
       items: [
@@ -436,6 +546,54 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
           href: "https://github.com/marcospaulov",
         },
       ],
+    },
+    projectsPage: {
+      eyebrow: "GitHub",
+      title: "Projects",
+      backHome: "Back to home",
+      profileLabel: "GitHub profile",
+      searchPlaceholder: "Search by name, description, language, or topic...",
+      searchAriaLabel: "Search repositories",
+      allLanguages: "All",
+      allTopics: "All topics",
+      sortLabel: "Sort by",
+      sortRecent: "Recent",
+      sortStars: "Stars",
+      sortName: "A-Z",
+      includeForks: "Include forks",
+      hideForks: "Hide forks",
+      showingSingular: "repository",
+      showingPlural: "repositories",
+      ofTotal: "of",
+      emptyTitle: "No matching repositories",
+      emptyDescription:
+        "Try adjusting your search query or clearing active filters to see all projects.",
+      resetFilters: "Reset filters",
+      apiErrorTitle: "Could not load repositories right now",
+      apiErrorDescription:
+        "The GitHub public API did not respond or hit a temporary rate limit. You can still browse all repositories directly on GitHub.",
+      forkBadge: "Fork",
+      archivedBadge: "Archived",
+      openReadmeHint: "Read README",
+      openGitHubAria: "Open repository on GitHub",
+    },
+    readmeModal: {
+      eyebrow: "Repository README",
+      loading: "Loading README directly from GitHub...",
+      notFoundTitle: "README not found",
+      notFoundDescription:
+        "This public repository does not have a published README.md file yet.",
+      errorTitle: "Could not load README",
+      errorDescription:
+        "There was a temporary issue querying the GitHub API. Try again or open the repository directly.",
+      retry: "Try again",
+      close: "Close dialog",
+      openGitHub: "View on GitHub",
+      openHomepage: "Live demo",
+      starsLabel: "stars",
+      forksLabel: "forks",
+      updatedLabel: "Updated",
+      defaultDescription: "No public description provided on GitHub.",
     },
     experience: {
       eyebrow: "Experience",

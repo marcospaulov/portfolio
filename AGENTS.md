@@ -20,15 +20,21 @@ All AI coding agents working in this repository MUST follow these guidelines to 
     ├── app/
     │   ├── globals.css              # Design tokens (:root, @theme inline), keyframes, utilities
     │   ├── layout.tsx               # Root layout, Sofia Sans variable font, metadata, LocaleProvider
-    │   └── page.tsx                 # Entry route rendering <LandingPage />
+    │   ├── page.tsx                 # Entry route fetching latest 2 GitHub repos for <LandingPage />
+    │   ├── projects/page.tsx        # All public GitHub repositories route rendering <ProjectsPage />
+    │   └── api/github/readme/[repo]/route.ts # Cached server proxy for repository README.md
     ├── lib/
     │   ├── content.ts               # Typed bilingual (pt / en) portfolio copy and data
+    │   ├── github.ts                # Cached ("use cache") GitHub REST API client (repos + README)
     │   └── utils.ts                 # Shared utility helpers
     └── components/
-        ├── ui/                      # Low-level primitives (Button, Card, Input, Tabs, Sheet, ...)
+        ├── ui/                      # Low-level primitives (Button, Card, Dialog, Input, Tabs, Sheet, ...)
         ├── motion/                  # Motion & parallax primitives (<Reveal />, <ParallaxLayer />, <HeroParallaxStage />, <OrbitalPath />)
         ├── layout/                  # App shell (LocaleProvider, SiteHeader floating pill, SiteFooter dark editorial)
-        ├── pages/landing-page/      # Page composition & page-specific sections (ContactSection, ProjectVisual)
+        ├── pages/landing-page/      # Landing page composition & sections (ContactSection, ProjectVisual)
+        ├── pages/projects-page/     # All public repositories catalog with filters & README modal
+        ├── project-readme-modal/    # Reusable editorial Dialog modal loading GitHub READMEs
+        ├── readme-markdown/         # Sanitized GFM Markdown renderer styled to DESIGN.md
         └── <component-name>/        # Domain components (brand, navbar, section, info-row, ...)
             ├── <name>.tsx
             ├── <name>.stories.tsx   # Colocated Storybook stories
@@ -47,7 +53,8 @@ Always use configured TypeScript aliases rather than deep relative paths:
 
 ### Component Composition Pattern
 
-- Low-level interactive primitives wrap `@base-ui/react` (`Button`, `Input`, `Tabs`, `Dialog`/`Sheet`, `useRender`, `mergeProps`).
+- Low-level interactive primitives wrap `@base-ui/react` (`Button`, `Dialog`, `Input`, `Tabs`, `Sheet`, `useRender`, `mergeProps`).
+- Server-side GitHub API calls in `src/lib/github.ts` use Next.js 16 `"use cache"` + `cacheLife("hours")` + `cacheTag(...)` (compatible with `cacheComponents: true`) with graceful fallback when offline or rate-limited. Keep `GITHUB_TOKEN` strictly server-side (optional; public repos work without it).
 - Variants are defined with `class-variance-authority` (`cva`) and merged with `cn` (`import { cn } from "cn"`).
 - Components attach `data-slot="<slot-name>"` attributes for clean composition and predictable CSS targeting.
 - Keep Server Components as the default. Add `"use client"` only to components that use React state/effects, browser APIs (`IntersectionObserver`, scroll/pointer listeners), Base UI client primitives, or `useLocale()`.

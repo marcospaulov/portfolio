@@ -58,7 +58,7 @@ Loaded via `next/font/google` (`Sofia_Sans` variable weights `100..900`) — the
 Commit strictly to intentional editorial radii and skip the generic `8px–16px` middle ground:
 
 - **`20px` (`rounded-[20px]`):** Primary Ink Pills, Secondary Outlined Pills, form inputs/textareas, `InfoRow`, and expandable schematic frames.
-- **`40px` (`rounded-[40px]`):** Hero Stadium frame, raised Lifted Cream sheets (Experience, Contact), Stack capability cards, and mobile menu sheet corners.
+- **`40px` (`rounded-[40px]`):** Hero Stadium frame, raised Lifted Cream sheets (Experience, Contact, Projects filter console), Stack & GitHub repository cards, centered editorial `Dialog` modals, and mobile menu sheet corners.
 - **`50%` (`rounded-full`):** Circular project portraits (`240px–324px`), `56px` white satellite CTAs, circular icon medallions, and icon-only buttons.
 - **`999px` (`rounded-full`):** Floating Navigation Pill, `PT / EN` `LanguageToggle`, and segmented `Tabs`.
 
@@ -82,8 +82,9 @@ All motion uses explicit transition properties (never `transition-all`), `--ease
    - `z-scene`: Subtle warm studio glow, Light Signal Orange orbital curve, and Z-sandwiched `FULL STACK` ghost lettering.
    - `z-mid`: Real studio portrait (`Classic Black-Tie Studio Portrait.png`) dissolved seamlessly into `#141413`.
    - `z-near`: Foreground role/location anchors.
-2. **Project Constellation (`ParallaxLayer` + `OrbitalPath`):**
-   - Staggered circular portraits (`public/projects/fisiolink-editorial.jpg`, `public/projects/react-ai-agent-editorial.jpg`) with protruding `56px` white satellite links.
+2. **Project Constellation (`ParallaxLayer` + `OrbitalPath`) & All Projects (`/projects`):**
+   - Landing page dynamically renders the 2 most recently pushed original public GitHub repositories in staggered circular portraits/medallions with protruding `56px` white satellite links, README modal triggers, and a CTA linking to `/projects` (falling back to curated static copy when GitHub is unavailable).
+   - Dedicated `/projects` route displays all public repositories with a raised `40px` Lifted Cream filter console (search, sort segmented tabs, language/topic filter pills, and fork toggle) and clickable `40px` cards that open a centered `Dialog` (`ProjectReadmeModal`) rendering sanitized GitHub Flavored Markdown (`ReadmeMarkdown`) in `Sofia Sans` with Warm Cream surfaces and Ink Black code blocks.
    - Drifting `#E4DDD5` ghost watermark behind the portraits and a desktop scroll-drawn `#F37338` orbital SVG trajectory (`hidden` below `lg`).
-   - On-demand interactive warm-editorial architecture schematics (`ProjectVisual`) toggled cleanly below each project.
+   - On-demand interactive warm-editorial architecture schematics (`ProjectVisual`) toggled cleanly below matching curated projects.
 3. **Scroll Reveals (`Reveal`):** Reversible IntersectionObserver reveals that never leave visible content stuck at `opacity: 0`.
