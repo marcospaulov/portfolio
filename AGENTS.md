@@ -112,6 +112,35 @@ Before considering any change complete, verify all of the following:
    - Zero horizontal overflow, clipped typography, or visual collisions.
 6. **Keep Docs Synchronized:** Whenever you change design tokens, typography, component variants, layout architecture, or project conventions, update [`DESIGN.md`](./DESIGN.md) and [`AGENTS.md`](./AGENTS.md) in the same change.
 
+---
+
+## 6. Git Workflow & Commit Conventions
+
+All branching and commits in this repository MUST follow **`git-flow` CLI** and **Conventional Commits**:
+
+### Branching (`git-flow` CLI)
+
+- **Preset & Trunk:** This repository uses `git-flow` (`git-flow-next`) with the **`github` preset** (`main` as base branch, `feature/` as topic branch prefix). If a fresh clone is not initialized yet, run:
+  ```bash
+  git flow init --preset=github --local
+  ```
+- **Start Work on a Feature Branch:** Never commit feature or redesign changes directly to `main`. Always start a branch with:
+  ```bash
+  git flow feature start <short-kebab-name>
+  ```
+- **Finish / Integrate:** Merge via pull request into `main` or finish locally with `git flow feature finish <name>` only after all checks pass. Only push to `origin` when explicitly requested by the user.
+
+### Commit Messages (Conventional Commits)
+
+Format every commit message as `<type>(<optional-scope>): <imperative lowercase summary>` (no trailing period):
+
+- **Types:** `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`.
+- **Common Scopes:** `portfolio`, `design-system`, `hero`, `projects`, `contact`, `motion`, `storybook`, `docs`.
+- **Examples:**
+  - `feat(portfolio): redesign frontend with warm editorial cream system and 2.5D parallax`
+  - `fix(hero): remove redundant satellite button inside stadium frame`
+  - `docs: add git-flow and conventional commits guidelines to AGENTS.md`
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
