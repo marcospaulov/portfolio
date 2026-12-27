@@ -1,6 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
 
-const DEFAULT_GITHUB_USERNAME = "marcospaulov";
 const GITHUB_API_BASE = "https://api.github.com";
 const REPO_NAME_PATTERN = /^[A-Za-z0-9._-]+$/;
 const BRANCH_PATTERN = /^[A-Za-z0-9._/-]+$/;
@@ -92,10 +91,7 @@ interface GitHubApiReadme {
 }
 
 export function getGitHubUsername(): string {
-  const configured = process.env.GITHUB_USERNAME?.trim();
-  return configured && configured.length > 0
-    ? configured
-    : DEFAULT_GITHUB_USERNAME;
+  return process.env.GITHUB_USERNAME?.trim() ?? "";
 }
 
 function getGitHubHeaders(accept = "application/vnd.github+json"): HeadersInit {
@@ -257,7 +253,17 @@ async function fetchPublicReposCached(
 }
 
 export async function getPublicRepos(): Promise<GitHubReposResult> {
-  return fetchPublicReposCached(getGitHubUsername());
+  const username = getGitHubUsername();
+  if (!username) {
+    return {
+      username: "",
+      repos: [],
+      source: "fallback",
+      error: "GITHUB_USERNAME environment variable is not set",
+    };
+  }
+
+  return fetchPublicReposCached(username);
 }
 
 export async function getLatestPublicRepos(count = 2): Promise<GitHubRepo[]> {
@@ -385,5 +391,16 @@ export async function getRepoReadme(
       ? defaultBranch
       : "main";
 
-  return fetchRepoReadmeCached(getGitHubUsername(), cleanRepo, cleanBranch);
+  const username = getGitHubUsername();
+  if (!username) {
+    return {
+      status: "error",
+      owner: "",
+      repo: cleanRepo,
+      htmlUrl: "https://github.com",
+      message: "GITHUB_USERNAME environment variable is not set",
+    };
+  }
+
+  return fetchRepoReadmeCached(username, cleanRepo, cleanBranch);
 }

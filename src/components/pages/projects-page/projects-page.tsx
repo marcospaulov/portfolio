@@ -177,7 +177,9 @@ function ProjectsPage({
     setModalOpen(true);
   };
 
-  const profileUrl = `https://github.com/${username}`;
+  const profileUrl = username
+    ? `https://github.com/${username}`
+    : "https://github.com";
 
   return (
     <main id="top" className="relative z-10 flex flex-1 flex-col">
